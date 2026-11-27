@@ -779,6 +779,59 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
 .bal-in { width: 220px; } .bal-in.small { width: 110px; }
 .bal-diff { font-size: 12.5px; color: var(--text-2); padding: 6px 12px 0; }
 
+/* 보스 분배 카드 */
+.bc-card .jr-head { background: rgba(239,68,68,.07); }
+.bc-badge { font-size: 11px; padding: 1px 8px; border-radius: 9px; background: rgba(239,68,68,.15); color: #fca5a5; }
+.bc-row { display: grid; grid-template-columns: 112px 62px minmax(0,1fr) minmax(0,1.25fr) 26px; gap: 6px; align-items: start; padding: 5px 0; border-top: 1px solid var(--line-soft); }
+.bc-row.bc-hdr { font-size: 11px; color: var(--text-3); border-top: 0; padding: 4px 0 2px; align-items: end; }
+.bc-row .jr-in.bc-boss, .bc-row .jr-in.bc-memo { text-align: left; }
+.bc-row .mzw { display: flex; flex-direction: column; min-width: 0; }
+.bc-row .live { font-size: 10.5px; color: #e8d26a; text-align: right; min-height: 13px; white-space: nowrap; overflow: hidden; }
+.bc-row .live.neg { color: #fb7185; }
+.bc-sign { height: 29px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.bc-sign.in { color: #34d399; } .bc-sign.out { color: #fb7185; }
+.bc-x { height: 29px; background: none; border: 0; color: var(--text-3); cursor: pointer; font-size: 13px; }
+.bc-x:hover { color: #fb7185; }
+.bc-add { background: rgba(255,255,255,.015); }
+.bc-empty { font-size: 12px; color: var(--text-3); padding: 8px 0 4px; border-top: 1px solid var(--line-soft); }
+.bc-quick { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; padding: 6px 0 2px; font-size: 11px; color: var(--text-3); }
+.bc-quick button { padding: 2px 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); font-family: inherit; font-size: 11.5px; cursor: pointer; }
+.bc-quick button:hover { color: #fff; border-color: #4b5563; }
+.bc-quick .add { border-style: dashed; color: #6ee7b7; }
+.bc-edit { background: rgba(52,211,153,.05); border-radius: 6px; padding: 8px; margin-top: 6px; }
+.bc-edit b { color: var(--text); }
+.bc-edit .jr-in { width: 150px; text-align: left; }
+.bc-chip { display: inline-flex; align-items: center; gap: 2px; padding: 1px 3px 1px 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); font-size: 11.5px; }
+.bc-chip button { padding: 0 4px !important; border: 0 !important; background: none !important; color: var(--text-3) !important; }
+.bc-chip button:hover { color: #fb7185 !important; }
+.bc-sheet { max-width: 640px; margin-top: 12px; }
+.c-boss { color: #fca5a5 !important; }
+.btn-move.bc-toggle { opacity: .35; }
+.btn-move.bc-toggle.on { opacity: 1; background: rgba(239,68,68,.15); }
+.la-list { max-height: 360px; overflow: auto; margin-top: 6px; }
+.la-row { display: grid; grid-template-columns: 90px 90px 1fr auto; gap: 8px; padding: 4px 0; border-top: 1px dashed var(--line-soft); font-size: 12.5px; }
+.la-row .m { color: var(--text-2); }
+@media (max-width: 820px) { .bc-row { grid-template-columns: 1fr 62px 1fr 26px; } .bc-row > .bc-memo { grid-column: 1 / -1; grid-row: 2; } .bc-row.bc-hdr > .bc-memo { display: none; } }
+
+/* 변경 기록 (히스토리 B) */
+.jr-hist { margin: 8px 0 4px; }
+.jr-hist:empty { display: none; }
+.jrh-sum { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border-radius: 8px; background: rgba(59,130,246,.06); font-size: 12.5px; cursor: pointer; }
+.jrh-sum .r { margin-left: auto; color: var(--text-3); }
+.jrh-body { padding: 6px 12px 10px; background: rgba(59,130,246,.03); border-radius: 0 0 8px 8px; font-size: 12.5px; }
+.jrh-dev { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text-2); margin: 4px 0 6px; }
+.jrh-dev .jr-in { width: 120px; text-align: left; }
+.jrh-sess { border-left: 2px solid var(--line); margin: 8px 0 0 2px; padding: 2px 0 2px 12px; }
+.jrh-sess .sh { display: flex; align-items: center; gap: 8px; font-weight: 600; flex-wrap: wrap; }
+.jrh-sess .sh .mini-btn { margin-left: auto; }
+.jrh-it { display: flex; align-items: center; gap: 8px; padding: 3px 0; flex-wrap: wrap; }
+.jrh-it .tx { flex: 1; min-width: 0; }
+.jrh-it s { color: var(--text-3); } .jrh-it b { color: #ffd76b; font-weight: 600; }
+.jrh-it .tag { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; background: rgba(59,130,246,.15); color: #93c5fd; }
+.jrh-it .tag.add { background: rgba(52,211,153,.13); color: #6ee7b7; } .jrh-it .tag.del { background: rgba(251,113,133,.13); color: #fda4af; } .jrh-it .tag.undo { background: rgba(245,158,11,.14); color: #fcd34d; }
+.cal2-day { position: relative; }
+.cal2-day .cal-edit { position: absolute; right: 5px; bottom: 4px; font-size: 10px; color: #93c5fd; background: rgba(59,130,246,.15); border-radius: 6px; padding: 0 5px; }
+
 @media (max-width: 820px) {
   .dashboard { grid-template-columns: 1fr; }
   #todayCards.today { grid-template-columns: 1fr 1fr; }
@@ -811,10 +864,6 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
 <div class="app">
   <div class="header-bar">
     <div class="brand"><img src="meso.png" alt="">메이플 재화 관리</div>
-    <div class="top-nav">
-      <button class="top-nav-tab active" data-view="tracker" onclick="setTopView('tracker')">📋 일일 재화</button>
-      <button class="top-nav-tab" data-view="bossdist" onclick="setTopView('bossdist')">🗡️ 보스 분배</button>
-    </div>
     <div class="cloud-bar">
       <button id="changelogBtn" class="cloud-btn" onclick="openChangelog()" title="업데이트 내역" style="position:relative;">🔔 업데이트<span id="changelogDot" style="display:none;position:absolute;top:4px;right:4px;width:8px;height:8px;background:#ef4444;border-radius:50%;"></span></button>
       <button id="cloudSaveBtn" class="cloud-btn" onclick="manualCloudSave()">저장됨</button>
@@ -837,13 +886,9 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
     <div id="inputTableSection" class="jr-section">
       <div class="jr-title"><h3>재획 기록</h3></div>
       <div class="jr-bar" id="jrBar"></div>
+      <div class="jr-hist" id="jrHist"></div>
       <div class="jr-wrap" id="inputTableWrap"></div>
     </div>
-    <div class="jr-section money" id="moneySection">
-      <div class="jr-title"><h3>돈 흐름 <span class="hint">재획 말고 들어오고 나간 것 — 보스 결정석, 장비 사고팔기, 강화비</span></h3></div>
-      <div id="mfForm"></div>
-      <div id="ledgerTableWrap"></div>
-      <div id="balanceContent"></div>
     </div>
   </div>
 
@@ -991,6 +1036,10 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
       </div>
     </div>
     <div class="setting-section">
+      <h3>📒 예전 돈 흐름 기록 <span style="font-size:11px;color:#5c5f66;font-weight:400;">— 읽기 전용</span></h3>
+      <div id="ledgerArchive"></div>
+    </div>
+    <div class="setting-section">
       <h3>데이터 관리</h3>
       <div class="data-section">
         <button class="btn-export" onclick="exportData()">JSON 내보내기</button>
@@ -1127,13 +1176,25 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
 </style>
 
 <script>
-const APP_VERSION = 9; // 9: _rev 도입 — 옛 탭(전체 폴링·_rev 미기록) 저장 차단
+const APP_VERSION = 10; // 10: 저장 구조 변경 (한 줄 통째 → 사람·날짜별 조각) — 옛 탭 저장 차단
 
 // === 업데이트 내역 ===
 // 새 항목은 배열 맨 위에 추가하고 version을 올리세요.
 // CHANGELOG_VERSION이 localStorage 저장값보다 크면 모달 자동 표시.
-const CHANGELOG_VERSION = '2026-11-13';
+const CHANGELOG_VERSION = '2026-11-28';
 const CHANGELOG = [
+  {
+    version: '2026-11-28',
+    title: '🗡️ 보스 분배 카드 · 🕘 고친 기록 · 💾 저장 방식 변경',
+    items: [
+      '<strong>보스 분배 카드</strong> — "○○보스 분배" 캐릭터는 일지에서 <strong>보스 · 받을 돈/줄 돈 · 금액 · 메모</strong> 줄로 적어요. 합계는 그 캐릭터 메소라서 <strong>부주 정산 시트·현금 정산은 그대로</strong>',
+      '보스 목록은 "＋ 보스 추가 · 편집"으로 넣고 빼기 (목록에 없는 보스를 그냥 쳐도 자동 추가) · 설정 → 캐릭터 옆 🗡️로 보스 분배용 지정',
+      '달력·오늘 카드·대시보드에서 <strong>사냥 메소와 🗡️ 보스 분배를 따로</strong> 보여줘요',
+      '<strong>🕘 이날 고친 것</strong> — 재획 기록 위에서 누가(사용자 탭 · 기기 이름) 언제 뭘 바꿨는지 보고, 칸 하나 또는 묶음째 되돌리기. 달력에 ✎ 표시',
+      '저장 방식 변경 — 전엔 저장할 때마다 전체 데이터(360KB)를 다시 썼는데, 이제 <strong>바뀐 날짜만</strong> 몇 KB씩 저장. 다른 사람 저장과도 안 부딪혀요',
+      '돈 흐름·잔고 칸과 위쪽 "보스 분배" 화면은 없앴어요 (예전 돈 흐름 기록은 설정에서 보기 가능)',
+    ],
+  },
   {
     version: '2026-11-13',
     title: '📉 서버 사용량 줄이기',
@@ -1314,27 +1375,603 @@ function checkChangelogOnLoad() {
 // --- Supabase ---
 const SUPABASE_URL = 'https://lapxytabpabdkomjspta.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxhcHh5dGFicGFiZGtvbWpzcHRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYwODM5OTcsImV4cCI6MjA5MTY1OTk5N30.tU4zbHkbM-fan_MIeV0bqjMu8Z_LKkj335YrdnKMVR8';
-const STATE_ROW_ID = 'main';
 const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // 안전장치: 로컬(localhost/파일)에서는 클라우드 저장·불러오기 금지 → 테스트가 실서비스 데이터 못 건드림
 const CLOUD_ENABLED = /(^|\.)github\.io$/.test(location.hostname);
 let _cloudData = null;
 let _saving = false;
 let _saveQueued = false;
-// 사용량 절감: 서버 데이터(~300KB)를 매번 받지 않고, 바뀌었는지만 _rev(작은 값)로 확인
-let _lastRev = null;
-// 마지막으로 서버와 맞춘 시점의 프로필별 JSON — "다른 곳에서 바뀌었나" 판단용
-let _base = null;
-function snapBase(d) {
-  _base = {};
-  Object.entries(d?.profiles || {}).forEach(([k, v]) => { _base[k] = JSON.stringify(v); });
+
+// ===== 저장 구조 (v10): 한 줄 통째 → 사람·날짜별 조각 =====
+// maple_meta    : 사용자 탭 목록 + 최소 앱 버전 (1줄)
+// maple_profile : 사람마다 1줄 — 캐릭터·재화·시세·정산 등 기록(records) 뺀 전부
+// maple_day     : 사람 × 날짜마다 1줄 — 그날 records
+// 서버와 마지막으로 맞춘 내용(_base)과 비교해서 바뀐 조각만 저장. 조각마다 rev(서버 트리거가 올림)로 동시 저장 보호.
+const T_META = 'maple_meta', T_PROF = 'maple_profile', T_DAY = 'maple_day';
+let _base = null;          // { meta: {json, rev}, prof: {user: {json, rev}}, day: {user: {date: {json, rev}}} }
+let _lastSeen = null;      // 서버 updated_at 중 본 것 최대값 → 폴링은 그 뒤에 바뀐 조각만 받음
+let _serverReady = true;   // 서버에 새 구조가 아직 없으면 false (저장 막음)
+
+// 키 순서와 상관없이 같은 내용이면 같은 문자열 (DB jsonb는 키 순서를 바꿔 돌려줌)
+function stableStr(v) {
+  if (v === undefined) return '~';
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  if (Array.isArray(v)) return '[' + v.map(stableStr).join(',') + ']';
+  return '{' + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + stableStr(v[k])).join(',') + '}';
 }
-const newRev = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-async function cloudPeek() {
-  const { data, error } = await _supabase.from('maple_state')
-    .select('rev:data->>_rev,mv:data->_minVersion').eq('id', STATE_ROW_ID).single();
+const isPlainObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const profMeta = p => { const o = { ...(p || {}) }; delete o.records; return o; };
+const metaOf = c => ({ users: [...(c.users || [])], minVersion: Math.max(APP_VERSION, c._minVersion || 0) });
+function emptyProfile() { return { characters: [], resources: [...DEFAULT_RESOURCES], records: {}, settlements: {} }; }
+function getDeviceName() { return localStorage.getItem('maple_device') || ''; }
+const writerTag = () => `${getCurrentUser()}${getDeviceName() ? ' · ' + getDeviceName() : ''}`;
+
+function setBaseFrom(cloud, revs) {
+  _base = { meta: { json: stableStr(metaOf(cloud)), rev: revs.meta }, prof: {}, day: {} };
+  Object.entries(cloud.profiles || {}).forEach(([u, p]) => {
+    if (revs.prof[u] != null) _base.prof[u] = { json: stableStr(profMeta(p)), rev: revs.prof[u] };
+    _base.day[u] = {};
+    Object.entries(p.records || {}).forEach(([d, v]) => {
+      const r = revs.day[u]?.[d];
+      if (r != null) _base.day[u][d] = { json: stableStr(v), rev: r };
+    });
+  });
+}
+
+// PostgREST는 한 번에 최대 1000줄 → 나눠 받기
+async function fetchAllRows(table, cols, mod) {
+  const out = [];
+  for (let from = 0; ; from += 1000) {
+    let q = _supabase.from(table).select(cols);
+    if (mod) q = mod(q);
+    q = table === T_DAY ? q.order('user_name').order('day') : q.order('user_name');
+    const { data, error } = await q.range(from, from + 999);
+    if (error) throw error;
+    out.push(...(data || []));
+    if (!data || data.length < 1000) return out;
+  }
+}
+
+async function cloudPeekMeta() {
+  const { data, error } = await _supabase.from(T_META).select('data,rev,updated_at').eq('id', 'main').maybeSingle();
   if (error) throw error;
   return data;
+}
+
+// 전체 불러오기 → { cloud, revs, seen } (실패 시 null)
+async function cloudLoad() {
+  if (!CLOUD_ENABLED) return null;
+  try {
+    const meta = await cloudPeekMeta();
+    if (!meta) { _serverReady = false; return null; }
+    _serverReady = true;
+    const [profs, days] = await Promise.all([
+      fetchAllRows(T_PROF, 'user_name,data,rev,updated_at'),
+      fetchAllRows(T_DAY, 'user_name,day,data,rev,updated_at'),
+    ]);
+    const cloud = { users: [...(meta.data?.users || [])], _minVersion: meta.data?.minVersion || 0, profiles: {} };
+    const revs = { meta: meta.rev, prof: {}, day: {} };
+    let seen = meta.updated_at;
+    profs.forEach(r => {
+      cloud.profiles[r.user_name] = { ...(r.data || {}), records: {} };
+      revs.prof[r.user_name] = r.rev;
+      if (r.updated_at > seen) seen = r.updated_at;
+    });
+    days.forEach(r => {
+      const p = cloud.profiles[r.user_name] || (cloud.profiles[r.user_name] = emptyProfile());
+      if (!p.records) p.records = {};
+      p.records[r.day] = r.data;
+      (revs.day[r.user_name] || (revs.day[r.user_name] = {}))[r.day] = r.rev;
+      if (r.updated_at > seen) seen = r.updated_at;
+    });
+    cloud.users.forEach(u => { if (!cloud.profiles[u]) cloud.profiles[u] = emptyProfile(); });
+    return { cloud, revs, seen };
+  } catch (e) {
+    console.error('Supabase 로드 실패:', e);
+    return null;
+  }
+}
+
+// 다른 기기에서 새로 생긴 사용자 탭: 그 사람 조각만 받아서 붙임 (빈 프로필로 덮어쓰지 않게). 아직 서버에 프로필이 없으면 false
+async function loadUserInto(u) {
+  const cols = 'user_name,data,rev,updated_at';
+  const [profs, days] = await Promise.all([
+    fetchAllRows(T_PROF, cols, q => q.eq('user_name', u)),
+    fetchAllRows(T_DAY, 'user_name,day,data,rev,updated_at', q => q.eq('user_name', u)),
+  ]);
+  if (!profs[0]) return false;
+  const p = { ...(profs[0].data || {}), records: {} };
+  _base.prof[u] = { json: stableStr(profs[0].data), rev: profs[0].rev };
+  _base.day[u] = {};
+  days.forEach(r => { p.records[r.day] = r.data; _base.day[u][r.day] = { json: stableStr(r.data), rev: r.rev }; });
+  _cloudData.profiles[u] = p;
+  return true;
+}
+
+function adoptServer(res) {
+  _cloudData = res.cloud;
+  setBaseFrom(res.cloud, res.revs);
+  _lastSeen = res.seen;
+  localStorage.setItem('maple_cloud_cache', JSON.stringify(_cloudData));
+}
+
+// --- 바뀐 조각 고르기 ---
+function computeOps() {
+  const ops = [], c = _cloudData, b = _base;
+  const users = new Set([...Object.keys(c.profiles || {}), ...Object.keys(b.prof), ...Object.keys(b.day)]);
+  users.forEach(u => {
+    const p = c.profiles?.[u];
+    if (!p) { // 사용자 탭을 지웠거나 이름을 바꿈 (탭 목록에 없는 숨은 프로필은 건드리지 않음)
+      if (b.prof[u] || Object.keys(b.day[u] || {}).length) ops.push({ t: 'deluser', u });
+      return;
+    }
+    const pm = profMeta(p), pj = stableStr(pm), bp = b.prof[u];
+    if (!bp || pj !== bp.json) ops.push({ t: 'prof', u, data: pm, json: pj, rev: bp ? bp.rev : null });
+    const bd = b.day[u] || {};
+    new Set([...Object.keys(p.records || {}), ...Object.keys(bd)]).forEach(d => {
+      const v = p.records?.[d], bv = bd[d];
+      if (v === undefined) { if (bv) ops.push({ t: 'delday', u, d, rev: bv.rev }); return; }
+      const j = stableStr(v);
+      if (!bv || j !== bv.json) ops.push({ t: 'day', u, d, data: v, json: j, rev: bv ? bv.rev : null });
+    });
+  });
+  const mj = stableStr(metaOf(c));
+  if (mj !== b.meta.json) ops.push({ t: 'meta', data: metaOf(c), json: mj, rev: b.meta.rev });
+  return ops;
+}
+
+// --- 3-way 합치기: 기준(base) 대비 내가 바꾼 칸은 내 값, 서버만 바꾼 칸은 서버 값, 둘 다 바꾼 칸은 clashes 로 ---
+function merge3(base, mine, srv, depth, path, clashes) {
+  const out = {};
+  new Set([...Object.keys(base || {}), ...Object.keys(mine || {}), ...Object.keys(srv || {})]).forEach(k => {
+    const bv = base?.[k], mv = mine?.[k], sv = srv?.[k];
+    const bs = stableStr(bv), ms = stableStr(mv), ss = stableStr(sv);
+    let v;
+    if (ms === bs) v = sv;
+    else if (ss === bs || ss === ms) v = mv;
+    else if (depth > 1 && [bv, mv, sv].every(x => x === undefined || isPlainObj(x))) v = merge3(bv || {}, mv || {}, sv || {}, depth - 1, [...path, k], clashes);
+    else { clashes.push({ path: [...path, k], mine: mv, srv: sv }); v = mv; }
+    if (v !== undefined) out[k] = v;
+  });
+  return out;
+}
+function setPath(obj, path, val) {
+  let o = obj;
+  for (let i = 0; i < path.length - 1; i++) { if (!isPlainObj(o[path[i]])) o[path[i]] = {}; o = o[path[i]]; }
+  if (val === undefined) delete o[path[path.length - 1]]; else o[path[path.length - 1]] = val;
+}
+
+async function fetchRow(op) {
+  let q = op.t === 'prof' ? _supabase.from(T_PROF).select('data,rev').eq('user_name', op.u)
+    : op.t === 'meta' ? _supabase.from(T_META).select('data,rev').eq('id', 'main')
+    : _supabase.from(T_DAY).select('data,rev').eq('user_name', op.u).eq('day', op.d);
+  const { data, error } = await q.maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+async function writeOne(op) {
+  const by = writerTag();
+  const sel = 'rev,updated_at';
+  if (op.t === 'meta') {
+    const { data, error } = await _supabase.from(T_META).update({ data: op.data }).eq('id', 'main').eq('rev', op.rev).select(sel);
+    if (error) throw error;
+    return data.length ? data[0] : 'conflict';
+  }
+  const table = op.t === 'prof' ? T_PROF : T_DAY;
+  const keys = op.t === 'prof' ? { user_name: op.u } : { user_name: op.u, day: op.d };
+  if (op.t === 'delday') {
+    const { data, error } = await _supabase.from(T_DAY).delete().match(keys).eq('rev', op.rev).select('rev');
+    if (error) throw error;
+    if (data.length) return { deleted: true };
+    return (await fetchRow(op)) ? 'conflict' : { deleted: true };
+  }
+  if (op.rev == null) {
+    const { data, error } = await _supabase.from(table).insert({ ...keys, data: op.data, updated_by: by }).select(sel);
+    if (error) { if (error.code === '23505') return 'conflict'; throw error; }
+    return data[0];
+  }
+  const { data, error } = await _supabase.from(table).update({ data: op.data, updated_by: by }).match(keys).eq('rev', op.rev).select(sel);
+  if (error) throw error;
+  return data.length ? data[0] : 'conflict';
+}
+
+const clashLabel = (op, path) => op.t === 'day'
+  ? `${op.d.slice(5)} ${path.join(' · ').replace('매소', '메소').replace(/ · (after|before)$/, m => m.includes('after') ? ' 끝' : ' 시작')}`
+  : op.t === 'prof' ? `${path[0] === 'settlements' ? '정산' : '설정'} · ${path.slice(1).join(' · ') || path[0]}` : '사용자 탭 목록';
+
+// 충돌난 조각: 서버 최신과 합치고 (같은 칸을 둘 다 고쳤으면 물어보고) 다시 쓸 준비. 반환: 합친 op 또는 null(서버 쪽 사라짐)
+async function resolveConflict(op) {
+  const srv = await fetchRow(op);
+  const baseObj = op.t === 'meta' ? JSON.parse(_base.meta.json || '{}')
+    : op.t === 'prof' ? (_base.prof[op.u] ? JSON.parse(_base.prof[op.u].json) : {})
+    : (_base.day[op.u]?.[op.d] ? JSON.parse(_base.day[op.u][op.d].json) : {});
+  if (op.t === 'meta') {
+    const bu = baseObj.users || [], mu = op.data.users, su = srv?.data?.users || [];
+    const users = [...su.filter(u => !(bu.includes(u) && !mu.includes(u))), ...mu.filter(u => !su.includes(u) && !bu.includes(u))];
+    const keep = [];
+    for (const u of users) if (_cloudData.profiles[u] || await loadUserInto(u)) keep.push(u);
+    const data = { users: keep, minVersion: Math.max(op.data.minVersion, srv?.data?.minVersion || 0) };
+    _cloudData.users = [...keep];
+    return { ...op, data, json: stableStr(data), rev: srv?.rev ?? op.rev };
+  }
+  if (op.t === 'delday') {
+    if (!srv) return null;
+    // 나는 하루를 통째로 지웠는데 다른 곳에서 그날을 고침 → 다른 곳 내용 살림
+    _cloudData.profiles[op.u].records[op.d] = srv.data;
+    return { t: 'adopt', u: op.u, d: op.d, data: srv.data, rev: srv.rev };
+  }
+  const clashes = [];
+  const merged = merge3(baseObj, op.data, srv?.data || {}, op.t === 'day' ? 3 : 2, [], clashes);
+  if (clashes.length) {
+    const list = clashes.slice(0, 6).map(c => '- ' + clashLabel(op, c.path)).join('\n') + (clashes.length > 6 ? `\n… 외 ${clashes.length - 6}칸` : '');
+    const keepMine = confirm(`다른 기기·탭에서 "${op.u}"의 같은 칸을 먼저 고쳤어요:\n${list}\n\n확인 = 이 화면 값으로 저장\n취소 = 다른 곳 값으로 바꾸기 (나머지 내가 고친 칸은 그대로 저장)`);
+    if (!keepMine) clashes.forEach(c => setPath(merged, c.path, c.srv));
+  }
+  if (op.t === 'prof') { const recs = _cloudData.profiles[op.u]?.records || {}; _cloudData.profiles[op.u] = { ...merged, records: recs }; }
+  else _cloudData.profiles[op.u].records[op.d] = merged;
+  return { ...op, data: merged, json: stableStr(merged), rev: srv ? srv.rev : null };
+}
+
+function baseAfterWrite(op, res) {
+  if (op.t === 'meta') _base.meta = { json: op.json, rev: res.rev };
+  else if (op.t === 'prof') _base.prof[op.u] = { json: op.json, rev: res.rev };
+  else if (op.t === 'day') (_base.day[op.u] || (_base.day[op.u] = {}))[op.d] = { json: op.json, rev: res.rev };
+  else if (op.t === 'adopt') (_base.day[op.u] || (_base.day[op.u] = {}))[op.d] = { json: stableStr(op.data), rev: op.rev };
+  else if (op.t === 'delday') { if (_base.day[op.u]) delete _base.day[op.u][op.d]; }
+}
+
+// 저장: 바뀐 조각만, 조각마다 "내가 본 rev일 때만" 덮어쓰기. 반환: true 성공 / false 실패
+async function cloudSave() {
+  if (!CLOUD_ENABLED) { markSaved(); toast('로컬 환경 — 클라우드 저장 차단 (로컬에만 저장됨)'); return true; }
+  if (_outdated) { toast('새 버전이 있어 저장이 막혔습니다 — 새로고침 해주세요', 'error'); return false; }
+  if (!_serverReady) { toast('서버 전환 중 — 잠시 후 새로고침 해주세요', 'error'); return false; }
+  if (_saving) { _saveQueued = true; return true; }
+  if (!_cloudData || !_base) { toast('서버에서 아직 못 불러와서 저장을 멈췄어요 — 새로고침 해주세요', 'error'); return false; }
+  _saving = true;
+  let result = false, mergedIn = false;
+  try {
+    const meta = await cloudPeekMeta();
+    if (!meta) { _serverReady = false; throw new Error('서버 구조 없음'); }
+    if ((meta.data?.minVersion || 0) > APP_VERSION) { markOutdated(); throw new Error('outdated'); }
+    let ops = computeOps();
+    // 지우는 건 쓰기 뒤에, 사용자 탭 목록은 맨 마지막에
+    const order = { prof: 0, day: 0, delday: 1, deluser: 2, meta: 3 };
+    ops.sort((a, b) => order[a.t] - order[b.t]);
+    const batch = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), changeRows = [];
+    const baseObjOf = op => op.t === 'meta' ? JSON.parse(_base.meta.json || '{}')
+      : op.t === 'prof' ? (_base.prof[op.u] ? JSON.parse(_base.prof[op.u].json) : {})
+      : (op.t === 'day' || op.t === 'delday') ? (_base.day[op.u]?.[op.d] ? JSON.parse(_base.day[op.u][op.d].json) : {}) : null;
+    for (let op of ops) {
+      const before = baseObjOf(op), orig = op.data;
+      if (op.t === 'deluser') {
+        for (const t of [T_DAY, T_PROF]) { const { error } = await _supabase.from(t).delete().eq('user_name', op.u); if (error) throw error; }
+        delete _base.prof[op.u]; delete _base.day[op.u];
+        changeRows.push(...changeRowsFor(op, before, null, null, batch));
+        continue;
+      }
+      const t0 = op.t;
+      for (let attempt = 0; ; attempt++) {
+        if (attempt >= 4) throw new Error('저장 충돌이 계속 남');
+        if (op.t === 'adopt') { baseAfterWrite(op); mergedIn = true; break; }
+        const res = await writeOne(op);
+        if (res !== 'conflict') { baseAfterWrite(op, res); break; }
+        const next = await resolveConflict(op);
+        mergedIn = true;
+        if (!next) { baseAfterWrite({ ...op, t: 'delday' }); break; }
+        op = next;
+      }
+      if (op.t === t0) changeRows.push(...changeRowsFor(op, before, orig, op.data, batch));
+    }
+    localStorage.setItem('maple_cloud_cache', JSON.stringify(_cloudData));
+    result = true;
+    await pushChangeRows(changeRows);
+  } catch (e) {
+    if (e.message !== 'outdated') console.error('Supabase 저장 실패:', e);
+  }
+  _saving = false;
+  if (mergedIn) { renderUserSelect(); refreshAll(); }
+  if (result === false && !_outdated) { markUnsaved(); if (_serverReady) toast('클라우드 저장 실패 — 잠시 후 다시 저장해 주세요', 'error'); }
+  if (_saveQueued) { _saveQueued = false; return cloudSave(); }
+  return result;
+}
+
+// ===== 변경 기록 (히스토리 B) =====
+// 저장할 때 "내가 바꾼 칸"만 maple_change 에 한 줄씩 (누가=사용자 탭 · 기기 이름). 재획 기록 위 타임라인에서 보고 되돌림.
+const T_CHANGE = 'maple_change';
+let _undoNext = false;                 // 다음 저장은 "되돌림"으로 기록
+const _histCache = {};                 // `${user}|${date}` → rows (최신 먼저)
+const _histMonth = {};                 // `${user}|${yyyy-mm}` → {date: count}
+const JRH = { open: false };
+
+const getPathV = (o, path) => path.reduce((x, k) => (x == null ? undefined : x[k]), o);
+function dayDiffs(a, b) {
+  const out = [];
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(ch => {
+    const ca = a?.[ch] || {}, cb = b?.[ch] || {};
+    new Set([...Object.keys(ca), ...Object.keys(cb)]).forEach(res => {
+      const ra = ca[res], rb = cb[res];
+      if (Array.isArray(ra?.items) || Array.isArray(rb?.items)) {
+        // 줄(items) 없는 예전 기록은 "예전 기록" 한 줄로 보고 비교 (처음 줄 추가할 때 예전 금액을 새로 적은 걸로 안 남게)
+        const asItems = r => Array.isArray(r?.items) ? r.items : (getEarned(r || {}) ? [{ id: 'legacy', boss: '', amount: getEarned(r), memo: '' }] : []);
+        const ia = new Map(asItems(ra).map(i => [String(i.id), i])), ib = new Map(asItems(rb).map(i => [String(i.id), i]));
+        new Set([...ia.keys(), ...ib.keys()]).forEach(id => {
+          const x = ia.get(id) ?? null, y = ib.get(id) ?? null;
+          if (stableStr(x) !== stableStr(y)) out.push({ kind: 'boss', path: [ch, res, 'items', id], old: x, nu: y });
+        });
+        return;
+      }
+      new Set([...Object.keys(ra || {}), ...Object.keys(rb || {})]).forEach(f => {
+        if (f === 'g') return;
+        const va = ra?.[f], vb = rb?.[f];
+        if (String(va ?? '') !== String(vb ?? '')) out.push({ kind: 'farm', path: [ch, res, f], old: va ?? null, nu: vb ?? null });
+      });
+    });
+  });
+  return out;
+}
+function profDiffs(a, b) {
+  const out = [];
+  const sa = a?.settlements || {}, sb = b?.settlements || {};
+  new Set([...Object.keys(sa), ...Object.keys(sb)]).forEach(ch => {
+    const x = { n: (sa[ch]?.entries || []).length, last: sa[ch]?.lastDate || '' }, y = { n: (sb[ch]?.entries || []).length, last: sb[ch]?.lastDate || '' };
+    if (stableStr(x) !== stableStr(y)) out.push({ kind: 'settle', path: ['settlements', ch], old: x, nu: y });
+  });
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => {
+    if (k === 'settlements' || k === 'records') return;
+    const x = a?.[k], y = b?.[k], xs = stableStr(x), ys = stableStr(y);
+    if (xs === ys) return;
+    const small = s => s.length <= 1500;
+    out.push({ kind: 'setting', path: [k], old: small(xs) ? (x ?? null) : '(큼)', nu: small(ys) ? (y ?? null) : '(큼)' });
+  });
+  return out;
+}
+const isBlank = v => v === null || v === undefined || v === '';
+function changeRowsFor(op, before, origData, finalData, batch) {
+  let diffs = [];
+  if (op.t === 'day') diffs = dayDiffs(before, origData).filter(d => {
+    // 충돌 때 "다른 곳 값"을 고른 칸은 내가 바꾼 게 아니므로 빼기
+    if (d.kind === 'boss') return stableStr((getPathV(finalData, [d.path[0], d.path[1]])?.items || []).find(i => String(i.id) === d.path[3]) ?? null) === stableStr(d.nu);
+    return String(getPathV(finalData, d.path) ?? '') === String(d.nu ?? '');
+  });
+  else if (op.t === 'delday') diffs = dayDiffs(before, {});
+  else if (op.t === 'prof') diffs = profDiffs(before, origData);
+  else if (op.t === 'deluser') diffs = [{ kind: 'setting', path: ['사용자 탭', op.u], old: op.u, nu: null }];
+  else if (op.t === 'meta') diffs = [{ kind: 'setting', path: ['사용자 탭 목록'], old: before?.users ?? null, nu: origData.users }];
+  return diffs.map(d => ({
+    user_name: op.u || getCurrentUser(), device: getDeviceName() || null, batch,
+    kind: d.kind, act: _undoNext ? 'undo' : isBlank(d.old) ? 'add' : isBlank(d.nu) ? 'del' : 'edit',
+    day: op.d || null, path: d.path.join('/'), old_val: d.old ?? null, new_val: d.nu ?? null,
+  }));
+}
+async function pushChangeRows(rows) {
+  if (!rows.length) return;
+  const at = new Date().toISOString();
+  rows.forEach(r => {
+    if (!r.day) return;
+    const key = `${r.user_name}|${r.day}`;
+    if (_histCache[key]) _histCache[key].unshift({ ...r, at });
+    const mk = `${r.user_name}|${r.day.slice(0, 7)}`;
+    if (_histMonth[mk]) _histMonth[mk][r.day] = (_histMonth[mk][r.day] || 0) + 1;
+  });
+  try { const { error } = await _supabase.from(T_CHANGE).insert(rows); if (error) console.warn('변경 기록 저장 실패', error); }
+  catch (e) { console.warn('변경 기록 저장 실패', e); }
+}
+
+async function loadDayHistory(u, d) {
+  const key = `${u}|${d}`;
+  if (_histCache[key] || !CLOUD_ENABLED) return _histCache[key] || [];
+  const { data, error } = await _supabase.from(T_CHANGE).select('id,at,device,batch,kind,act,day,path,old_val,new_val')
+    .eq('user_name', u).eq('day', d).order('at', { ascending: false }).limit(500);
+  if (error) throw error;
+  return (_histCache[key] = data || []);
+}
+async function loadMonthHistory(u, ym) {
+  const key = `${u}|${ym}`;
+  if (_histMonth[key] || !CLOUD_ENABLED) return _histMonth[key] || {};
+  const [y, m] = ym.split('-').map(Number);
+  const last = new Date(y, m, 0).getDate();
+  const { data, error } = await _supabase.from(T_CHANGE).select('day').eq('user_name', u)
+    .gte('day', `${ym}-01`).lte('day', `${ym}-${String(last).padStart(2, '0')}`).limit(5000);
+  if (error) throw error;
+  const cnt = {};
+  (data || []).forEach(r => { cnt[r.day] = (cnt[r.day] || 0) + 1; });
+  return (_histMonth[key] = cnt);
+}
+function invalidateHistFor(u) { Object.keys(_histCache).forEach(k => { if (k.startsWith(u + '|')) delete _histCache[k]; }); Object.keys(_histMonth).forEach(k => { if (k.startsWith(u + '|')) delete _histMonth[k]; }); }
+
+// --- 화면 ---
+const hhmm = iso => { const t = new Date(iso); return `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`; };
+const RES_F = { before: '시작', after: '끝', beforeLv: '시작 Lv', beforePct: '시작 %', afterLv: '끝 Lv', afterPct: '끝 %' };
+const ACT_L = { add: '적음', edit: '고침', del: '지움', undo: '되돌림' };
+function histVal(res, v) {
+  if (isBlank(v)) return '빈칸';
+  if (res === '매소' && !isNaN(Number(v))) return formatMeso(Number(v));
+  return String(v);
+}
+function histItemText(i) { return i ? `${i.boss || '보스 미정'} ${i.amount < 0 ? '−' : '+'}${formatMesoMan(Math.abs(+i.amount || 0))}${i.memo ? ' · ' + i.memo : ''}` : '없음'; }
+function histLine(r) {
+  const p = r.path.split('/');
+  if (r.kind === 'boss') {
+    const what = r.act === 'add' ? `<b>${jrEsc(histItemText(r.new_val))}</b>` : r.act === 'del' ? `<s>${jrEsc(histItemText(r.old_val))}</s>` : `<s>${jrEsc(histItemText(r.old_val))}</s> → <b>${jrEsc(histItemText(r.new_val))}</b>`;
+    return `🗡️ ${jrEsc(p[0])} · ${what}`;
+  }
+  const res = p[1], label = `${jrEsc(p[0])} · ${res === '매소' ? '메소' : jrEsc(res)} ${RES_F[p[2]] || jrEsc(p[2])}`;
+  return `${label} <s>${jrEsc(histVal(res, r.old_val))}</s> → <b>${jrEsc(histVal(res, r.new_val))}</b>`;
+}
+function histSessions(rows) {
+  const out = [];
+  rows.forEach(r => {
+    const s = out[out.length - 1];
+    const dev = r.device || '';
+    if (s && s.device === dev && new Date(s.items[s.items.length - 1].at) - new Date(r.at) < 15 * 60000) s.items.push(r);
+    else out.push({ device: dev, items: [r] });
+  });
+  return out;
+}
+let _histRenderSeq = 0;
+async function renderJrHist() {
+  const el = document.getElementById('jrHist');
+  if (!el) return;
+  if (!CLOUD_ENABLED) { el.innerHTML = ''; return; }
+  const u = getCurrentUser(), d = _selectedDate, seq = ++_histRenderSeq;
+  let rows;
+  try { rows = await loadDayHistory(u, d); } catch (e) { el.innerHTML = '<div class="jrh-sum hint">변경 기록을 못 불러왔어요</div>'; return; }
+  if (seq !== _histRenderSeq) return;
+  const last = rows[0];
+  const dev = getDeviceName();
+  let h = `<div class="jrh-sum" onclick="JRH.open=!JRH.open;renderJrHist()">🕘 <b>${Number(d.slice(5, 7))}/${Number(d.slice(8))} 이날 고친 것 ${rows.length}건</b>`
+    + (last ? `<span class="hint">마지막 ${hhmm(last.at)} · ${jrEsc(last.device || '이름 없는 기기')}</span>` : '<span class="hint">아직 없음</span>')
+    + `<span class="r">${rows.length ? (JRH.open ? '▾ 접기' : '▸ 펼치기') : ''}</span></div>`;
+  if (JRH.open) {
+    h += `<div class="jrh-body"><div class="jrh-dev">이 기기 이름 <input class="jr-in" id="jrhDev" value="${jrEsc(dev)}" placeholder="예: 폰, 집PC" onclick="event.stopPropagation()" onchange="setDeviceName(this.value)"> <span class="hint">기록에 "누가"로 남아요 (${jrEsc(u)} 탭)</span></div>`;
+    histSessions(rows).forEach(s => {
+      const a = s.items[s.items.length - 1].at, b = s.items[0].at;
+      const undoable = s.items.filter(r => r.kind === 'farm' || r.kind === 'boss');
+      h += `<div class="jrh-sess"><div class="sh">${hhmm(a)}${s.items.length > 1 && hhmm(a) !== hhmm(b) ? '–' + hhmm(b) : ''} <span class="hint">· ${jrEsc(s.device || '이름 없는 기기')} — ${s.items.length}개</span>`
+        + (undoable.length > 1 ? `<button class="mini-btn" onclick="histUndo([${undoable.map(r => r.id ?? `'${r.at}|${r.path}'`).join(',')}])">이 묶음 되돌리기</button>` : '') + `</div>`;
+      s.items.forEach(r => {
+        const can = r.kind === 'farm' || r.kind === 'boss';
+        h += `<div class="jrh-it"><span class="tag ${r.act}">${ACT_L[r.act] || r.act}</span><span class="tx">${histLine(r)}</span>${can ? `<button class="mini-btn" onclick="histUndo([${r.id ?? `'${r.at}|${r.path}'`}])">되돌리기</button>` : ''}</div>`;
+      });
+      h += `</div>`;
+    });
+    h += `<div class="hint" style="margin-top:6px">최근 30일까지 보관 · 되돌린 것도 기록에 남아서 다시 되돌릴 수 있어요</div></div>`;
+  }
+  el.innerHTML = h;
+}
+function setDeviceName(v) { localStorage.setItem('maple_device', (v || '').trim().slice(0, 20)); toast('이 기기 이름 저장됨'); }
+
+function histFind(ids) {
+  const rows = _histCache[`${getCurrentUser()}|${_selectedDate}`] || [];
+  return ids.map(id => rows.find(r => (r.id ?? `${r.at}|${r.path}`) === id)).filter(Boolean);
+}
+async function histUndo(ids) {
+  const rows = histFind(ids).sort((a, b) => new Date(b.at) - new Date(a.at));
+  if (!rows.length) return;
+  const data = loadData();
+  // 최신부터 거꾸로 적용 → 묶음이면 가장 처음 값으로 돌아감
+  rows.forEach(r => {
+    const p = r.path.split('/'), d = r.day;
+    if (!data.records[d]) data.records[d] = {};
+    if (!data.records[d][p[0]]) data.records[d][p[0]] = {};
+    if (r.kind === 'farm') {
+      const rec = data.records[d][p[0]][p[1]] || (data.records[d][p[0]][p[1]] = {});
+      if (isBlank(r.old_val)) delete rec[p[2]]; else rec[p[2]] = r.old_val;
+    } else if (r.kind === 'boss') {
+      const rec = data.records[d][p[0]][p[1]];
+      let items = Array.isArray(rec?.items) ? rec.items.filter(i => String(i.id) !== p[3]) : [];
+      if (r.old_val) items.push(r.old_val);
+      items.sort((a, b) => (a.id === 'legacy' ? 0 : +a.id) - (b.id === 'legacy' ? 0 : +b.id));
+      bossWriteItems(data, d, p[0], items);
+    }
+  });
+  _undoNext = true;
+  saveData(data);
+  if (_autoSaveTimer) { clearTimeout(_autoSaveTimer); _autoSaveTimer = null; }
+  await manualCloudSave();
+  _undoNext = false;
+  refreshAll();
+  toast(rows.length > 1 ? `${rows.length}개 되돌림` : '되돌림');
+}
+
+// 달력에 고친 날 ✎ 표시
+async function markCalendarEdits() {
+  if (!CLOUD_ENABLED) return;
+  const u = getCurrentUser(), ym = `${_acYear}-${String(_acMonth + 1).padStart(2, '0')}`;
+  let cnt;
+  try { cnt = await loadMonthHistory(u, ym); } catch (e) { return; }
+  document.querySelectorAll('#assetCalendarWrap .cal2-day').forEach(c => {
+    const m = (c.getAttribute('onclick') || '').match(/selectDate\('([\d-]+)'\)/);
+    c.querySelector('.cal-edit')?.remove();
+    if (m && cnt[m[1]]) c.insertAdjacentHTML('beforeend', `<span class="cal-edit" title="이날 고친 것 ${cnt[m[1]]}건">✎${cnt[m[1]]}</span>`);
+  });
+}
+
+// 자동 저장 디바운스 (5초) — 바뀐 조각만 보내서 몇 KB
+let _autoSaveTimer = null;
+function scheduleAutoSave() {
+  markUnsaved();
+  if (_autoSaveTimer) clearTimeout(_autoSaveTimer);
+  _autoSaveTimer = setTimeout(() => {
+    _autoSaveTimer = null;
+    manualCloudSave();
+  }, 5000);
+}
+// 창을 숨기거나 닫으려 할 때 기다리던 저장은 바로
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && _autoSaveTimer) { clearTimeout(_autoSaveTimer); _autoSaveTimer = null; manualCloudSave(); }
+});
+window.addEventListener('beforeunload', e => { if (_unsaved && CLOUD_ENABLED) { e.preventDefault(); e.returnValue = ''; } });
+
+// 자동 폴링 (30초) — 마지막으로 본 뒤 바뀐 조각만 받음
+let _pollTimer = null;
+function startPolling() {
+  if (_pollTimer) clearInterval(_pollTimer);
+  _pollTimer = setInterval(pollOnce, 30000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && _pollTimer) pollOnce(); });
+async function pollOnce() {
+  if (document.hidden || _saving || _autoSaveTimer || !CLOUD_ENABLED) return;
+  if (!_base) { // 처음에 못 불러왔으면 (서버 전환 중 등) 다시 시도 — 이 화면에서 입력한 게 없을 때만
+    if (_unsaved) return;
+    const res = await cloudLoad();
+    if (res && (res.cloud._minVersion || 0) <= APP_VERSION) { adoptServer(res); if (!_cloudData.users.includes(getCurrentUser())) setCurrentUser(_cloudData.users[0] || '기본'); renderUserSelect(); refreshAll(); toast('서버 연결됨'); }
+    return;
+  }
+  try {
+    const meta = await cloudPeekMeta();
+    if (!meta) return;
+    if ((meta.data?.minVersion || 0) > APP_VERSION) { markOutdated(); return; }
+    // 몇 초 겹쳐서 받음 (거의 동시에 끝난 저장을 놓치지 않게) — rev 같으면 건너뜀
+    const since = _lastSeen ? new Date(new Date(_lastSeen).getTime() - 5000).toISOString() : '1970-01-01T00:00:00Z';
+    const [profs, days] = await Promise.all([
+      fetchAllRows(T_PROF, 'user_name,data,rev,updated_at', q => q.gt('updated_at', since)),
+      fetchAllRows(T_DAY, 'user_name,day,data,rev,updated_at', q => q.gt('updated_at', since)),
+    ]);
+    if (_saving || _autoSaveTimer) return; // 받는 사이에 입력 시작함 → 다음 폴링에
+    const me = getCurrentUser();
+    let changedAny = false, changedMine = false, seen = _lastSeen || meta.updated_at;
+    // 사용자 탭 목록
+    if (meta.rev !== _base.meta.rev) {
+      const localMeta = stableStr(metaOf(_cloudData));
+      const srvUsers = [...(meta.data?.users || [])];
+      let ready = true;
+      for (const u of srvUsers) if (!_cloudData.profiles[u] && !(await loadUserInto(u))) ready = false;
+      if (localMeta === _base.meta.json && ready) {
+        _cloudData.users = srvUsers;
+        const prevUsers = JSON.parse(_base.meta.json).users || [];
+        prevUsers.forEach(u => { if (!_cloudData.users.includes(u)) { delete _cloudData.profiles[u]; delete _base.prof[u]; delete _base.day[u]; } }); // 다른 곳에서 지운 탭
+        _base.meta = { json: stableStr(metaOf(_cloudData)), rev: meta.rev };
+        if (!_cloudData.users.includes(me)) setCurrentUser(_cloudData.users[0] || '기본');
+        changedAny = true;
+      }
+    }
+    if (meta.updated_at > seen) seen = meta.updated_at;
+    const apply = (kind, r) => {
+      if (r.updated_at > seen) seen = r.updated_at;
+      const u = r.user_name;
+      if (!_cloudData.users.includes(u)) return;
+      const b = kind === 'prof' ? _base.prof[u] : _base.day[u]?.[r.day];
+      if (b && b.rev === r.rev) return; // 이미 가진 것
+      const p = _cloudData.profiles[u] || (_cloudData.profiles[u] = emptyProfile());
+      const local = kind === 'prof' ? profMeta(p) : p.records?.[r.day];
+      const dirty = b ? stableStr(local) !== b.json : local !== undefined;
+      if (dirty) return; // 이 화면에서 고치고 아직 저장 안 한 조각 → 저장할 때 합침
+      if (kind === 'prof') { _cloudData.profiles[u] = { ...r.data, records: p.records || {} }; _base.prof[u] = { json: stableStr(r.data), rev: r.rev }; }
+      else { if (!p.records) p.records = {}; p.records[r.day] = r.data; (_base.day[u] || (_base.day[u] = {}))[r.day] = { json: stableStr(r.data), rev: r.rev }; }
+      changedAny = true;
+      if (u === me) { changedMine = true; delete _histCache[`${u}|${r.day}`]; delete _histMonth[`${u}|${(r.day || '').slice(0, 7)}`]; }
+    };
+    profs.forEach(r => apply('prof', r));
+    days.forEach(r => apply('day', r));
+    _lastSeen = seen;
+    if (changedAny) {
+      localStorage.setItem('maple_cloud_cache', JSON.stringify(_cloudData));
+      renderUserSelect();
+      if (changedMine) refreshAll(); else renderDashboard();
+    }
+  } catch (e) { /* 폴링 실패는 무시 */ }
 }
 
 const DEFAULT_RESOURCES = ['매소', '다조', '경험치', '기운', '상주정', '우유', '이슬', '코젬', '달라심볼'];
@@ -1350,7 +1987,7 @@ function getEmptyCloud() {
   return { users: ['기본'], profiles: { '기본': { characters: [], resources: [...DEFAULT_RESOURCES], records: {}, settlements: {} } } };
 }
 
-// --- Supabase 저장/로드 ---
+// --- 옛 화면 막기 ---
 // 배포 전에 열어둔 옛 탭이 새 데이터 형식을 덮어쓰지 않게: 서버에 더 높은 버전이 보이면 저장을 막고 새로고침 안내
 let _outdated = false;
 function markOutdated() {
@@ -1363,213 +2000,24 @@ function markOutdated() {
   document.body.prepend(b);
 }
 
-// 저장 = "내가 마지막으로 본 버전(_rev)일 때만 덮어쓰기" (DB가 조건 검사 → 동시 저장해도 한쪽이 안 날아감)
-// 실패(누가 먼저 저장)하면 최신을 다시 받아 합치고 재시도. 반환: true 성공 / false 실패 / null 서버 내용으로 되돌림
-async function cloudSave() {
-  if (!CLOUD_ENABLED) { markSaved(); toast('로컬 환경 — 클라우드 저장 차단 (로컬에만 저장됨)'); return true; }
-  if (_outdated) { toast('새 버전이 있어 저장이 막혔습니다 — 새로고침 해주세요', 'error'); return false; }
-  if (_saving) { _saveQueued = true; return true; }
-  if (!_cloudData) return false;
-  _saving = true;
-  let result = false;
-  try {
-    const username = getCurrentUser();
-    for (let attempt = 0; attempt < 4 && result === false; attempt++) {
-      // 1. 서버가 마지막 동기화 이후 바뀌었는지 확인 → 바뀌었을 때만 전체 로드
-      let peek = null, peekErr = null;
-      try { peek = await cloudPeek(); } catch (e) { peekErr = e; }
-      if (peekErr && peekErr.code !== 'PGRST116') throw peekErr; // 네트워크 등 → 덮어쓰지 말고 실패 처리
-      const rowMissing = !!peekErr; // 서버에 아직 행이 없음(첫 저장)
-      if ((peek?.mv || 0) > APP_VERSION) { markOutdated(); break; }
-
-      const merged = _cloudData;
-      let baseRev = peek?.rev ?? null;
-      if (peek && !(peek.rev && peek.rev === _lastRev)) {
-        const latest = await cloudLoad({ keepBase: true });
-        if (!latest) throw new Error('최신 데이터 로드 실패');
-        baseRev = latest._rev ?? null;
-        // 2-a. 내 프로필이 다른 곳(다른 기기·탭)에서 먼저 저장됐나?
-        const remoteMine = JSON.stringify(latest.profiles?.[username] ?? null);
-        const baseMine = _base ? (_base[username] ?? 'null') : remoteMine;
-        if (remoteMine !== baseMine && remoteMine !== JSON.stringify(merged.profiles[username] ?? null)) {
-          if (!confirm(`다른 곳(다른 기기·탭)에서 "${username}" 기록이 먼저 저장됐어요.\n\n확인 = 지금 이 화면 내용으로 저장 (다른 곳에서 넣은 건 사라짐)\n취소 = 서버 내용 불러오기 (이 화면에서 방금 입력한 건 사라짐)`)) {
-            _cloudData = latest;
-            snapBase(latest);
-            localStorage.setItem('maple_cloud_cache', JSON.stringify(_cloudData));
-            renderUserSelect();
-            refreshAll();
-            markSaved();
-            toast('서버 내용으로 불러옴');
-            result = null;
-            break;
-          }
-          if (_base) _base[username] = remoteMine; // 덮어쓰기 선택 → 재시도 때 또 묻지 않게
-        }
-        // 2-b. 다른 유저 프로필은 서버 최신으로, 다른 곳에서 새로 추가된 유저도 반영
-        merged.users.forEach(u => { if (u !== username && latest.profiles?.[u]) merged.profiles[u] = latest.profiles[u]; });
-        (latest.users || []).forEach(u => {
-          if (!merged.users.includes(u) && _base && !(u in _base)) { merged.users.push(u); merged.profiles[u] = latest.profiles[u]; }
-        });
-      }
-      _lastRev = baseRev;
-      merged._minVersion = Math.max(APP_VERSION, merged._minVersion || 0, peek?.mv || 0);
-      const prevRev = merged._rev;
-      merged._rev = newRev();
-
-      // 3. 조건부 저장: 서버 _rev가 baseRev 그대로일 때만
-      let rows, error;
-      if (rowMissing) {
-        ({ data: rows, error } = await _supabase.from('maple_state').insert({ id: STATE_ROW_ID, data: merged }).select('id'));
-      } else {
-        let q = _supabase.from('maple_state').update({ data: merged }).eq('id', STATE_ROW_ID);
-        q = baseRev ? q.eq('data->>_rev', baseRev) : q.is('data->>_rev', null);
-        ({ data: rows, error } = await q.select('id'));
-      }
-      if (error) { merged._rev = prevRev; throw error; }
-      if (rows && rows.length) {
-        _lastRev = merged._rev;
-        snapBase(merged);
-        localStorage.setItem('maple_cloud_cache', JSON.stringify(merged));
-        result = true;
-      } else {
-        merged._rev = prevRev; // 누가 사이에 저장함 → 다시 받아서 재시도
-        _lastRev = null;
-      }
-    }
-  } catch (e) {
-    console.error('Supabase 저장 실패:', e);
-  }
-  _saving = false;
-  if (result === false && !_outdated) { markUnsaved(); toast('클라우드 저장 실패 — 잠시 후 다시 저장해 주세요', 'error'); }
-  if (_saveQueued) { _saveQueued = false; return cloudSave(); }
-  return result;
-}
-
-// 자동 저장 디바운스 (5초)
-let _autoSaveTimer = null;
-function scheduleAutoSave() {
-  markUnsaved();
-  if (_autoSaveTimer) clearTimeout(_autoSaveTimer);
-  _autoSaveTimer = setTimeout(() => {
-    _autoSaveTimer = null;
-    manualCloudSave();
-  }, 5000);
-}
-
-// 자동 폴링 (30초) - 다른 유저 데이터 갱신
-let _pollTimer = null;
-function startPolling() {
-  if (_pollTimer) clearInterval(_pollTimer);
-  _pollTimer = setInterval(pollOnce, 30000);
-}
-// 탭으로 돌아오면 바로 한 번 확인
-document.addEventListener('visibilitychange', () => { if (!document.hidden && _pollTimer) pollOnce(); });
-async function pollOnce() {
-    if (document.hidden) return; // 안 보는 탭은 서버 안 부름
-    if (_saving || _autoSaveTimer) return; // 저장 중이거나 수정 중이면 스킵
-    try {
-      const peek = await cloudPeek();
-      if ((peek.mv || 0) > APP_VERSION) { markOutdated(); return; }
-      if (peek.rev && peek.rev === _lastRev) return; // 변경 없음
-      // keepBase: 기준점은 아래에서 직접 갱신 — 저장 못 한 내 입력이 있는데 다른 기기가 내 기록을 바꿨으면
-      // 기준점을 서버로 옮기면 다음 저장이 충돌 확인 없이 덮어써 버림
-      const cloud = await cloudLoad({ keepBase: true });
-      if (!cloud || !cloud.profiles) return;
-      if ((cloud._minVersion || 0) > APP_VERSION) { markOutdated(); return; }
-      const myUser = getCurrentUser();
-      let updated = false;
-      // 다른 유저 프로필만 갱신
-      Object.keys(cloud.profiles).forEach(user => {
-        if (user !== myUser) {
-          const remote = JSON.stringify(cloud.profiles[user]);
-          const local = JSON.stringify(_cloudData.profiles[user] || {});
-          if (remote !== local) {
-            _cloudData.profiles[user] = cloud.profiles[user];
-            updated = true;
-          }
-        }
-      });
-      // 다른 기기·탭에서 바뀐 내 기록 (이 화면에 저장 안 한 입력이 없을 때만)
-      let mineChanged = false;
-      if (!_unsaved && cloud.profiles[myUser] && JSON.stringify(cloud.profiles[myUser]) !== JSON.stringify(_cloudData.profiles[myUser] || {})) {
-        _cloudData.profiles[myUser] = cloud.profiles[myUser];
-        updated = mineChanged = true;
-      }
-      // 새 유저 추가된 경우
-      cloud.users.forEach(u => {
-        if (!_cloudData.users.includes(u)) {
-          _cloudData.users.push(u);
-          _cloudData.profiles[u] = cloud.profiles[u];
-          updated = true;
-        }
-      });
-      const mineSame = JSON.stringify(cloud.profiles[myUser] ?? null) === JSON.stringify(_cloudData.profiles[myUser] ?? null);
-      if (!_unsaved || mineSame) { _lastRev = cloud._rev ?? null; snapBase(cloud); }
-      else if (_base) { Object.keys(cloud.profiles).forEach(u => { if (u !== myUser) _base[u] = JSON.stringify(cloud.profiles[u]); }); }
-      if (updated) {
-        localStorage.setItem('maple_cloud_cache', JSON.stringify(_cloudData));
-        renderUserSelect();
-        if (mineChanged) refreshAll();
-      }
-    } catch (e) { /* 폴링 실패는 무시 */ }
-}
-
-async function cloudLoad({ keepBase = false } = {}) {
-  if (!CLOUD_ENABLED) return null;
-  try {
-    const { data, error } = await _supabase
-      .from('maple_state')
-      .select('data')
-      .eq('id', STATE_ROW_ID)
-      .single();
-    if (error) { console.error('Supabase 로드 실패:', error); return null; }
-    if (!keepBase) { _lastRev = data?.data?._rev ?? null; snapBase(data?.data); }
-    return data?.data ?? null;
-  } catch (e) {
-    console.error('Supabase 로드 실패:', e);
-    return null;
-  }
-}
-
 async function initCloud() {
   const cached = localStorage.getItem('maple_cloud_cache');
-  if (cached) _cloudData = JSON.parse(cached);
+  if (cached) { try { _cloudData = JSON.parse(cached); } catch (e) { _cloudData = null; } }
 
-  const cloud = await cloudLoad();
-  if (cloud && cloud.users) {
-    // 서버 데이터에 최소 버전이 기록되어 있으면 체크
-    if (cloud._minVersion && APP_VERSION < cloud._minVersion) {
+  const res = await cloudLoad();
+  if (res) {
+    if ((res.cloud._minVersion || 0) > APP_VERSION) {
       alert('앱이 업데이트되었습니다. 페이지를 새로고침합니다.');
       location.reload(true);
       return;
     }
-    _cloudData = cloud;
-    _cloudData._minVersion = APP_VERSION;
-    localStorage.setItem('maple_cloud_cache', JSON.stringify(_cloudData));
+    adoptServer(res);
+  } else if (CLOUD_ENABLED) {
+    toast(_serverReady ? '서버 불러오기 실패 — 마지막으로 본 화면을 보여줘요 (저장은 새로고침 후)' : '서버 전환 중 — 잠시 후 새로고침 해주세요', 'error');
   }
 
-  if (!_cloudData || !_cloudData.users) {
-    _cloudData = getEmptyCloud();
-    const usersRaw = localStorage.getItem('maple_tracker_users');
-    const oldData = localStorage.getItem('maple_daily_tracker');
-    if (usersRaw) {
-      const users = JSON.parse(usersRaw);
-      _cloudData.users = users.list || ['기본'];
-      _cloudData.profiles = {};
-      _cloudData.users.forEach(name => {
-        const raw = localStorage.getItem('maple_tracker_' + name);
-        _cloudData.profiles[name] = raw ? JSON.parse(raw) : { characters: [], resources: [...DEFAULT_RESOURCES], records: {}, settlements: {} };
-      });
-      if (users.current) setCurrentUser(users.current);
-    } else if (oldData) {
-      _cloudData.profiles['기본'] = JSON.parse(oldData);
-    }
-    await cloudSave();
-  }
-
-  if (!_cloudData.users.includes(getCurrentUser())) {
-    setCurrentUser(_cloudData.users[0] || '기본');
-  }
+  if (!_cloudData || !_cloudData.users) _cloudData = getEmptyCloud();
+  if (!_cloudData.users.includes(getCurrentUser())) setCurrentUser(_cloudData.users[0] || '기본');
 
   renderUserSelect();
   refreshAll();
@@ -1723,10 +2171,9 @@ async function manualCloudLoad() {
   if (_unsaved && !confirm('저장하지 않은 변경사항이 있습니다. 클라우드에서 덮어쓰시겠습니까?')) return;
   const btn = document.getElementById('cloudLoadBtn');
   if (btn) { btn.textContent = '불러오는 중...'; btn.disabled = true; }
-  const cloud = await cloudLoad();
-  if (cloud && cloud.users) {
-    _cloudData = cloud;
-    localStorage.setItem('maple_cloud_cache', JSON.stringify(_cloudData));
+  const res = await cloudLoad();
+  if (res && res.cloud.users) {
+    adoptServer(res);
     renderUserSelect();
     refreshAll();
     markSaved();
@@ -2693,11 +3140,13 @@ function renderAssetCalendar() {
   const end = new Date(last); end.setDate(last.getDate() + (3 - last.getDay() + 7) % 7);
   const startS = ds(start), endS = ds(end);
 
-  const dayMeso = {}, dayDajo = {}, ledIn = {}, ledOut = {}, balM = {}, balD = {};
+  const dayMeso = {}, dayDajo = {}, ledIn = {}, ledOut = {}, balM = {}, balD = {}, dayBoss = {};
   Object.keys(data.records || {}).forEach(date => {
     if (date < startS || date > endS) return;
     let m = 0, d = 0;
-    (data.characters || []).forEach(ch => {
+    const bt = bossDayTotal(data, date);
+    if (bt.n) dayBoss[date] = bt.net;
+    (data.characters || []).filter(ch => !isBossChar(data, ch)).forEach(ch => {
       const mr = data.records[date]?.[ch]?.['매소']; if (mr) m += getEarned(mr);
       const dr = data.records[date]?.[ch]?.['다조']; if (dr) d += getEarned(dr);
     });
@@ -2716,7 +3165,7 @@ function renderAssetCalendar() {
   const dp = getDajoPrice();
   const weekOnly = jrPref('cal', 'full') === 'week';
   const sgn = v => v < 0 ? '-' : '+';
-  let monthM = 0, monthD = 0, grid = '', wk = 0;
+  let monthM = 0, monthD = 0, monthB = 0, grid = '', wk = 0;
   const dayVal = s => Math.max(0, (dayMeso[s] || 0) + (dayDajo[s] || 0) * dp);
   let maxWeek = 0;
   const monthVals = [];
@@ -2735,24 +3184,26 @@ function renderAssetCalendar() {
   while (cur <= end) {
     wk++;
     const wkStart = ds(cur);
-    let wm = 0, wd = 0;
+    let wm = 0, wd = 0, wb = 0;
     for (let i = 0; i < 7; i++) {
       const s = ds(cur), inMonth = cur.getMonth() === month, future = s > today;
       const m = dayMeso[s] || 0, d = dayDajo[s] || 0, li = ledIn[s] || 0, lo = ledOut[s] || 0, bm = balM[s] || 0, bdj = balD[s] || 0;
-      wm += m; wd += d;
-      if (inMonth) { monthM += m; monthD += d; }
-      const cls = ['cal2-day', i === 2 ? 'sat' : '', i === 3 ? 'sun' : '', inMonth ? '' : 'other', future ? 'future' : '', (!m && !d && !li && !lo && !bm && !bdj && !future) ? 'empty' : '', s === selected ? 'sel' : '', s === today ? 'is-today' : ''].filter(Boolean).join(' ');
+      const bb = dayBoss[s] || 0;
+      wm += m; wd += d; wb += bb;
+      if (inMonth) { monthM += m; monthD += d; monthB += bb; }
+      const cls = ['cal2-day', i === 2 ? 'sat' : '', i === 3 ? 'sun' : '', inMonth ? '' : 'other', future ? 'future' : '', (!m && !d && !li && !lo && !bm && !bdj && !bb && !future) ? 'empty' : '', s === selected ? 'sel' : '', s === today ? 'is-today' : ''].filter(Boolean).join(' ');
       const heat = maxDay ? Math.min(1, dayVal(s) / maxDay) : 0;
       grid += `<div class="${cls}" style="--h:${heat.toFixed(3)}" onclick="selectDate('${s}')"><div class="dn"><span>${cur.getDate()}</span>${s === today ? '<span class="today-tag">오늘</span>' : ''}</div>`
         + (m ? `<div class="m num"><span class="full">${sgn(m)}${formatMesoMan(Math.abs(m))}</span><span class="short">${m < 0 ? '-' : ''}${Math.floor(Math.abs(m) / 1e8)}억</span></div>` : '')
         + (d ? `<div class="d num"><img src="dajo.png" alt="">${sgn(d)}${Math.abs(d).toLocaleString()}</div>` : '')
+        + (bb ? `<div class="f num c-boss">🗡️ ${sgn(bb)}${formatMesoMan(Math.abs(bb))}</div>` : '')
         + (li || lo ? `<div class="f num">💸 ${[li ? '+' + formatMesoMan(li) : '', lo ? '-' + formatMesoMan(lo) : ''].filter(Boolean).join(' / ')}</div>` : '')
         + (bm || bdj ? `<div class="f num">📊 ${bm ? sgn(bm) + formatMesoMan(Math.abs(bm)) : ''}${bdj ? ' ' + sgn(bdj) + Math.abs(bdj) + '개' : ''}</div>` : '')
         + '</div>';
       cur.setDate(cur.getDate() + 1);
     }
     const tot = wm + wd * dp, now = wkStart === thisThu;
-    grid += `<div class="cal2-wk${now ? ' now' : ''}" style="--h:${maxWeek ? Math.min(1, Math.max(0, tot) / maxWeek).toFixed(3) : 0}"><span class="t">${wk}주차${now ? ' · 이번 주' : ''}</span><b class="num ${tot < 0 ? 'c-neg' : ''}">${sgn(tot)}${formatMesoMan(Math.abs(tot))}</b><span class="s num">메소 ${formatMesoMan(wm)} + 다조 ${wd.toLocaleString()}개</span></div>`;
+    grid += `<div class="cal2-wk${now ? ' now' : ''}" style="--h:${maxWeek ? Math.min(1, Math.max(0, tot) / maxWeek).toFixed(3) : 0}"><span class="t">${wk}주차${now ? ' · 이번 주' : ''}</span><b class="num ${tot < 0 ? 'c-neg' : ''}">${sgn(tot)}${formatMesoMan(Math.abs(tot))}</b><span class="s num">메소 ${formatMesoMan(wm)} + 다조 ${wd.toLocaleString()}개${wb ? ` · 🗡️ ${sgn(wb)}${formatMesoMan(Math.abs(wb))}` : ''}</span></div>`;
   }
   const monthTot = monthM + monthD * dp;
   wrap.innerHTML = `<div class="cal2">
@@ -2761,12 +3212,13 @@ function renderAssetCalendar() {
       <button class="navbtn" onclick="acToday()">오늘</button>
       <span class="hint">한 줄 = 한 주 (목~수) · 날짜 누르면 그날 기록</span>
       <div class="right">
-        <div class="cal2-total"><span class="lbl">${month + 1}월 합계</span><b class="num ${monthTot < 0 ? 'c-neg' : ''}">${sgn(monthTot)}${formatMesoMan(Math.abs(monthTot))}</b><span class="sub num">메소 ${formatMesoMan(monthM)} + 다조 ${monthD.toLocaleString()}개</span></div>
+        <div class="cal2-total"><span class="lbl">${month + 1}월 합계</span><b class="num ${monthTot < 0 ? 'c-neg' : ''}">${sgn(monthTot)}${formatMesoMan(Math.abs(monthTot))}</b><span class="sub num">메소 ${formatMesoMan(monthM)} + 다조 ${monthD.toLocaleString()}개${monthB ? ` · 🗡️ 보스 ${sgn(monthB)}${formatMesoMan(Math.abs(monthB))}` : ''}</span></div>
         <div class="seg"><button class="${weekOnly ? '' : 'on'}" onclick="jrSetPref('cal','full');renderAssetCalendar()">달력</button><button class="${weekOnly ? 'on' : ''}" onclick="jrSetPref('cal','week');renderAssetCalendar()">주간만</button></div>
       </div>
     </div>
     <div class="cal2-grid${weekOnly ? ' weekonly' : ''}">${grid}</div>
   </div>`;
+  markCalendarEdits();
 }
 
 // 경험치 획득량 (레벨+% 방식)
@@ -2825,7 +3277,7 @@ function renderInputSheet() {
   });
   html += '</tr></thead><tbody>';
 
-  data.characters.filter(ch => !isHiddenChar(data, ch) || JR.showHidden).forEach(ch => {
+  data.characters.filter(ch => (!isHiddenChar(data, ch) || JR.showHidden) && !isBossChar(data, ch)).forEach(ch => {
     const settledDate = data.settlements?.[ch]?.lastDate || '';
     const isSettled = settledDate && date <= settledDate;
     const charMode = getCharModeShown(data, ch);
@@ -2905,7 +3357,7 @@ function renderInputSheet() {
   html += '<tr class="sum-row"><td class="row-header">합계</td>';
   data.resources.forEach(r => {
     let sum = 0;
-    data.characters.forEach(ch => { sum += getEarned(data.records?.[date]?.[ch]?.[r]); });
+    data.characters.filter(ch => !isBossChar(data, ch)).forEach(ch => { sum += getEarned(data.records?.[date]?.[ch]?.[r]); });
     const sc = sum > 0 ? 'color:#34d399' : sum < 0 ? 'color:#fb7185' : '';
     html += `<td data-sum-res="${r}" style="${sc}">${formatNum(sum)}</td>`;
   });
@@ -2918,6 +3370,8 @@ function renderInputSheet() {
   html += '</td></tr>';
 
   html += '</tbody></table>';
+  const bossVis = bossCharsOf(data).filter(ch => !isHiddenChar(data, ch) || JR.showHidden);
+  if (bossVis.length) html += `<div class="bc-sheet">${bossVis.map(ch => bossCard(data, ch, date)).join('')}</div>`;
   if (hiddenList.length) html += `<div class="jr-hidden">🙈 숨긴 캐릭터 ${hiddenList.length}명 (${hiddenList.map(jrEsc).join(' · ')}) — 기록·정산은 그대로 <button class="mini-btn" data-act="showhidden">${JR.showHidden ? '다시 접기' : '펼쳐 보기'}</button></div>`;
   wrap.innerHTML = html;
 
@@ -3010,12 +3464,14 @@ function renameCharMeta(data, oldName, newName) {
   if (data.resModes?.[oldName] !== undefined) { data.resModes[newName] = data.resModes[oldName]; delete data.resModes[oldName]; }
   if (data.hiddenChars) data.hiddenChars = data.hiddenChars.map(c => c === oldName ? newName : c);
   if (data.mainChar === oldName) data.mainChar = newName;
+  if (Array.isArray(data.bossChars)) data.bossChars = data.bossChars.map(c => c === oldName ? newName : c);
 }
 function deleteCharMeta(data, name) {
   if (data.charModes) delete data.charModes[name];
   if (data.resModes) delete data.resModes[name];
   if (data.hiddenChars) data.hiddenChars = data.hiddenChars.filter(c => c !== name);
   if (data.mainChar === name) delete data.mainChar;
+  if (Array.isArray(data.bossChars)) data.bossChars = data.bossChars.filter(c => c !== name);
 }
 
 const isExpField = f => f === 'beforeLv' || f === 'beforePct' || f === 'afterLv' || f === 'afterPct';
@@ -3075,6 +3531,7 @@ function renderInputTable() {
   } else {
     renderInputCards();
   }
+  renderJrHist();
 }
 
 function jrInput(meta, field, val, placeholder, opts = {}) {
@@ -3162,6 +3619,167 @@ function jrCard(data, ch, date, fav, used) {
   return h + `</div>`;
 }
 
+// ===== 🗡️ 보스 분배 카드 =====
+// 보스 분배용 캐릭터(예: "너굴보스 분배")는 일지에서 보스 줄 카드로 보임.
+// 줄 = { id, boss, amount(+받을 돈 / −줄 돈), memo } → records[날짜][캐릭터]['매소'] = { before:0, after: 합계, g:1, items:[…] }
+// 합계가 그 캐릭터 메소로 저장돼서 부주 정산 시트·현금 정산은 지금 그대로.
+const BOSS_DEFAULT = ['검은마법사', '세렌', '칼로스', '카링', '림보', '발드릭스', '유피테르', '찬란한 흉성', '하드 스우', '하드 데미안'];
+const BC = { sign: 1, edit: false };
+function isBossChar(data, ch) { return Array.isArray(data.bossChars) ? data.bossChars.includes(ch) : /분배/.test(ch); }
+function bossCharsOf(data) { return (data.characters || []).filter(c => isBossChar(data, c)); }
+function bossList(data) { return Array.isArray(data.bossList) ? data.bossList : [...BOSS_DEFAULT]; }
+function bossItemsOf(rec) {
+  if (!rec || typeof rec !== 'object') return [];
+  if (Array.isArray(rec.items)) return rec.items;
+  const v = getEarned(rec);
+  return v ? [{ id: 'legacy', boss: '', amount: v, memo: '' }] : [];
+}
+function bossWriteItems(data, d, ch, items) {
+  if (!data.records[d]) data.records[d] = {};
+  if (!data.records[d][ch]) data.records[d][ch] = {};
+  if (!items.length) delete data.records[d][ch]['매소'];
+  else data.records[d][ch]['매소'] = { before: 0, after: items.reduce((t, i) => t + (Number(i.amount) || 0), 0), g: 1, items };
+}
+function bossDayTotal(data, date) {
+  let inc = 0, out = 0, n = 0;
+  bossCharsOf(data).forEach(ch => bossItemsOf(data.records?.[date]?.[ch]?.['매소']).forEach(i => { n++; const v = Number(i.amount) || 0; if (v >= 0) inc += v; else out -= v; }));
+  return { inc, out, n, net: inc - out };
+}
+const bcSign = n => `${n < 0 ? '−' : '+'}${formatMeso(Math.abs(Number(n) || 0))}`;
+
+function bossCard(data, ch, date) {
+  const rows = bossItemsOf(data.records?.[date]?.[ch]?.['매소']);
+  const net = rows.reduce((t, i) => t + (Number(i.amount) || 0), 0);
+  const settled = data.settlements?.[ch]?.lastDate || '';
+  const locked = !!settled && date <= settled;
+  const dis = locked ? ' disabled' : '';
+  const list = bossList(data);
+  const recent = [];
+  Object.keys(data.records || {}).sort().reverse().slice(0, 60).forEach(d => bossItemsOf(data.records[d]?.[ch]?.['매소']).forEach(i => { if (i.boss && list.includes(i.boss) && !recent.includes(i.boss)) recent.push(i.boss); }));
+  const quick = [...new Set([...recent, ...list])].slice(0, 10);
+  const a = jrEsc(ch);
+  const row = i => `<div class="bc-row" data-bcid="${jrEsc(String(i.id))}">
+      <input class="jr-in bc-boss" data-bcf="boss" list="bcBossList" value="${jrEsc(i.boss || '')}" placeholder="보스"${dis}>
+      <button class="bc-sign ${i.amount < 0 ? 'out' : 'in'}" data-bcsign title="눌러서 받을 돈 / 줄 돈 바꾸기"${dis}>${i.amount < 0 ? '줄 돈' : '받을 돈'}</button>
+      <div class="mzw"><input class="jr-in" data-bcf="amount" inputmode="decimal" autocomplete="off" value="${i.amount ? formatMeso(Math.abs(Number(i.amount))) : ''}" placeholder="판매 대기"${dis}><div class="live">${i.amount ? bcSign(i.amount) + ' 메소' : ''}</div></div>
+      <input class="jr-in bc-memo" data-bcf="memo" value="${jrEsc(i.memo || '')}" placeholder="${i.id === 'legacy' ? '예전 기록 — 보스·아이템 적기' : '아이템 · 누가 팜 (선택)'}"${dis}>
+      ${locked ? '<span></span>' : '<button class="bc-x" data-bcdel title="지우기">✕</button>'}</div>`;
+  return `<div class="jr-card bc-card${locked ? ' locked' : ''}" data-bcch="${a}">
+    <div class="jr-head"><span class="jr-name" data-act="rename" data-ch="${a}" title="더블클릭 = 이름 바꾸기">${a}</span><span class="bc-badge">🗡️ 보스 분배</span>
+      ${locked ? `<span class="badge-lock">🔒 ${settled.slice(5)}까지 정산 완료</span>` : '<span class="hint">아직 안 받은 돈 · 줄 돈 → 부주 정산에 남음</span>'}
+      <span class="jr-csum num ${net < 0 ? 'c-neg' : 'c-good'}">${rows.length ? `${net < 0 ? '−' : '+'}${formatMesoMan(Math.abs(net))} · ${rows.length}건` : ''}</span></div>
+    <div class="jr-body">
+      <div class="bc-row bc-hdr"><span>보스</span><span></span><span style="text-align:right">금액 (5.4 = 5.4억)</span><span class="bc-memo">메모</span><span></span></div>
+      ${rows.map(row).join('') || '<div class="bc-empty">이날 보스 분배 기록 없음</div>'}
+      ${locked ? '' : `<div class="bc-row bc-add">
+        <input class="jr-in bc-boss" data-bca="boss" list="bcBossList" placeholder="+ 보스">
+        <button class="bc-sign ${BC.sign > 0 ? 'in' : 'out'}" data-bca="sign">${BC.sign > 0 ? '받을 돈' : '줄 돈'}</button>
+        <div class="mzw"><input class="jr-in" data-bca="amt" inputmode="decimal" autocomplete="off" placeholder="금액"><div class="live" data-bca="live"></div></div>
+        <input class="jr-in bc-memo" data-bca="memo" placeholder="메모 (선택) → Enter">
+        <span></span></div>
+      ${BC.edit
+        ? `<div class="bc-quick bc-edit"><b>보스 목록</b> ${list.map(b => `<span class="bc-chip">${jrEsc(b)}<button data-bcrm="${jrEsc(b)}" title="목록에서 빼기 (기록은 그대로)">✕</button></span>`).join('')}
+            <input class="jr-in" data-bca="newboss" placeholder="새 보스 이름 → Enter"><button data-bcedit>완료</button></div>`
+        : `<div class="bc-quick">자주: ${quick.map(b => `<button data-bcq="${jrEsc(b)}">${jrEsc(b)}</button>`).join('')}<button class="add" data-bcedit title="보스 추가 · 빼기">＋ 보스 추가 · 편집</button></div>`}`}
+      <datalist id="bcBossList">${list.map(b => `<option value="${jrEsc(b)}">`).join('')}</datalist>
+    </div></div>`;
+}
+
+function bcEdit(ch, fn) {
+  const data = loadData(), date = _selectedDate;
+  const items = fn(bossItemsOf(data.records?.[date]?.[ch]?.['매소']).map(i => ({ ...i })));
+  bossWriteItems(data, date, ch, items);
+  saveData(data);
+  renderInputTable(); renderAssetCalendar(); renderDashboard();
+}
+function bcAdd(card) {
+  const ch = card.dataset.bcch, q = a => card.querySelector(`[data-bca="${a}"]`);
+  const boss = q('boss').value.trim(), raw = q('amt').value.trim();
+  const amt = Math.abs(parseMesoAmount(raw)) * (BC.sign < 0 || /^-/.test(raw) ? -1 : 1);
+  if (!boss && !amt) { toast('보스나 금액을 적어주세요', 'error'); return; }
+  const data = loadData();
+  if (boss && !bossList(data).includes(boss)) { data.bossList = [...bossList(data), boss]; saveData(data); toast(`'${boss}' 보스 목록에 추가됨`); }
+  BC.sign = 1;
+  bcEdit(ch, items => [...items, { id: String(Date.now()), boss, amount: amt, memo: q('memo').value.trim() }]);
+  setTimeout(() => document.querySelector(`.bc-card[data-bcch="${CSS.escape(ch)}"] [data-bca="boss"]`)?.focus(), 0);
+}
+function bcLive(card) {
+  const a = card?.querySelector('[data-bca="amt"]'), l = card?.querySelector('[data-bca="live"]');
+  if (!a || !l) return;
+  const n = parseMesoAmount(a.value), neg = BC.sign < 0 || /^-/.test(a.value.trim());
+  l.textContent = n ? `${neg ? '−' : '+'}${formatMeso(Math.abs(n))} 메소` : '';
+  l.classList.toggle('neg', neg);
+}
+document.addEventListener('click', e => {
+  const t = e.target, card = t.closest('.bc-card');
+  if (!card) return;
+  const ch = card.dataset.bcch;
+  let b;
+  if ((b = t.closest('[data-bca="sign"]'))) { BC.sign *= -1; b.className = 'bc-sign ' + (BC.sign > 0 ? 'in' : 'out'); b.textContent = BC.sign > 0 ? '받을 돈' : '줄 돈'; bcLive(card); return; }
+  if ((b = t.closest('[data-bcsign]'))) { const id = b.closest('[data-bcid]').dataset.bcid; bcEdit(ch, it => it.map(x => String(x.id) === id ? { ...x, amount: -(Number(x.amount) || 0) } : x)); return; }
+  if ((b = t.closest('[data-bcdel]'))) { const id = b.closest('[data-bcid]').dataset.bcid; bcEdit(ch, it => it.filter(x => String(x.id) !== id)); toast('지움 — 위 "이날 고친 것"에서 되돌릴 수 있어요'); return; }
+  if ((b = t.closest('[data-bcq]'))) { card.querySelector('[data-bca="boss"]').value = b.dataset.bcq; card.querySelector('[data-bca="amt"]').focus(); return; }
+  if ((b = t.closest('[data-bcedit]'))) { BC.edit = !BC.edit; renderInputTable(); if (BC.edit) setTimeout(() => document.querySelector('[data-bca="newboss"]')?.focus(), 0); return; }
+  if ((b = t.closest('[data-bcrm]'))) { const data = loadData(), v = b.dataset.bcrm; data.bossList = bossList(data).filter(x => x !== v); saveData(data); renderInputTable(); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset?.bca === 'amt') bcLive(t.closest('.bc-card'));
+  if (t.dataset?.bcf === 'amount') { const n = parseMesoAmount(t.value); t.nextElementSibling.textContent = n ? formatMeso(Math.abs(n)) + ' 메소' : ''; }
+});
+document.addEventListener('change', e => {
+  const t = e.target, f = t.dataset?.bcf;
+  if (!f) return;
+  const card = t.closest('.bc-card'), id = t.closest('[data-bcid]').dataset.bcid, v = t.value;
+  bcEdit(card.dataset.bcch, it => it.map(x => {
+    if (String(x.id) !== id) return x;
+    if (f === 'amount') { const sign = /^-/.test(v.trim()) || Number(x.amount) < 0 ? -1 : 1; return { ...x, amount: sign * Math.abs(parseMesoAmount(v)) }; }
+    return { ...x, [f]: v.trim() };
+  }));
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const a = e.target.dataset?.bca;
+  if (!a) return;
+  const card = e.target.closest('.bc-card');
+  if (a === 'newboss') {
+    const v = e.target.value.trim();
+    if (!v) return;
+    const data = loadData();
+    if (!bossList(data).includes(v)) { data.bossList = [...bossList(data), v]; saveData(data); }
+    renderInputTable();
+    setTimeout(() => document.querySelector('[data-bca="newboss"]')?.focus(), 0);
+    return;
+  }
+  if (a === 'boss') return setTimeout(() => card.querySelector('[data-bca="amt"]').focus(), 0);
+  if (a === 'amt' && !card.querySelector('[data-bca="memo"]').value) return setTimeout(() => card.querySelector('[data-bca="memo"]').focus(), 0);
+  bcAdd(card);
+});
+
+// 설정: 캐릭터를 보스 분배용으로 / 일반으로
+function toggleBossChar(i) {
+  const data = loadData(), ch = data.characters[i];
+  const cur = bossCharsOf(data);
+  data.bossChars = cur.includes(ch) ? cur.filter(c => c !== ch) : [...cur, ch];
+  saveData(data);
+  renderSettings(); renderInputTable(); renderAssetCalendar(); renderDashboard(); renderHistory();
+  toast(data.bossChars.includes(ch) ? `"${ch}" → 보스 분배 카드로` : `"${ch}" → 일반 캐릭터로`);
+}
+
+// 설정: 예전 돈 흐름 기록 (읽기 전용)
+function renderLedgerArchive() {
+  const el = document.getElementById('ledgerArchive');
+  if (!el) return;
+  const list = (loadData().ledger || []).slice().sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+  if (!list.length) { el.closest('.setting-section').style.display = 'none'; return; }
+  el.closest('.setting-section').style.display = '';
+  el.innerHTML = `<div class="hint" style="margin-bottom:6px">돈 흐름 칸은 없어졌고, 예전에 적은 ${list.length}건은 여기서 보기만 할 수 있어요 (대시보드 합계엔 그대로 포함)</div>
+    <details><summary>펼쳐 보기</summary><div class="la-list">${list.map(e => {
+      const inc = e.type === 'income', dajo = e.currency === 'dajo';
+      return `<div class="la-row"><span class="num">${e.date}</span><span>${CAT_EMOJI[e.category] || '📌'} ${jrEsc(e.category || '기타')}</span><span class="m">${jrEsc(e.memo || '')}</span><b class="num ${inc ? 'c-good' : 'c-neg'}">${inc ? '+' : '-'}${dajo ? Number(e.amount).toLocaleString() + '개' : formatMeso(Number(e.amount))}</b></div>`;
+    }).join('')}</div></details>`;
+}
+
 function renderInputCards() {
   const data = loadData();
   const wrap = document.getElementById('inputTableWrap');
@@ -3177,7 +3795,7 @@ function renderInputCards() {
   const hidden = data.characters.filter(ch => isHiddenChar(data, ch));
   const phase = jrPref('phase', 'both');
   let h = `<div class="jr-tip">💡 게임 인벤 보면서 <b>캐릭터 하나씩 위→아래로</b> · <b>Enter = 다음 칸</b> · 메소는 숫자 그대로 치면 아래에 <span class="c-meso">억·만</span>으로 보여줌 · 잔고형은 회색 = 어제 끝 값(그대로면 비워둬도 됨)</div>`;
-  h += `<div class="jr-cards phase-${phase}">${visible.map(ch => jrCard(data, ch, date, fav, used[ch])).join('')}</div>`;
+  h += `<div class="jr-cards phase-${phase}">${visible.map(ch => isBossChar(data, ch) ? bossCard(data, ch, date) : jrCard(data, ch, date, fav, used[ch])).join('')}</div>`;
   h += `<div class="jr-sum" id="jrSum"></div>`;
   if (hidden.length) h += `<div class="jr-hidden">🙈 숨긴 캐릭터 ${hidden.length}명 (${hidden.map(jrEsc).join(' · ')}) — 기록·정산은 그대로 <button class="mini-btn" data-act="showhidden">${JR.showHidden ? '다시 접기' : '펼쳐 보기'}</button></div>`;
   h += `<div class="jr-add"><input type="text" id="inlineAddChar" placeholder="+ 캐릭터 추가 (이름 → Enter)"></div>`;
@@ -3223,7 +3841,7 @@ function jrRecalc() {
   });
   // 카드별 요약 + 오늘 합계
   const sums = {};
-  data.characters.forEach(ch => {
+  data.characters.filter(ch => !isBossChar(data, ch)).forEach(ch => {
     const day = data.records?.[date]?.[ch] || {};
     const got = [];
     (data.resources || []).forEach(r => {
@@ -3243,6 +3861,8 @@ function jrRecalc() {
       const t = r === '경험치' ? `${v > 0 ? '+' : ''}${v.toFixed(3)}%` : (v > 0 ? '+' : '-') + jrFmtVal(r, Math.abs(v)) + (r === '다조' ? '개' : '');
       return `<span class="chip"><span class="rk">${r === '매소' ? '메소' : r}</span><span class="num ${r === '매소' ? 'c-meso' : r === '다조' ? 'c-dajo' : ''}">${t}</span></span>`;
     }).join('') : '<span class="hint">아직 입력 없음</span>');
+    const bt = bossDayTotal(data, date);
+    if (bt.n) sumEl.innerHTML += `<span class="chip bc-chip-sum"><span class="rk">🗡️ 보스 분배</span><span class="num ${bt.net < 0 ? 'c-neg' : 'c-good'}">${bt.net < 0 ? '-' : '+'}${formatMesoMan(Math.abs(bt.net))}</span></span>`;
   }
 }
 
@@ -3445,7 +4065,7 @@ function updateSums() {
       el.style.color = totalPct > 0 ? '#34d399' : totalPct < 0 ? '#fb7185' : '';
     } else {
       let sum = 0;
-      data.characters.forEach(ch => { sum += getEarned(data.records?.[date]?.[ch]?.[r]); });
+      data.characters.filter(ch => !isBossChar(data, ch)).forEach(ch => { sum += getEarned(data.records?.[date]?.[ch]?.[r]); });
       el.textContent = formatNum(sum);
       el.style.color = sum > 0 ? '#34d399' : sum < 0 ? '#fb7185' : '';
     }
@@ -4562,6 +5182,7 @@ function renderHistory() {
         <div class="who">
           <div class="name">${a}${data.mainChar === ch ? ' <span class="badge-main">본주</span>' : ''}${isHiddenChar(data, ch) ? ' <span class="badge-hidden">일지에서 숨김</span>' : ''}</div>
           <div class="meta">${lastDate ? '이전 전체 정산 ' + lastDate : '전체 정산한 적 없음'}</div>
+          ${isBossChar(data, ch) ? (() => { const bs = []; Object.keys(data.records || {}).filter(d => d > lastDate).sort().reverse().forEach(d => bossItemsOf(data.records[d]?.[ch]?.['매소']).forEach(i => { if (i.boss && !bs.includes(i.boss)) bs.push(i.boss); })); return `<div class="meta c-boss">🗡️ 보스 분배${bs.length ? ' · ' + bs.slice(0, 4).map(jrEsc).join(' · ') : ''}</div>`; })() : ''}
           ${hasHist ? `<button class="mini-btn" data-settle-arrow="${a}" onclick="toggleSettleHistory(this.dataset.settleArrow)">▶ 이력 ${state.entries.length}건${lockedEntries.length ? ` · 🔒${lockedEntries.length}` : ''}</button>` : ''}
         </div>
         <div class="chips-wrap"><div class="chips">${chips || '<span class="hint">없음</span>'}</div>
@@ -4815,6 +5436,7 @@ function renderSettings() {
   renderList('charList', data.characters, 'char');
   renderList('resList', data.resources, 'res');
   renderResourcePriceList();
+  renderLedgerArchive();
 }
 
 function renderList(containerId, items, type) {
@@ -4824,6 +5446,7 @@ function renderList(containerId, items, type) {
     const row = document.createElement('div');
     row.className = 'item-row';
     row.innerHTML = `
+      ${type === 'char' ? `<button class="btn-move bc-toggle${isBossChar(loadData(), item) ? ' on' : ''}" onclick="toggleBossChar(${i})" title="켜면 일지에서 보스 분배 카드(보스 · 받을 돈/줄 돈 · 금액 · 메모)로 보임">🗡️</button>` : ''}
       ${type === 'res' ? `<button class="btn-move fav-star${getFavRes(loadData()).includes(item) ? ' on' : ''}" onclick="toggleFavRes(${i})" title="★ = 일지 '자주 쓰는 재화'에 기본으로 보임">★</button>` : ''}
       <span class="item-name" data-type="${type}" data-index="${i}" title="클릭하여 수정">${item}</span>
       <button class="btn-move" onclick="moveItem('${type}',${i},-1)" ${i === 0 ? 'disabled' : ''}>▲</button>
@@ -5165,7 +5788,7 @@ function renderTodayCards() {
   const data = loadData();
   const date = _selectedDate;
   let farmM = 0, farmD = 0;
-  (data.characters || []).forEach(ch => {
+  (data.characters || []).filter(ch => !isBossChar(data, ch)).forEach(ch => {
     const mr = data.records?.[date]?.[ch]?.['매소']; if (mr) farmM += getEarned(mr);
     const dr = data.records?.[date]?.[ch]?.['다조']; if (dr) farmD += getEarned(dr);
   });
@@ -5177,14 +5800,15 @@ function renderTodayCards() {
     const v = (Number(e.amount) || 0) * (e.currency === 'dajo' ? dp : 1);
     if (e.type === 'income') inc += v; else out += v;
   });
-  const net = farmM + farmD * dp + inc - out;
+  const bt = bossDayTotal(data, date);
+  const net = farmM + farmD * dp + bt.net + inc - out;
   const sg = v => v < 0 ? '-' : '+';
   const label = date === todayStr() ? '오늘' : `${Number(date.slice(5, 7))}/${Number(date.slice(8))}`;
   el.innerHTML = `
-    <div class="tcard"><div class="lbl">${label} 사냥 메소</div><div class="val num c-meso" title="${formatMeso(farmM)}">${sg(farmM)}${formatMesoMan(Math.abs(farmM))}</div><div class="sub">재획 기록 합계</div></div>
+    <div class="tcard"><div class="lbl">${label} 사냥 메소</div><div class="val num c-meso" title="${formatMeso(farmM)}">${sg(farmM)}${formatMesoMan(Math.abs(farmM))}</div><div class="sub">재획 기록 합계 (보스 분배 빼고)</div></div>
     <div class="tcard"><div class="lbl">다조</div><div class="val num c-dajo">${sg(farmD)}${Math.abs(farmD).toLocaleString()}개</div><div class="sub">≈ ${formatMesoMan(Math.abs(farmD * dp))} (${formatMeso(dp)}/개)</div></div>
-    <div class="tcard"><div class="lbl">수입 / 지출</div><div class="val num"><span class="c-good">+${formatMesoMan(inc)}</span> <span class="c-neg" style="font-size:14px">-${formatMesoMan(out)}</span></div><div class="sub">돈 흐름 ${cnt}건</div></div>
-    <div class="tcard net"><div class="lbl">${label} 순증</div><div class="val num ${net < 0 ? 'c-neg' : 'c-good'}" title="${formatMeso(net)}">${sg(net)}${formatMesoMan(Math.abs(net))}</div><div class="sub">사냥 + 다조 환산 + 들어옴 − 나감</div></div>`;
+    <div class="tcard"><div class="lbl">🗡️ 보스 분배</div><div class="val num ${bt.net < 0 ? 'c-neg' : 'c-good'}" title="${formatMeso(bt.net)}">${sg(bt.net)}${formatMesoMan(Math.abs(bt.net))}</div><div class="sub">${bt.n ? `받을 돈 +${formatMesoMan(bt.inc)}${bt.out ? ` · 줄 돈 -${formatMesoMan(bt.out)}` : ''} · ${bt.n}건` : '보스 분배 카드 합계'}${cnt ? ` · 예전 돈 흐름 ${sg(inc - out)}${formatMesoMan(Math.abs(inc - out))}` : ''}</div></div>
+    <div class="tcard net"><div class="lbl">${label} 순증</div><div class="val num ${net < 0 ? 'c-neg' : 'c-good'}" title="${formatMeso(net)}">${sg(net)}${formatMesoMan(Math.abs(net))}</div><div class="sub">사냥 + 다조 환산 + 보스 분배</div></div>`;
 }
 
 function renderBalanceSection() {
@@ -5233,9 +5857,11 @@ function renderDashboard() {
   const thu = new Date(now);
   thu.setDate(now.getDate() - diff);
   const thuStr = `${thu.getFullYear()}-${String(thu.getMonth()+1).padStart(2,'0')}-${String(thu.getDate()).padStart(2,'0')}`;
-  let weekMeso = 0, weekDajo = 0, allMeso = 0, allDajoEarned = 0;
+  let weekMeso = 0, weekDajo = 0, allMeso = 0, allDajoEarned = 0, weekBoss = 0, allBoss = 0;
   Object.keys(data.records || {}).forEach(date => {
-    (data.characters || []).forEach(ch => {
+    const bt = bossDayTotal(data, date);
+    allBoss += bt.net; if (date >= thuStr) weekBoss += bt.net;
+    (data.characters || []).filter(ch => !isBossChar(data, ch)).forEach(ch => {
       const mesoRec = data.records[date]?.[ch]?.['매소'];
       const dajoRec = data.records[date]?.[ch]?.['다조'];
       const mesoEarned = mesoRec ? getEarned(mesoRec) : 0;
@@ -5292,9 +5918,9 @@ function renderDashboard() {
   const allNetColor = allNet > 0 ? '#ef4444' : allNet < 0 ? '#60a5fa' : '#C1C2C5';
 
   // 순 메소 (재획 + 가계부 + 잔고 변동)
-  const weekMesoNet = weekMeso + weekMesoIncome - weekMesoExpense + weekBalMeso;
+  const weekMesoNet = weekMeso + weekBoss + weekMesoIncome - weekMesoExpense + weekBalMeso;
   const weekMesoNetColor = weekMesoNet > 0 ? '#ef4444' : weekMesoNet < 0 ? '#60a5fa' : '#C1C2C5';
-  const allMesoNet = allMeso + mesoIncome - mesoExpense + allBalMeso;
+  const allMesoNet = allMeso + allBoss + mesoIncome - mesoExpense + allBalMeso;
   const allMesoNetColor = allMesoNet > 0 ? '#ef4444' : allMesoNet < 0 ? '#60a5fa' : '#C1C2C5';
   // 순 다조 (재획 + 가계부 + 잔고 변동)
   const weekDajoNet = weekDajo + weekDajoIncome - weekDajoExpense + weekBalDajo;
@@ -5307,9 +5933,10 @@ function renderDashboard() {
   const sgn = v => v < 0 ? '-' : '+';
   const mesoCls = v => v < 0 ? 'c-neg' : 'c-meso';
   const dajoTxt = v => `${sgn(v)}${Math.abs(v).toLocaleString()}개`;
-  const breakTxt = (farm, inc, exp, bal, isDajo) => {
+  const breakTxt = (farm, inc, exp, bal, isDajo, boss) => {
     const f = v => isDajo ? Math.abs(v).toLocaleString() : formatMesoMan(Math.abs(v));
     const parts = [`재획 ${sgn(farm)}${f(farm)}`];
+    if (boss) parts.push(`보스 ${sgn(boss)}${f(boss)}`);
     if (inc || exp) parts.push(`수입지출 ${inc ? '+' + f(inc) : ''}${exp ? ' -' + f(exp) : ''}`);
     if (bal) parts.push(`잔고 ${sgn(bal)}${f(bal)}`);
     return parts.length > 1 ? `<div class="dash-break">${parts.join(' · ')}</div>` : '';
@@ -5323,20 +5950,16 @@ function renderDashboard() {
 
   let html = '';
   html += card('이번 주', thuStr.slice(5) + ' ~', mv(weekMesoNet), mesoCls(weekMesoNet), dajoTxt(weekDajoNet),
-    breakTxt(weekMeso, weekMesoIncome, weekMesoExpense, weekBalMeso), breakTxt(weekDajo, weekDajoIncome, weekDajoExpense, weekBalDajo, true));
+    breakTxt(weekMeso, weekMesoIncome, weekMesoExpense, weekBalMeso, false, weekBoss), breakTxt(weekDajo, weekDajoIncome, weekDajoExpense, weekBalDajo, true));
   html += card('전체 누적', '', mv(allMesoNet), mesoCls(allMesoNet), dajoTxt(allDajoNet),
-    breakTxt(allMeso, mesoIncome, mesoExpense, allBalMeso), breakTxt(allDajoEarned, dajoIncome, dajoExpense, allBalDajo, true));
-  let balSub = '<span class="sub">기록 없음</span>';
-  if (latestBalDate) {
-    const days = Math.round((new Date(todayStr() + 'T00:00:00') - new Date(latestBalDate + 'T00:00:00')) / 864e5);
-    balSub = days > 7
-      ? `<span class="dash-stale" style="margin-left:auto">⚠ ${latestBalDate.slice(5)} 기록 · ${days >= 60 ? Math.round(days / 30) + '개월' : days + '일'} 전</span>`
-      : `<span class="sub">${latestBalDate.slice(5)} 기록</span>`;
-  }
-  html += `<div class="dash-card"><h4>현재 보유 ${balSub}</h4><div class="dash-pair">
-      <div><div class="dash-value c-meso" title="${latestBal ? formatMeso(latestBal.meso || 0) : ''}">${latestBal ? formatMesoMan(latestBal.meso || 0) : '—'}</div><div class="dash-k"><img src="meso.png" alt="">메소</div>${latestBal ? '' : '<div class="dash-break">일지 → 잔고에 총 메소 적으면 표시</div>'}</div>
-      <div><div class="dash-value c-dajo">${latestBal ? (latestBal.dajo || 0).toLocaleString() + '개' : '—'}</div><div class="dash-k"><img src="dajo.png" alt="">다조</div></div>
+    breakTxt(allMeso, mesoIncome, mesoExpense, allBalMeso, false, allBoss), breakTxt(allDajoEarned, dajoIncome, dajoExpense, allBalDajo, true));
+  if (bossCharsOf(data).length) {
+    const bv = v => `${v < 0 ? '-' : v > 0 ? '+' : ''}${formatMesoMan(Math.abs(v))}`;
+    html += `<div class="dash-card"><h4>🗡️ 보스 분배 <span class="sub">받을 돈 − 줄 돈</span></h4><div class="dash-pair">
+      <div><div class="dash-value ${weekBoss < 0 ? 'c-neg' : 'c-good'}" title="${formatMeso(weekBoss)}">${bv(weekBoss)}</div><div class="dash-k">이번 주</div></div>
+      <div><div class="dash-value ${allBoss < 0 ? 'c-neg' : 'c-good'}" title="${formatMeso(allBoss)}">${bv(allBoss)}</div><div class="dash-k">전체 누적</div></div>
     </div></div>`;
+  }
   wrap.innerHTML = html;
 }
 
@@ -6167,8 +6790,7 @@ renderBalanceSection();
 renderDistribute();
 initDistribute();
 // 저장된 최상단 뷰 복원
-const _savedTopView = localStorage.getItem('maple_top_view');
-if (_savedTopView === 'bossdist') setTopView('bossdist');
+localStorage.setItem('maple_top_view', 'tracker'); // 보스 분배 화면은 없어짐 → 일지의 보스 분배 카드로
 // 클라우드 동기화 (비동기)
 initCloud();
 

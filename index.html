@@ -1440,7 +1440,7 @@ async function cloudSave() {
     console.error('Supabase 저장 실패:', e);
   }
   _saving = false;
-  if (result === false && !_outdated) toast('클라우드 저장 실패 — 잠시 후 다시 저장해 주세요', 'error');
+  if (result === false && !_outdated) { markUnsaved(); toast('클라우드 저장 실패 — 잠시 후 다시 저장해 주세요', 'error'); }
   if (_saveQueued) { _saveQueued = false; return cloudSave(); }
   return result;
 }
@@ -1471,7 +1471,9 @@ async function pollOnce() {
       const peek = await cloudPeek();
       if ((peek.mv || 0) > APP_VERSION) { markOutdated(); return; }
       if (peek.rev && peek.rev === _lastRev) return; // 변경 없음
-      const cloud = await cloudLoad();
+      // keepBase: 기준점은 아래에서 직접 갱신 — 저장 못 한 내 입력이 있는데 다른 기기가 내 기록을 바꿨으면
+      // 기준점을 서버로 옮기면 다음 저장이 충돌 확인 없이 덮어써 버림
+      const cloud = await cloudLoad({ keepBase: true });
       if (!cloud || !cloud.profiles) return;
       if ((cloud._minVersion || 0) > APP_VERSION) { markOutdated(); return; }
       const myUser = getCurrentUser();
@@ -1501,6 +1503,9 @@ async function pollOnce() {
           updated = true;
         }
       });
+      const mineSame = JSON.stringify(cloud.profiles[myUser] ?? null) === JSON.stringify(_cloudData.profiles[myUser] ?? null);
+      if (!_unsaved || mineSame) { _lastRev = cloud._rev ?? null; snapBase(cloud); }
+      else if (_base) { Object.keys(cloud.profiles).forEach(u => { if (u !== myUser) _base[u] = JSON.stringify(cloud.profiles[u]); }); }
       if (updated) {
         localStorage.setItem('maple_cloud_cache', JSON.stringify(_cloudData));
         renderUserSelect();

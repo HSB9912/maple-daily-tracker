@@ -3467,7 +3467,9 @@ function renameCharMeta(data, oldName, newName) {
   if (data.resModes?.[oldName] !== undefined) { data.resModes[newName] = data.resModes[oldName]; delete data.resModes[oldName]; }
   if (data.hiddenChars) data.hiddenChars = data.hiddenChars.map(c => c === oldName ? newName : c);
   if (data.mainChar === oldName) data.mainChar = newName;
-  if (Array.isArray(data.bossChars)) data.bossChars = data.bossChars.map(c => c === oldName ? newName : c);
+  // 이름에 '분배'가 있어서 자동으로 보스 카드였던 캐릭터: 이름 바꿔도 보스 카드로 남게 지정을 굳힘
+  if (!Array.isArray(data.bossChars)) data.bossChars = (data.characters || []).filter(c => /분배/.test(c === newName ? oldName : c));
+  data.bossChars = data.bossChars.map(c => c === oldName ? newName : c);
 }
 function deleteCharMeta(data, name) {
   if (data.charModes) delete data.charModes[name];

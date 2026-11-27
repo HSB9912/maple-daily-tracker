@@ -1830,11 +1830,12 @@ async function renderJrHist() {
     h += `<div class="jrh-body"><div class="jrh-dev">이 기기 이름 <input class="jr-in" id="jrhDev" value="${jrEsc(dev)}" placeholder="예: 폰, 집PC" onclick="event.stopPropagation()" onchange="setDeviceName(this.value)"> <span class="hint">기록에 "누가"로 남아요 (${jrEsc(u)} 탭)</span></div>`;
     histSessions(rows).forEach(s => {
       const a = s.items[s.items.length - 1].at, b = s.items[0].at;
-      const undoable = s.items.filter(r => r.kind === 'farm' || r.kind === 'boss');
+      const undoable = s.items.filter(r => (r.kind === 'farm' || r.kind === 'boss') && (loadData().characters || []).includes(r.path.split('/')[0]));
       h += `<div class="jrh-sess${s.undo ? ' undo' : ''}"><div class="sh">${hhmm(a)}${s.items.length > 1 && hhmm(a) !== hhmm(b) ? '–' + hhmm(b) : ''} <span class="hint">· ${jrEsc(s.device || '이름 없는 기기')} — ${s.undo ? '되돌림 ' : ''}${s.items.length}개</span>`
         + (undoable.length > 1 ? `<button class="mini-btn" onclick="histUndo([${undoable.map(r => r.id ?? `'${r.at}|${r.path}'`).join(',')}])">이 묶음 되돌리기</button>` : '') + `</div>`;
+      const chars = loadData().characters || [];
       s.items.forEach(r => {
-        const can = r.kind === 'farm' || r.kind === 'boss';
+        const can = (r.kind === 'farm' || r.kind === 'boss') && chars.includes(r.path.split('/')[0]);
         h += `<div class="jrh-it"><span class="tag ${r.act}">${ACT_L[r.act] || r.act}</span><span class="tx">${histLine(r)}</span>${can ? `<button class="mini-btn" onclick="histUndo([${r.id ?? `'${r.at}|${r.path}'`}])">되돌리기</button>` : ''}</div>`;
       });
       h += `</div>`;
@@ -1850,9 +1851,16 @@ function histFind(ids) {
   return ids.map(id => rows.find(r => (r.id ?? `${r.at}|${r.path}`) === id)).filter(Boolean);
 }
 async function histUndo(ids) {
-  const rows = histFind(ids).sort((a, b) => new Date(b.at) - new Date(a.at));
+  let rows = histFind(ids).sort((a, b) => new Date(b.at) - new Date(a.at));
   if (!rows.length) return;
   const data = loadData();
+  // 지웠거나 이름이 바뀐 캐릭터의 칸은 되돌리면 목록에 없는 유령 기록이 생김 → 빼고 안내
+  const gone = [...new Set(rows.map(r => r.path.split('/')[0]).filter(c => !(data.characters || []).includes(c)))];
+  if (gone.length) {
+    rows = rows.filter(r => !gone.includes(r.path.split('/')[0]));
+    toast(`"${gone.join('", "')}" 캐릭터가 지금 없어서 그 칸은 되돌리지 않았어요`, 'error');
+    if (!rows.length) return;
+  }
   // 최신부터 거꾸로 적용 → 묶음이면 가장 처음 값으로 돌아감
   rows.forEach(r => {
     const p = r.path.split('/'), d = r.day;

@@ -822,6 +822,7 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
 .jrh-dev { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text-2); margin: 4px 0 6px; }
 .jrh-dev .jr-in { width: 120px; text-align: left; }
 .jrh-sess { border-left: 2px solid var(--line); margin: 8px 0 0 2px; padding: 2px 0 2px 12px; }
+.jrh-sess.undo { border-left-color: rgba(245,158,11,.5); }
 .jrh-sess .sh { display: flex; align-items: center; gap: 8px; font-weight: 600; flex-wrap: wrap; }
 .jrh-sess .sh .mini-btn { margin-left: auto; }
 .jrh-it { display: flex; align-items: center; gap: 8px; padding: 3px 0; flex-wrap: wrap; }
@@ -1756,6 +1757,7 @@ async function pushChangeRows(rows) {
   });
   try { const { error } = await _supabase.from(T_CHANGE).insert(rows); if (error) console.warn('변경 기록 저장 실패', error); }
   catch (e) { console.warn('변경 기록 저장 실패', e); }
+  renderJrHist(); markCalendarEdits(); // 건수 · 달력 ✎ 바로 갱신
 }
 
 async function loadDayHistory(u, d) {
@@ -1803,9 +1805,10 @@ function histSessions(rows) {
   const out = [];
   rows.forEach(r => {
     const s = out[out.length - 1];
-    const dev = r.device || '';
-    if (s && s.device === dev && new Date(s.items[s.items.length - 1].at) - new Date(r.at) < 15 * 60000) s.items.push(r);
-    else out.push({ device: dev, items: [r] });
+    const dev = r.device || '', undo = r.act === 'undo';
+    // 같은 기기 · 15분 안 · (되돌림인지 아닌지 같을 때) 한 묶음 → 되돌림은 따로 묶여서 "이 묶음 되돌리기"로 다시 살릴 수 있음
+    if (s && s.device === dev && s.undo === undo && new Date(s.items[s.items.length - 1].at) - new Date(r.at) < 15 * 60000) s.items.push(r);
+    else out.push({ device: dev, undo, items: [r] });
   });
   return out;
 }
@@ -1828,7 +1831,7 @@ async function renderJrHist() {
     histSessions(rows).forEach(s => {
       const a = s.items[s.items.length - 1].at, b = s.items[0].at;
       const undoable = s.items.filter(r => r.kind === 'farm' || r.kind === 'boss');
-      h += `<div class="jrh-sess"><div class="sh">${hhmm(a)}${s.items.length > 1 && hhmm(a) !== hhmm(b) ? '–' + hhmm(b) : ''} <span class="hint">· ${jrEsc(s.device || '이름 없는 기기')} — ${s.items.length}개</span>`
+      h += `<div class="jrh-sess${s.undo ? ' undo' : ''}"><div class="sh">${hhmm(a)}${s.items.length > 1 && hhmm(a) !== hhmm(b) ? '–' + hhmm(b) : ''} <span class="hint">· ${jrEsc(s.device || '이름 없는 기기')} — ${s.undo ? '되돌림 ' : ''}${s.items.length}개</span>`
         + (undoable.length > 1 ? `<button class="mini-btn" onclick="histUndo([${undoable.map(r => r.id ?? `'${r.at}|${r.path}'`).join(',')}])">이 묶음 되돌리기</button>` : '') + `</div>`;
       s.items.forEach(r => {
         const can = r.kind === 'farm' || r.kind === 'boss';

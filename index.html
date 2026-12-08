@@ -2276,6 +2276,14 @@ function formatMesoMan(n) {
 }
 
 // formatMeso 표기("630만", "49만 9999", "1억 2000만")와 숫자("6300000") 둘 다 메소로
+// 정산 창 메소 칸: 보스 카드와 같은 규칙 — 30 = 30억, 5.4 = 5.4억, "30억 5000만"·긴 숫자는 그대로, "6603메소"는 메소 그대로
+function parseSettleMeso(str) {
+  const s = String(str || '').trim();
+  if (/메소$/.test(s) && !/[억만]/.test(s)) return Math.round(Number(s.replace(/[^0-9.]/g, '')) || 0);
+  return Math.abs(parseMesoAmount(s));
+}
+// 칸에 미리 넣는 값: 다시 읽어도 같은 금액이 되게 (1만 미만은 "…메소")
+function mesoInputText(n) { n = Math.max(0, Math.round(Number(n) || 0)); return n >= 10000 ? formatMeso(n) : n ? n + '메소' : ''; }
 function parseMesoText(str) {
   const s = String(str || '').replace(/[,\s]/g, '');
   if (!/[억만]/.test(s)) return Number(s.replace(/[^0-9]/g, '')) || 0;
@@ -2683,7 +2691,7 @@ function renderSettleEditModal() {
       : c.mode === 'advance' ? (c.origType === 'advance' ? c.origAmount : c.origMesoEquiv)
       : c.origMesoEquiv;
     let h = `<div class="settle-row"><label>${c.mode === 'advance' ? '선지급 금액' : '받은 금액'}</label>
-      <input type="text" id="editAmount" value="${preset}" oninput="updateEditPreview()">
+      <input type="text" id="editAmount" value="${isCash ? preset : mesoInputText(preset)}" placeholder="${isCash ? '원' : '30 = 30억 · 30억 5000만'}" oninput="updateEditPreview()">
       <span class="settle-unit" id="editAmtUnit">${c.mode === 'cash' ? '원' : '메소'}</span></div>`;
     if (c.mode === 'advance') {
       h += `<div class="settle-row"><label>지급 방식</label><div class="alloc-radio">
@@ -2788,7 +2796,9 @@ function readEditForm() {
     return { type: 'items', subType: sub, mesoEquiv: meso,
              amount: sub === 'cash' ? (rate ? Math.round(meso / 100000000 * rate) : 0) : meso };
   }
-  const raw = Number(String(document.getElementById('editAmount')?.value || '').replace(/[^0-9.\-]/g, '')) || 0;
+  const editStr = String(document.getElementById('editAmount')?.value || '');
+  const editIsCash = c.mode === 'cash' || (c.mode === 'advance' && (document.querySelector('input[name="editAdvType"]:checked')?.value || c.origSubType) === 'cash');
+  const raw = editIsCash ? (Number(editStr.replace(/[^0-9.\-]/g, '')) || 0) : parseSettleMeso(editStr);
   if (c.mode === 'cash') {
     return { type: 'cash', subType: '', amount: raw, mesoEquiv: rate ? Math.round(raw / rate * 100000000) : 0 };
   }
@@ -4494,7 +4504,7 @@ function renderSettleModal() {
   } else if (mode === 'meso') {
     const presetMeso = Math.max(0, st.remainingMeso);
     body.innerHTML = `
-      <div class="settle-row"><label>받은 메소</label><input type="text" id="settleAmount" value="${presetMeso}" placeholder="숫자 그대로 또는 30억 5000만" inputmode="decimal" oninput="liveSettleInput()"><span class="settle-unit">메소</span></div>
+      <div class="settle-row"><label>받은 메소</label><input type="text" id="settleAmount" value="${mesoInputText(presetMeso)}" placeholder="30 = 30억 · 5.4 = 5.4억 · 30억 5000만" inputmode="decimal" oninput="liveSettleInput()"><span class="settle-unit">메소</span></div>
       <div class="settle-live" id="settleAmtLive"></div>
       <div class="settle-quick">
         <button class="settle-quick-btn" onclick="setSettleAmountQuick('meso','full')">전체(${formatNum(presetMeso)})</button>
@@ -4518,7 +4528,7 @@ function renderSettleModal() {
           <option value="meso">메소로 지급 (메소)</option>
         </select>
       </div>
-      <div class="settle-row"><label>지급 금액</label><input type="text" id="settleAmount" placeholder="0" inputmode="decimal" oninput="liveSettleInput()"><span class="settle-unit" id="settleAdvanceUnit">원</span></div>
+      <div class="settle-row"><label>지급 금액</label><input type="text" id="settleAmount" placeholder="현금은 원 · 메소는 30 = 30억" inputmode="decimal" oninput="liveSettleInput()"><span class="settle-unit" id="settleAdvanceUnit">원</span></div>
       <div class="settle-live" id="settleAmtLive"></div>
       ${settleOrderSeg()}
       <div class="settle-row"><label>메모</label><input type="text" id="settleMemo" placeholder="예: 다음주 부주값 선지급"></div>
@@ -4621,7 +4631,7 @@ function allocToggle(i) {
 function onAllocInput(i) {
   const r = _allocResList[i];
   const el = document.getElementById('allocQ' + i);
-  let v = r.name === '매소' ? parseMesoText(el.value) : (Number(String(el.value).replace(/[^0-9.]/g, '')) || 0);
+  let v = r.name === '매소' ? parseSettleMeso(el.value) : (Number(String(el.value).replace(/[^0-9.]/g, '')) || 0);
   if (v > r.avail) { v = allocInputVal(r.avail); el.value = v; }  // 잔여 초과 클램프
   _itemsAlloc[r.name] = v;
   const ck = document.getElementById('allocCk' + i);
@@ -4696,7 +4706,7 @@ function readSettleAmount() {
   const mode = _currentSettleMode;
   const isCash = mode === 'cash' || (mode === 'advance' && (document.getElementById('settleAdvanceType')?.value || 'cash') === 'cash');
   if (!el) return { raw: 0, mesoEquiv: 0, isCash };
-  const raw = isCash ? (Number(el.value.replace(/[^0-9.]/g, '')) || 0) : parseMesoText(el.value);
+  const raw = isCash ? (Number(el.value.replace(/[^0-9.]/g, '')) || 0) : parseSettleMeso(el.value);
   const rate = getCashRate();
   return { raw, mesoEquiv: isCash ? (rate ? Math.round(raw / rate * 100000000) : 0) : raw, isCash };
 }
@@ -4798,9 +4808,9 @@ function setSettleAmountQuick(modeUnit, type) {
     else if (type === 'half') input.value = Math.max(0, Math.floor(st.remainingCash / 2));
     else if (type === '100m') input.value = getCashRate() || 0; // 1억메소 = cashRate원
   } else {
-    if (type === 'full') input.value = Math.max(0, st.remainingMeso);
-    else if (type === '100m') input.value = 100000000;
-    else if (type === '50m') input.value = 50000000;
+    if (type === 'full') input.value = mesoInputText(st.remainingMeso);
+    else if (type === '100m') input.value = '1억';
+    else if (type === '50m') input.value = '5000만';
   }
   liveSettleInput();
 }

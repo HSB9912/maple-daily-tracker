@@ -315,7 +315,7 @@ input[type="file"] { display: none; }
 .drop-settle-row.settled { opacity: 0.5; }
 .drop-settle-row.is-leader { background: #1B2030; }
 .drop-settle-row .s-name { color: #C1C2C5; flex: 1; }
-.drop-settle-row .s-name.leader-mark::before { content: '👑 '; }
+.drop-settle-row .s-name.leader-mark::before { content: ''; }
 .drop-settle-row .s-amount { color: #ef4444; font-family: 'MaplestoryOTFBold', Consolas, monospace; font-weight: 700; }
 .drop-settle-row.settled .s-amount { color: #5c5f66; }
 .drop-settle-row button { padding: 3px 10px; font-size: 10px; background: #1971c2; color: #fff; border: none; border-radius: 3px; cursor: pointer; font-family: inherit; }
@@ -890,7 +890,7 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
   <div class="header-bar">
     <div class="brand"><img src="meso.png" alt="">메이플 재화 관리</div>
     <div class="cloud-bar">
-      <button id="changelogBtn" class="cloud-btn" onclick="openChangelog()" title="업데이트 내역" style="position:relative;">🔔 업데이트<span id="changelogDot" style="display:none;position:absolute;top:4px;right:4px;width:8px;height:8px;background:#ef4444;border-radius:50%;"></span></button>
+      <button id="changelogBtn" class="cloud-btn" onclick="openChangelog()" title="업데이트 내역" style="position:relative;">업데이트<span id="changelogDot" style="display:none;position:absolute;top:4px;right:4px;width:8px;height:8px;background:#ef4444;border-radius:50%;"></span></button>
       <button id="cloudSaveBtn" class="cloud-btn" onclick="manualCloudSave()">저장됨</button>
       <button id="cloudLoadBtn" class="cloud-btn cloud-btn-load" onclick="manualCloudLoad()">불러오기</button>
     </div>
@@ -934,7 +934,7 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
     <!-- 정산 이력 모아보기 -->
     <div style="margin-top:24px;padding:14px 16px;background:#0d1320;border:1px solid #1f2937;border-radius:6px;">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-        <h3 style="margin:0;color:#fff;font-size:14px;">📋 정산 이력 (실수로 정산했으면 체크해서 한번에 취소)</h3>
+        <h3 style="margin:0;color:#fff;font-size:14px;">정산 이력 (실수로 정산했으면 체크해서 한번에 취소)</h3>
         <button id="deleteSelectedEntriesBtn" onclick="deleteSelectedEntries()" style="margin-left:auto;padding:5px 14px;border:1px solid #3a1010;background:#1a0e0e;color:#c0392b;font-size:12px;border-radius:4px;cursor:pointer;font-family:inherit;font-weight:600;" disabled>↩ 선택 취소 (0)</button>
       </div>
       <div id="allEntriesWrap"></div>
@@ -962,15 +962,15 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
   <!-- 보스 분배 -->
   <div id="distribute" class="panel">
     <div class="dist-subtabs">
-      <button class="dist-subtab active" data-subtab="drops" onclick="setDistSubtab('drops')">🎁 드랍 & 분배</button>
-      <button class="dist-subtab" data-subtab="settle" onclick="setDistSubtab('settle')">💰 정산 현황</button>
-      <button class="dist-subtab" data-subtab="party" onclick="setDistSubtab('party')">👥 파티 관리</button>
+      <button class="dist-subtab active" data-subtab="drops" onclick="setDistSubtab('drops')">드랍 & 분배</button>
+      <button class="dist-subtab" data-subtab="settle" onclick="setDistSubtab('settle')">정산 현황</button>
+      <button class="dist-subtab" data-subtab="party" onclick="setDistSubtab('party')">파티 관리</button>
     </div>
 
     <!-- 드랍 & 분배 서브패널 -->
     <div id="distSub_drops" class="dist-subpanel active">
       <div class="dist-section">
-        <h3>➕ 드랍 추가</h3>
+        <h3>드랍 추가</h3>
         <div class="dist-input-row">
           <label>파티</label>
           <select id="dropParty" style="flex:1;padding:8px 10px;background:#1B2030;border:1px solid #373A40;color:#C1C2C5;border-radius:4px;font-family:inherit;font-size:13px;min-width:160px;">
@@ -993,12 +993,12 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
       </div>
 
       <div class="dist-section">
-        <h3>📦 진행중 (<span id="dropsInProgressCount">0</span>건)</h3>
+        <h3>진행중 (<span id="dropsInProgressCount">0</span>건)</h3>
         <div id="dropsInProgressList"></div>
       </div>
 
       <div class="dist-section">
-        <h3 style="cursor:pointer;user-select:none;" onclick="toggleCompletedDrops()">✅ 완료 (<span id="dropsCompletedCount">0</span>건) <span id="dropsCompletedArrow" style="font-size:11px;color:#5c5f66;">▶</span></h3>
+        <h3 style="cursor:pointer;user-select:none;" onclick="toggleCompletedDrops()">완료 (<span id="dropsCompletedCount">0</span>건) <span id="dropsCompletedArrow" style="font-size:11px;color:#5c5f66;">▶</span></h3>
         <div id="dropsCompletedList" style="display:none;"></div>
       </div>
     </div>
@@ -1006,7 +1006,7 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
     <!-- 정산 현황 서브패널 -->
     <div id="distSub_settle" class="dist-subpanel">
       <div class="dist-section">
-        <h3>💰 파티원별 정산 현황</h3>
+        <h3>파티원별 정산 현황</h3>
         <div class="view-tabs" style="margin-bottom:10px;">
           <button class="view-tab active" data-filter="unsettled" onclick="setDistFilter('unsettled')">미정산</button>
           <button class="view-tab" data-filter="all" onclick="setDistFilter('all')">전체</button>
@@ -1018,7 +1018,7 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
     <!-- 파티 관리 서브패널 -->
     <div id="distSub_party" class="dist-subpanel">
       <div class="dist-section">
-        <h3>👥 파티 관리</h3>
+        <h3>파티 관리</h3>
         <div id="partyListWrap"></div>
         <div style="margin-top:12px;padding-top:12px;border-top:1px solid #1f2937;">
           <div style="display:flex;gap:6px;">
@@ -1052,7 +1052,7 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
     <div class="setting-section">
       <h3>현금 시세</h3>
       <div style="margin-top:14px;padding:12px 14px;background:#1a1410;border:1px solid #3a2a10;border-radius:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span style="color:#ffd76b;font-size:13px;font-weight:600;">💵 메소 → 현금 시세</span>
+        <span style="color:#ffd76b;font-size:13px;font-weight:600;">메소 → 현금 시세</span>
         <span style="color:#cdd6f4;font-size:13px;">메소 1억 =</span>
         <input type="text" id="cashRateInput" placeholder="예: 1500" style="width:120px;padding:6px 10px;background:#0a0a0a;border:1px solid #3a2a10;border-radius:4px;color:#ffd76b;font-family:inherit;font-size:14px;text-align:right;" oninput="saveCashRate()">
         <span style="color:#8F96A3;font-size:12px;">원</span>
@@ -1060,7 +1060,7 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
       </div>
     </div>
     <div class="setting-section">
-      <h3>📒 예전 돈 흐름 기록 <span style="font-size:11px;color:#5c5f66;font-weight:400;">— 읽기 전용</span></h3>
+      <h3>예전 돈 흐름 기록 <span style="font-size:11px;color:#5c5f66;font-weight:400;">— 읽기 전용</span></h3>
       <div id="ledgerArchive"></div>
     </div>
     <div class="setting-section">
@@ -1081,8 +1081,7 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
 <div id="changelogModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:1001;align-items:center;justify-content:center;padding:20px;" onclick="if(event.target.id==='changelogModal')closeChangelog()">
   <div style="background:#0d1320;border:1px solid #3a2a10;border-radius:10px;padding:24px;max-width:560px;width:100%;max-height:85vh;overflow-y:auto;">
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-      <span style="font-size:20px;">🆕</span>
-      <h3 style="color:#ffd76b;font-size:18px;font-weight:700;margin:0;">업데이트 내역</h3>
+            <h3 style="color:#ffd76b;font-size:18px;font-weight:700;margin:0;">업데이트 내역</h3>
     </div>
     <div style="color:#8F96A3;font-size:12px;margin-bottom:16px;">마지막으로 확인한 이후의 변경 사항입니다.</div>
     <div id="changelogBody"></div>
@@ -1152,7 +1151,7 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
 .settle-prev-line.neg-after .val { color:#ef4444; }
 .settle-prev-div { border-top:1px dashed #1f2937; margin:6px 0; }
 
-/* 🎯 재화 지정 정산 */
+/* 재화 지정 정산 */
 .alloc-hint { background:#0b1610; border:1px solid #2a5a3a; border-radius:5px; padding:9px 12px; margin-bottom:12px; font-size:12px; color:#7ec97e; line-height:1.5; }
 .alloc-table { width:100%; border-collapse:collapse; font-size:12.5px; }
 .alloc-table th { color:#5c5f66; font-size:10.5px; font-weight:600; text-align:right; padding:0 8px 6px; border-bottom:1px solid #1f2937; white-space:nowrap; }
@@ -1236,13 +1235,17 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
 .px-fold > div { border: 0 !important; margin: 0 !important; background: none !important; padding: 10px 12px !important; }
 .px-fold > div > div:first-child { display: none !important; }
 .px-fold .settle-price-grid { grid-template-columns: repeat(3, 1fr) !important; }
-.px-fold .settle-price-grid > div { grid-template-columns: auto 1fr 26px 22px !important; border-radius: 8px !important; }
+.px-fold .settle-price-grid > div { grid-template-columns: auto 1fr 26px auto !important; border-radius: 8px !important; }
 .settle-cash-row { border-radius: 8px; }
 
 /* 방식 탭 = 앱의 다른 선택 버튼과 같은 모양 */
 #settleModalTabs { background: var(--bg); border: 1px solid var(--line) !important; border-radius: 10px; padding: 3px; gap: 2px !important; }
 #settleModalTabs .settle-mode-tab { flex: 1 1 auto; border: 0; border-radius: 7px; padding: 8px 6px; font-size: 12.5px; color: var(--text-2); white-space: nowrap; }
 #settleModalTabs .settle-mode-tab.active { background: var(--surface-2); color: #fff; font-weight: 600; box-shadow: 0 0 0 1px var(--line); }
+.res-price button { width: 58px; }
+#settings .item-row .bc-toggle { font-size: 11px; padding: 3px 7px; border: 1px solid var(--line); }
+#settings .item-row .bc-toggle.on { color: #fca5a5; border-color: rgba(239,68,68,.4); }
+.jr-hide { font-size: 11px; }
 
 /* 입력 줄 */
 .settle-row label { color: var(--text-2); font-size: 12.5px; }
@@ -1378,43 +1381,44 @@ const APP_VERSION = 10; // 10: 저장 구조 변경 (한 줄 통째 → 사람·
 // === 업데이트 내역 ===
 // 새 항목은 배열 맨 위에 추가하고 version을 올리세요.
 // CHANGELOG_VERSION이 localStorage 저장값보다 크면 모달 자동 표시.
-const CHANGELOG_VERSION = '2026-12-09';
+const CHANGELOG_VERSION = '2026-12-09b';
 const CHANGELOG = [
   {
     version: '2026-12-09',
-    title: '🎨 화면 다듬기',
+    title: '화면 다듬기',
     items: [
       '<strong>정산 창</strong> — 남은 메소·현금이 맨 위에 크게 · 시세 확인은 한 줄로 접힘(시세가 바뀌면 자동으로 펼침) · 취소/정산 기록 버튼은 스크롤해도 항상 보임',
       '<strong>설정 탭</strong> — 재화 이름과 시세를 한 줄에서 같이 고쳐요 · 넓은 화면은 2단',
       '<strong>부주 정산</strong> — 시세 없는 재화가 3종 이상이면 한 칸으로 접힘(누르면 펼침)',
       '<strong>폰</strong> — 정산 창이 아래에서 올라오고, "이날 고친 것"은 2번까지만 보인 뒤 더 보기',
+      '화면 곳곳의 그림 이모지를 빼고 글자로 정리했어요 (고정·변동, 보스, 숨기기 등)',
       '계산·기록 방식은 그대로예요',
     ],
   },
   {
     version: '2026-12-08',
-    title: '🔗 묶어서 정산',
+    title: '묶어서 정산',
     items: [
-      '같은 캐릭터를 새벽·오후처럼 나눠 적는 경우, 부주 정산에서 <strong>🔗 캐릭터 묶기</strong>로 한 줄로 합쳐 볼 수 있어요',
+      '같은 캐릭터를 새벽·오후처럼 나눠 적는 경우, 부주 정산에서 <strong>캐릭터 묶기</strong>로 한 줄로 합쳐 볼 수 있어요',
       '<strong>묶어서 정산</strong> — 정산 창은 캐릭터 하나일 때와 똑같아요 (현금·메소·재화 지정·선금·전체 정산, 재화별 내역, 이력 되돌리기). 받은 것은 위 캐릭터부터 채워서 캐릭터별로 나눠 기록',
       '일지 기록은 지금처럼 따로 · "따로 보기"로 각각 남은 것 확인 · "묶음 풀기"로 언제든 원래대로',
     ],
   },
   {
     version: '2026-11-28',
-    title: '🗡️ 보스 분배 카드 · 🕘 고친 기록 · 💾 저장 방식 변경',
+    title: '보스 분배 카드 · 고친 기록 · 저장 방식 변경',
     items: [
       '<strong>보스 분배 카드</strong> — "○○보스 분배" 캐릭터는 일지에서 <strong>보스 · 받을 돈/줄 돈 · 금액 · 메모</strong> 줄로 적어요. 합계는 그 캐릭터 메소라서 <strong>부주 정산 시트·현금 정산은 그대로</strong>',
-      '보스 목록은 "＋ 보스 추가 · 편집"으로 넣고 빼기 (목록에 없는 보스를 그냥 쳐도 자동 추가) · 설정 → 캐릭터 옆 🗡️로 보스 분배용 지정',
-      '달력·오늘 카드·대시보드에서 <strong>사냥 메소와 🗡️ 보스 분배를 따로</strong> 보여줘요',
-      '<strong>🕘 이날 고친 것</strong> — 재획 기록 위에서 누가(사용자 탭 · 기기 이름) 언제 뭘 바꿨는지 보고, 칸 하나 또는 묶음째 되돌리기. 달력에 ✎ 표시',
+      '보스 목록은 "＋ 보스 추가 · 편집"으로 넣고 빼기 (목록에 없는 보스를 그냥 쳐도 자동 추가) · 설정 → 캐릭터 옆 로 보스 분배용 지정',
+      '달력·오늘 카드·대시보드에서 <strong>사냥 메소와 보스 분배를 따로</strong> 보여줘요',
+      '<strong>이날 고친 것</strong> — 재획 기록 위에서 누가(사용자 탭 · 기기 이름) 언제 뭘 바꿨는지 보고, 칸 하나 또는 묶음째 되돌리기. 달력에 ✎ 표시',
       '저장 방식 변경 — 전엔 저장할 때마다 전체 데이터(360KB)를 다시 썼는데, 이제 <strong>바뀐 날짜만</strong> 몇 KB씩 저장. 다른 사람 저장과도 안 부딪혀요',
       '돈 흐름·잔고 칸과 위쪽 "보스 분배" 화면은 없앴어요 (예전 돈 흐름 기록은 설정에서 보기 가능)',
     ],
   },
   {
     version: '2026-11-13',
-    title: '📉 서버 사용량 줄이기',
+    title: '서버 사용량 줄이기',
     items: [
       '다른 사람 기록 확인을 <strong>바뀐 게 있을 때만</strong> 내려받습니다 — 전엔 30초마다 전체 데이터를 통째로 받았어요',
       '안 보고 있는 탭(최소화·다른 탭)은 서버를 부르지 않고, 돌아오면 바로 한 번 확인합니다',
@@ -1425,7 +1429,7 @@ const CHANGELOG = [
   },
   {
     version: '2026-11-06',
-    title: '🔁 재화마다 "이어서 / 0부터" 따로',
+    title: '재화마다 "이어서 / 0부터" 따로',
     items: [
       '입력 방식을 <strong>재화마다</strong> 정합니다 — 메소는 매일 <strong>0부터</strong>, 다조·우유 등은 <strong>전날 끝 이어받기</strong>처럼 섞어 쓸 수 있어요 (최근 기록 보고 자동으로 맞춰둠)',
       '재화 이름 옆 <code>이어서</code> / <code>0부터</code> 를 누르면 그 재화만 바뀝니다. 캐릭터 이름 옆 버튼은 전부 한 번에',
@@ -1434,32 +1438,32 @@ const CHANGELOG = [
   },
   {
     version: '2026-11-02',
-    title: '💰 현금·메소 정산은 메소에서만 빠지게',
+    title: '현금·메소 정산은 메소에서만 빠지게',
     items: [
       '현금·메소·선금으로 받은 정산은 이제 <strong>메소에서만</strong> 빠집니다 — 예전 기록도 같은 규칙으로 다시 계산 (남은 총액은 그대로)',
       '그래서 <strong>다조가 68.57개처럼 소수점으로 깨지던 것</strong>이 사라지고, 다조 시세가 바뀌어도 이미 받은 돈이 흔들리지 않습니다',
-      '다조 등 재화는 <strong>🎯 재화 지정</strong>으로 개수만큼만 정산 (변동가는 시세 확인 체크 후 박제)',
-      '남은 메소보다 더 받은 돈은 재화를 깎지 않고 <strong>"💸 메소 넘게 받은 것"</strong>으로 따로 표시',
+      '다조 등 재화는 <strong>재화 지정</strong>으로 개수만큼만 정산 (변동가는 시세 확인 체크 후 박제)',
+      '남은 메소보다 더 받은 돈은 재화를 깎지 않고 <strong>"메소 넘게 받은 것"</strong>으로 따로 표시',
     ],
   },
   {
     version: '2026-10-31d',
-    title: '💰 부주 정산 화면 + 정산 창 정리',
+    title: '부주 정산 화면 + 정산 창 정리',
     items: [
       '부주 정산이 <strong>캐릭터별 줄</strong>로 — 남은 재화는 칩으로(빈 열 없음), 받은 비율 막대, 남은 메소·현금, 시세가 바뀐 캐릭터는 그 줄에 직접 ⚠ 표시',
       '정산 창에서 <strong>어떤 재화가 얼마에 정산되는지</strong> 표로 보여줍니다 (재화 · 수량 · 시세 · = 메소 + 받은 현금과 1억=○원)',
-      '<strong style="color:#f59e0b">📈 변동가 재화</strong>가 들어가면 "지금 시세로 박제" 확인에 체크해야 기록됩니다',
+      '<strong style="color:#f59e0b">변동가 재화</strong>가 들어가면 "지금 시세로 박제" 확인에 체크해야 기록됩니다',
       '현금/메소로 받을 때 <strong>어디서 뺄지</strong> 고를 수 있습니다 — 기본은 <strong>메소부터</strong> (예전 기록은 그대로 다조부터 계산)',
-      '정산 창 시세 표에 <strong>💵 메소 1억 = ○원</strong>도 같이 — 그 자리에서 고치기',
+      '정산 창 시세 표에 <strong>메소 1억 = ○원</strong>도 같이 — 그 자리에서 고치기',
       '<strong>받은 메소 칸에 <code>30억 5000만</code>을 쓰면 30만 5000으로 들어가던 문제 수정</strong> (재화 지정의 메소 칸도) — 이제 숫자·억/만 둘 다 됩니다',
     ],
   },
   {
     version: '2026-10-31c',
-    title: '💸 잔고 기록 + 보스/기타 수입지출 → "돈 흐름" 한 곳으로',
+    title: '잔고 기록 + 보스/기타 수입지출 → "돈 흐름" 한 곳으로',
     items: [
       '수입지출과 잔고 기록이 <strong>"돈 흐름"</strong> 한 칸으로 합쳐졌습니다 (기존 기록은 그대로)',
-      '<strong>빠른 버튼</strong> — 🗡️ 보스 결정석 · ⚔️ 장비 판매 · 💎 스타포스 · 🎲 큐브 · 🔄 거래 누르면 분류·들어옴/나감·메모가 자동으로',
+      '<strong>빠른 버튼</strong> — 보스 결정석 · 장비 판매 · 스타포스 · 큐브 · 거래 누르면 분류·들어옴/나감·메모가 자동으로',
       '금액은 <strong>숫자 그대로</strong> (<code>1500000000</code>) 또는 <code>15억</code> · 예전처럼 <code>5.4</code> = 5.4억도 그대로 됩니다. 아래에 억·만으로 보여줌',
       '목록은 <strong>이날 / 이번 달</strong> 전환, 칸 눌러서 바로 수정 (날짜·분류·메소/다조·들어옴/나감·메모·금액)',
       '재획 기록 위에 <strong>그날 요약</strong> — 사냥 메소 · 다조 · 수입/지출 · 순증',
@@ -1468,22 +1472,22 @@ const CHANGELOG = [
   },
   {
     version: '2026-10-31b',
-    title: '🎨 리뉴얼 — 일지가 캐릭터별 카드로 바뀌었어요',
+    title: '리뉴얼 — 일지가 캐릭터별 카드로 바뀌었어요',
     items: [
       '<strong>재획 기록이 캐릭터별 카드</strong>로 — 재화가 세로로 나열돼서 가로 스크롤 없이 위→아래로 입력, <strong>Enter = 다음 칸</strong>. 기존 표가 편하면 오른쪽 위 <code>▦ 표</code>',
       '<strong style="color:#6ee7b7">잔고형 / 획득형</strong>을 캐릭터마다 고를 수 있습니다. 획득형은 시작이 0으로 고정돼서 <strong>매일 0으로 지울 필요 없이 먹은 양만</strong> 적으면 됩니다 (최근 기록 보고 자동으로 맞춰둠 — 카드 이름 옆에서 바꾸기)',
       '잔고형은 시작 칸에 <strong>어제 끝 값이 회색</strong>으로 깔립니다 — 그대로면 비워두고, 보스·소비로 줄었으면 덮어쓰기. 어제와 다르면 "어제 끝보다 ○○ (쓴 것)"으로 표시',
       '메소는 <strong>숫자 그대로</strong> 치면 아래에 <code>32억 2222만 2222 메소</code>처럼 보여줍니다 (게임 보관창처럼). <code>20억 8110만</code>처럼 써도 됨',
-      '<strong>🙈 숨기기</strong> — 끝난 캐릭터를 지우지 않고 일지에서만 뺍니다. 기록·정산은 그대로, 맨 아래 "펼쳐 보기"로 다시 확인',
+      '<strong>숨기기</strong> — 끝난 캐릭터를 지우지 않고 일지에서만 뺍니다. 기록·정산은 그대로, 맨 아래 "펼쳐 보기"로 다시 확인',
       '<strong>자주 쓰는 3종 ↔ 전체</strong> — 전체 보기에서도 캐릭터마다 쓰던 재화만 나오고 나머지는 "+ 더 보기"',
-      '정산 끝난 날짜는 카드가 🔒 잠기고 접혀 있습니다 (고치려면 부주 정산에서 그 정산 취소)',
+      '정산 끝난 날짜는 카드가 잠기고 접혀 있습니다 (고치려면 부주 정산에서 그 정산 취소)',
       '<strong>달력이 목요일 시작</strong> — 한 줄 = 한 주(목~수), 주간 합계가 그 줄 끝에. "주간만"으로 접기 가능',
       '대시보드는 <strong>이번 주 · 전체 누적 · 현재 보유</strong> 3장으로, 오래된 잔고 기록은 ⚠ 표시',
     ],
   },
   {
     version: '2026-10-31',
-    title: '🐞 시세 입력·합산 메소 계산 오류 수정',
+    title: '시세 입력·합산 메소 계산 오류 수정',
     items: [
       '<strong style="color:#ff8a65">시세 칸에 <code>630만</code>을 쓰면 630메소로 저장되던 문제</strong> — "만"을 지워버리고 숫자만 읽었습니다. 이제 <code>630만</code> · <code>49만 9999</code> · <code>1억 2000만</code> · <code>6300000</code> 전부 제대로 들어갑니다 (설정 탭 · 정산 창 둘 다)',
       '혹시 최근에 시세를 고쳤다면 <strong>설정 탭에서 값이 맞는지 한 번 확인</strong>해 주세요 (예: 다조가 <code>630</code>으로 되어 있으면 다시 입력)',
@@ -1492,7 +1496,7 @@ const CHANGELOG = [
   },
   {
     version: '2026-08-06c',
-    title: '📱 폰·좁은 창에서 글자 깨지던 문제 수정',
+    title: '폰·좁은 창에서 글자 깨지던 문제 수정',
     items: [
       '이 사이트에 <strong>반응형 CSS가 아예 없었습니다</strong> (@media 0건). 그래서 폰에서 열면 글자가 한 글자씩 세로로 쪼개졌습니다',
       '<strong style="color:#ff8a65">세로로 깨졌던 것들</strong>: <code>업데이트 / 저장됨 / 불러오기</code> 버튼(45×87px로 눌림), 정산 이력 표의 <code>농도구</code>→<code>농/도/구</code>, <code>메소</code>→<code>메/소</code>, 메모가 한 글자씩 세로로 늘어지던 것 — 전부 한 줄 고정',
@@ -1506,46 +1510,46 @@ const CHANGELOG = [
     version: '2026-08-06b',
     title: '✎ 과거 정산 기록 수정 기능',
     items: [
-      '<strong style="color:#4a9eff">✎ 수정 버튼</strong>: 정산 이력 각 줄(🔒잠긴 것 포함)에서 <strong>날짜 · 방식 · 금액 · 메모</strong>를 고칠 수 있습니다. 현금 ↔ 메소 ↔ 재화 지정 ↔ 선금 자유 전환',
-      '<strong style="color:#7ec97e">🎯 재화 지정으로 전환 (원클릭)</strong>: 옛 정산이 자동 차감돼서 재화에 소수점이 생긴 경우, 버튼 한 번으로 원래 금액을 매소에 그대로 배정해 정리됩니다. <strong>잔여 금액은 1원도 안 바뀝니다</strong>',
+      '<strong style="color:#4a9eff">✎ 수정 버튼</strong>: 정산 이력 각 줄(잠긴 것 포함)에서 <strong>날짜 · 방식 · 금액 · 메모</strong>를 고칠 수 있습니다. 현금 ↔ 메소 ↔ 재화 지정 ↔ 선금 자유 전환',
+      '<strong style="color:#7ec97e">재화 지정으로 전환 (원클릭)</strong>: 옛 정산이 자동 차감돼서 재화에 소수점이 생긴 경우, 버튼 한 번으로 원래 금액을 매소에 그대로 배정해 정리됩니다. <strong>잔여 금액은 1원도 안 바뀝니다</strong>',
       '수정 화면에 <strong>소수점 경고</strong>가 뜹니다 — 예: "다조 448.6679개가 정산 처리됨"',
       '지정 합계가 원래 금액과 다르면 <strong>차액을 빨갛게 표시</strong>해서 실수로 잔여가 바뀌는 걸 막습니다',
       '<strong>박제된 시세는 수정해도 유지</strong> — 그때 단가로 계산되고 지금 시세로 바뀌지 않습니다',
-      '🔒 잠긴 정산을 수정해서 금액이 크게 달라지면 <strong>잠금이 자동으로 풀립니다</strong> (메모·날짜만 고치면 잠금 유지)',
+      '잠긴 정산을 수정해서 금액이 크게 달라지면 <strong>잠금이 자동으로 풀립니다</strong> (메모·날짜만 고치면 잠금 유지)',
       '정산 이력 모아보기 표에도 ✎ 버튼 추가',
     ],
   },
   {
     version: '2026-08-06',
-    title: '🎯 부분정산 — 재화 지정 방식 추가',
+    title: '부분정산 — 재화 지정 방식 추가',
     items: [
-      '<strong style="color:#7ec97e">🎯 재화 지정 탭</strong>: 정산 모달에 신규 탭. <strong>이번에 실제로 넘긴 재화만</strong> 체크하고 수량을 적으면 금액이 자동 계산됩니다',
+      '<strong style="color:#7ec97e">재화 지정 탭</strong>: 정산 모달에 신규 탭. <strong>이번에 실제로 넘긴 재화만</strong> 체크하고 수량을 적으면 금액이 자동 계산됩니다',
       '<strong style="color:#ff8a65">기록 꼬임 해결</strong>: 기존에는 부분정산하면 <strong>변동가(다조 등)부터 자동 차감</strong>돼서, 현금 3만원만 받아도 표엔 "다조 26.3개 정산 완료"로 찍혔습니다. 이제 지정한 재화에서 정확히 그 수량만 빠집니다',
       '수량은 <strong>잔여 누적을 넘지 못하게 자동 클램프</strong> — 초과 입력하면 잔여까지만 들어갑니다',
       '빠른 버튼: <code>전체 선택</code> / <code>매소만</code> / <code>아이템만</code> / <code>비우기</code>',
-      '정산 이력에 <code>🎯 다조 50 · 매소 3억</code> 지정 내역이 시세와 함께 박제됩니다',
+      '정산 이력에 <code>다조 50 · 매소 3억</code> 지정 내역이 시세와 함께 박제됩니다',
       '<strong>기존 정산 기록은 그대로</strong> — 재화 지정 없이 기록된 옛 정산은 종전 우선순위 차감으로 동일하게 계산됩니다',
-      '<strong style="color:#ef4444">🐞 선금 초과분 증발 수정</strong>: 누적 4억인데 선금 5억을 주면 자동 정리가 선금까지 "정산 완료"로 잠가서 <strong>초과분 1억이 사라졌습니다</strong>. 이제 잔여가 <code>-1억</code>으로 정상 표시되고 이후 누적을 까먹습니다',
-      '<strong style="color:#ef4444">🐞 표 덮어쓰기 수정</strong>: 보스 분배 "정산 현황"과 부주정산 표가 같은 id를 써서 서로 덮어썼습니다. 보스 분배 정산 현황 패널이 항상 비어 보이던 문제도 같이 해결',
+      '<strong style="color:#ef4444">선금 초과분 증발 수정</strong>: 누적 4억인데 선금 5억을 주면 자동 정리가 선금까지 "정산 완료"로 잠가서 <strong>초과분 1억이 사라졌습니다</strong>. 이제 잔여가 <code>-1억</code>으로 정상 표시되고 이후 누적을 까먹습니다',
+      '<strong style="color:#ef4444">표 덮어쓰기 수정</strong>: 보스 분배 "정산 현황"과 부주정산 표가 같은 id를 써서 서로 덮어썼습니다. 보스 분배 정산 현황 패널이 항상 비어 보이던 문제도 같이 해결',
       '정산 이력 펼침 행의 HTML 닫힘 태그 누락 수정',
     ],
   },
   {
     version: '2026-05-28',
-    title: '🧹 정산 명확화 — 시세 변동·시각 혼란 잡기',
+    title: '정산 명확화 — 시세 변동·시각 혼란 잡기',
     items: [
-      '<strong style="color:#7ed4d4">🔒 정산 스냅샷 락</strong>: 정산 시점의 재화 단가·현금 시세를 entry에 박제 → 이후 시세 바꿔도 이미 받은 정산은 영향 없음',
+      '<strong style="color:#7ed4d4">정산 스냅샷 락</strong>: 정산 시점의 재화 단가·현금 시세를 entry에 박제 → 이후 시세 바꿔도 이미 받은 정산은 영향 없음',
       '<strong style="color:#ff8a65">⚠ 시세 변동 경고</strong>: 직전 정산 이후 단가가 바뀐 재화가 있으면 정산 모달과 표 상단에 자동 알림 (예: 다조 680만 ↑ 750만)',
-      '<strong style="color:#ffd76b">📊 잔여 중심 뷰</strong>: 부주정산 표 셀이 "받은 분(회색 취소선) + 남은 분(파랑)" 두 줄로 분할. <code>잔여만 / 전체 누적 / 정산된 분</code> 토글로 전환',
+      '<strong style="color:#ffd76b">잔여 중심 뷰</strong>: 부주정산 표 셀이 "받은 분(회색 취소선) + 남은 분(파랑)" 두 줄로 분할. <code>잔여만 / 전체 누적 / 정산된 분</code> 토글로 전환',
       '<strong>우선순위 차감</strong>: 받은 메소는 <strong>변동가 → 고정가 → 매소</strong> 순으로 차감. 시세 흔들리는 재화부터 잠가서 잔여가 매소 위주로 안정화',
-      '<strong style="color:#7ec97e">✨ 자동 정리</strong>: 정산받은 금액이 그 날짜까지의 누적을 cover하면 <code>lastDate</code>를 자동 갱신. 부분정산이라도 사실상 전체 정산이면 시각이 깔끔하게 정리됨 (오늘 분량만 잔여로 표시)',
-      '잠긴 정산 이력도 메모·금액 그대로 보존 — "▶ 이력 N건 (🔒M)" 펼치면 잠긴 entries도 같이 보임',
-      '정산 이력 각 항목에 🔒 박제 표시 — 그때의 단가가 한 줄로 보임 (옛 정산은 "스냅샷 없음" 폴백)',
+      '<strong style="color:#7ec97e">자동 정리</strong>: 정산받은 금액이 그 날짜까지의 누적을 cover하면 <code>lastDate</code>를 자동 갱신. 부분정산이라도 사실상 전체 정산이면 시각이 깔끔하게 정리됨 (오늘 분량만 잔여로 표시)',
+      '잠긴 정산 이력도 메모·금액 그대로 보존 — "▶ 이력 N건 (M)" 펼치면 잠긴 entries도 같이 보임',
+      '정산 이력 각 항목에 박제 표시 — 그때의 단가가 한 줄로 보임 (옛 정산은 "스냅샷 없음" 폴백)',
     ],
   },
   {
     version: '2026-05-27',
-    title: '💰 부주정산 대규모 업데이트',
+    title: '부주정산 대규모 업데이트',
     items: [
       '<strong>재화별 메소 단가</strong> + <strong>메소 1억당 현금 시세</strong> 설정 (설정 탭)',
       '부주정산 표에 <strong style="color:#ffd76b">합산 메소</strong> + <strong style="color:#ff8a65">정산 현금</strong> 컬럼 추가',
@@ -2012,7 +2016,7 @@ function histLine(r) {
   const p = r.path.split('/');
   if (r.kind === 'boss') {
     const what = r.act === 'add' ? `<b>${jrEsc(histItemText(r.new_val))}</b>` : r.act === 'del' ? `<s>${jrEsc(histItemText(r.old_val))}</s>` : `<s>${jrEsc(histItemText(r.old_val))}</s> → <b>${jrEsc(histItemText(r.new_val))}</b>`;
-    return `🗡️ ${jrEsc(p[0])} · ${what}`;
+    return `${jrEsc(p[0])} · ${what}`;
   }
   const res = p[1], label = `${jrEsc(p[0])} · ${res === '매소' ? '메소' : jrEsc(res)} ${RES_F[p[2]] || jrEsc(p[2])}`;
   return `${label} <s>${jrEsc(histVal(res, r.old_val))}</s> → <b>${jrEsc(histVal(res, r.new_val))}</b>`;
@@ -2039,7 +2043,7 @@ async function renderJrHist() {
   if (seq !== _histRenderSeq) return;
   const last = rows[0];
   const dev = getDeviceName();
-  let h = `<div class="jrh-sum" onclick="JRH.open=!JRH.open;renderJrHist()">🕘 <b>${Number(d.slice(5, 7))}/${Number(d.slice(8))} 이날 고친 것 ${rows.length}건</b>`
+  let h = `<div class="jrh-sum" onclick="JRH.open=!JRH.open;renderJrHist()"><b>${Number(d.slice(5, 7))}/${Number(d.slice(8))} 이날 고친 것 ${rows.length}건</b>`
     + (last ? `<span class="hint">마지막 ${hhmm(last.at)} · ${jrEsc(last.device || '이름 없는 기기')}</span>` : '<span class="hint">아직 없음</span>')
     + `<span class="r">${rows.length ? (JRH.open ? '▾ 접기' : '▸ 펼치기') : ''}</span></div>`;
   if (JRH.open) {
@@ -2674,7 +2678,7 @@ function allocatePaidToResources(data, totals, paidMeso, entries) {
   });
 
   // ② 지정 없는 정산(현금·메소·선금·옛 기록 전부)은 메소에서만 뺌.
-  //    다조 같은 재화를 자동으로 깎으면 소수점이 생기고 시세가 바뀔 때 정산이 흔들려서 — 재화는 🎯재화 지정으로만.
+  //    다조 같은 재화를 자동으로 깎으면 소수점이 생기고 시세가 바뀔 때 정산이 흔들려서 — 재화는 재화 지정으로만.
   //    메소보다 더 받은 돈은 재화를 깎지 않고 _excess(초과로 받은 것)로 따로 둠. 남은 총액 계산은 그대로.
   let remainingPay = paidMeso - explicitMeso;
   if (remainingPay <= 0) return result;
@@ -2835,7 +2839,7 @@ function renderSettleEditModal() {
   const snap = [];
   c.resList.forEach(r => { if (r.name !== '매소') snap.push(`${r.name}=${formatMeso(r.price)}`); });
   if (snap.length) orig += `<br>시세 박제 &nbsp; ${snap.join(' · ')}${c.cashRate ? ` · 1억=${c.cashRate.toLocaleString()}원` : ''} <span style="color:#5c5f66">(수정해도 유지)</span>`;
-  if (c.locked) orig += `<br><span style="color:#7ed4d4">🔒 ${c.lockedAt}까지 정산 완료로 잠긴 기록입니다. 금액이 크게 달라지면 잠금이 풀립니다.</span>`;
+  if (c.locked) orig += `<br><span style="color:#7ed4d4">${c.lockedAt}까지 정산 완료로 잠긴 기록입니다. 금액이 크게 달라지면 잠금이 풀립니다.</span>`;
   if (c.wasFull) orig += `<br><span style="color:#ff8a65">⚠ '전체 정산' 기록입니다. 방식을 바꾸면 잠금이 다시 계산됩니다.</span>`;
   document.getElementById('editOrigBox').innerHTML = orig;
 
@@ -2845,7 +2849,7 @@ function renderSettleEditModal() {
     fixBox.innerHTML = `<div class="edit-fix">
       ⚠ 이 정산은 <b>재화 미지정</b>이라 자동 차감됩니다 → <b>${c.fractional.res} ${fmtAllocQty(c.fractional.res, c.fractional.qty)}개</b> 정산 (소수점)<br>
       <span style="color:#8F96A3">실제로 메소로 받으셨다면 ${c.fractional.res}는 손대지 않은 게 맞습니다.</span>
-      <button class="edit-fix-btn" onclick="editConvertToItems()">🎯 재화 지정으로 전환 (금액 그대로 매소에 배정)</button>
+      <button class="edit-fix-btn" onclick="editConvertToItems()">재화 지정으로 전환 (금액 그대로 매소에 배정)</button>
     </div>`;
   } else {
     fixBox.innerHTML = '';
@@ -2855,10 +2859,10 @@ function renderSettleEditModal() {
   document.getElementById('editMemo').value = c.origMemo;
 
   const modes = [
-    { id: 'cash', label: '💵 현금' },
-    { id: 'meso', label: '💰 메소' },
-    { id: 'items', label: '🎯 재화 지정' },
-    { id: 'advance', label: '🔵 선금' },
+    { id: 'cash', label: '현금' },
+    { id: 'meso', label: '메소' },
+    { id: 'items', label: '재화 지정' },
+    { id: 'advance', label: '선금' },
   ];
   document.getElementById('editModes').innerHTML = modes.map(m =>
     `<button class="edit-mode-btn${c.mode === m.id ? ' on' : ''}" onclick="setEditMode('${m.id}')">${m.label}</button>`
@@ -2877,8 +2881,8 @@ function renderSettleEditModal() {
       <span class="settle-unit" id="editAmtUnit">${c.mode === 'cash' ? '원' : '메소'}</span></div>`;
     if (c.mode === 'advance') {
       h += `<div class="settle-row"><label>지급 방식</label><div class="alloc-radio">
-        <label><input type="radio" name="editAdvType" value="meso" ${c.origSubType !== 'cash' ? 'checked' : ''} onchange="renderSettleEditModal()"> 💰 메소</label>
-        <label><input type="radio" name="editAdvType" value="cash" ${c.origSubType === 'cash' ? 'checked' : ''} onchange="renderSettleEditModal()"> 💵 현금</label>
+        <label><input type="radio" name="editAdvType" value="meso" ${c.origSubType !== 'cash' ? 'checked' : ''} onchange="renderSettleEditModal()"> 메소</label>
+        <label><input type="radio" name="editAdvType" value="cash" ${c.origSubType === 'cash' ? 'checked' : ''} onchange="renderSettleEditModal()"> 현금</label>
       </div></div>`;
     }
     body.innerHTML = h;
@@ -2895,7 +2899,7 @@ function renderEditItemsBody() {
   if (!c.resList.length) {
     return `<div style="background:#1a0e0e;border:1px solid #5a2a2a;border-radius:5px;padding:12px 14px;font-size:12px;color:#ef4444;">시세가 설정된 재화가 없습니다.</div>`;
   }
-  let h = `<div class="alloc-hint">🎯 이 정산으로 실제 넘긴 재화와 수량을 지정하세요. <span style="color:#5c5f66">(시세는 이 정산에 박제된 값 사용)</span></div>`;
+  let h = `<div class="alloc-hint">이 정산으로 실제 넘긴 재화와 수량을 지정하세요. <span style="color:#5c5f66">(시세는 이 정산에 박제된 값 사용)</span></div>`;
   h += `<div style="overflow-x:auto"><table class="alloc-table"><thead><tr>
     <th style="width:32px"></th><th class="l">재화</th><th>시세</th><th>지정 가능</th>
     <th style="text-align:right">이번 정산</th><th>= 메소</th><th>남는 분</th></tr></thead><tbody>`;
@@ -2904,7 +2908,7 @@ function renderEditItemsBody() {
     const on = q > 0;
     h += `<tr id="edRow${i}" class="${on ? '' : 'off'}">
       <td><input type="checkbox" id="edCk${i}" ${on ? 'checked' : ''} onchange="editAllocToggle(${i})"></td>
-      <td class="l"><span class="alloc-name">${r.name}</span><span class="alloc-badge ${r.fixed ? 'fx' : 'vr'}">${r.fixed ? '🔒고정' : '📈변동'}</span></td>
+      <td class="l"><span class="alloc-name">${r.name}</span><span class="alloc-badge ${r.fixed ? 'fx' : 'vr'}">${r.fixed ? '고정' : '변동'}</span></td>
       <td class="alloc-price">${r.name === '매소' ? '1' : formatMeso(r.price)}</td>
       <td class="alloc-accum">${fmtAllocQty(r.name, r.avail)}</td>
       <td style="white-space:nowrap"><input class="alloc-qty${on ? '' : ' zero'}" id="edQ${i}" value="${allocInputVal(q)}" oninput="onEditAllocInput(${i})"><button class="alloc-mini" onclick="editAllocFull(${i})">전체</button></td>
@@ -2918,8 +2922,8 @@ function renderEditItemsBody() {
     <button class="settle-quick-btn" onclick="editAllocQuick('clear')">비우기</button></div>`;
   h += `<div class="edit-match" id="editMatchBox"></div>`;
   h += `<div class="settle-row"><label>받은 방식</label><div class="alloc-radio">
-      <label><input type="radio" name="editItemsPay" value="meso" ${c.origSubType !== 'cash' ? 'checked' : ''} onchange="updateEditPreview()"> 💰 메소·재화 직접 수령</label>
-      <label><input type="radio" name="editItemsPay" value="cash" ${c.origSubType === 'cash' ? 'checked' : ''} onchange="updateEditPreview()"> 💵 현금으로 환산 수령</label>
+      <label><input type="radio" name="editItemsPay" value="meso" ${c.origSubType !== 'cash' ? 'checked' : ''} onchange="updateEditPreview()"> 메소·재화 직접 수령</label>
+      <label><input type="radio" name="editItemsPay" value="cash" ${c.origSubType === 'cash' ? 'checked' : ''} onchange="updateEditPreview()"> 현금으로 환산 수령</label>
     </div></div>`;
   return h;
 }
@@ -3023,7 +3027,7 @@ function updateEditPreview() {
   if (!pv) return;
   const delta = f.mesoEquiv - c.origMesoEquiv;
   pv.innerHTML = `
-    <div class="settle-prev-line"><span>수정 후 방식</span><span class="val">${f.type === 'cash' ? '💵 현금' : f.type === 'meso' ? '💰 메소' : f.type === 'items' ? '🎯 재화 지정' : '🔵 선금'}</span></div>
+    <div class="settle-prev-line"><span>수정 후 방식</span><span class="val">${f.type === 'cash' ? '현금' : f.type === 'meso' ? '메소' : f.type === 'items' ? '재화 지정' : '선금'}</span></div>
     <div class="settle-prev-line"><span>수정 후 금액</span><span class="val">${f.type === 'cash' || f.subType === 'cash' ? Number(f.amount).toLocaleString() + ' 원 (' + formatMeso(f.mesoEquiv) + ')' : formatMeso(f.mesoEquiv) + ' 메소'}</span></div>
     <div class="settle-prev-div"></div>
     <div class="settle-prev-line"><span>원래 차감액</span><span class="val">${formatMeso(c.origMesoEquiv)} 메소</span></div>
@@ -3101,7 +3105,7 @@ function revalidateLock(data, ch, histIdx) {
 function renderEntryLine(ch, e, locked) {
   const typeLabel = e.type === 'cash' ? '<span class="entry-tag" style="background:#3a1010;color:#ff8a65;">현금</span>'
     : e.type === 'meso' ? '<span class="entry-tag" style="background:#3a3010;color:#ffd76b;">메소</span>'
-    : e.type === 'items' ? '<span class="entry-tag" style="background:#0d2a1a;color:#7ec97e;">🎯 재화지정</span>'
+    : e.type === 'items' ? '<span class="entry-tag" style="background:#0d2a1a;color:#7ec97e;">재화지정</span>'
     : e.type === 'advance' ? '<span class="entry-tag" style="background:#1a3a3a;color:#7ed4d4;">선금</span>'
     : '<span class="entry-tag" style="background:#1a3a1a;color:#7ec97e;">전체</span>';
   let amtTxt = '';
@@ -3124,7 +3128,7 @@ function renderEntryLine(ch, e, locked) {
   h += `<span class="entry-actions">`;
   h += `<button class="entry-edit-btn" onclick="openSettleEdit('${ch.replace(/'/g,"\\'")}',${e.id})">✎ 수정</button>`;
   if (locked) {
-    h += `<span class="entry-tag" style="background:#1a2a3a;color:#7ed4d4;">🔒 잠금</span>`;
+    h += `<span class="entry-tag" style="background:#1a2a3a;color:#7ed4d4;">잠금</span>`;
   } else {
     h += `<button class="entry-undo-btn" onclick="deleteSettlementEntry('${ch.replace(/'/g,"\\'")}',${e.id})">↩ 되돌리기</button>`;
   }
@@ -3145,7 +3149,7 @@ function renderEntryAlloc(entry) {
   const items = Object.keys(alloc)
     .map(r => `<span class="snap-item"><span class="k" style="color:#7ec97e">${r}</span> ${fmtAllocQty(r, alloc[r])}</span>`)
     .join('');
-  return `<div class="entry-snap"><span class="lock" style="background:#0d2a1a;color:#7ec97e">🎯 지정</span>${items}</div>`;
+  return `<div class="entry-snap"><span class="lock" style="background:#0d2a1a;color:#7ec97e">지정</span>${items}</div>`;
 }
 
 // [시안 3] 부주정산 표의 재화 셀 — scope별로 split / 단일 표시
@@ -3188,7 +3192,7 @@ function renderEntrySnapshot(entry) {
     items.push(`<span class="snap-item"><span class="k">${r}</span>=${formatMeso(snap.prices[r])}</span>`);
   });
   if (snap.cashRate) items.push(`<span class="snap-item"><span class="k">1억</span>=${Number(snap.cashRate).toLocaleString()}원</span>`);
-  return `<div class="entry-snap"><span class="lock">🔒 박제</span>${items.join('')}</div>`;
+  return `<div class="entry-snap"><span class="lock">박제</span>${items.join('')}</div>`;
 }
 // 정산 현금 계산 (메소 → 원)
 function calcSettlementCash(meso) {
@@ -3206,7 +3210,7 @@ function resPriceBox(res) {
   const fixed = isPriceFixed(res);
   const q = res.replace(/'/g, "\\'");
   return `<div class="res-price"><input type="text" data-res-price="${res}" value="${price ? formatMeso(price) : ''}" placeholder="(미입력)" oninput="onResourcePriceInput(this)"><span>메소</span>`
-    + `<button class="${fixed ? 'fx' : 'vr'}" onclick="togglePriceFixed('${q}')" title="${fixed ? '고정가 — 클릭하면 변동가로 변경' : '변동가 (경매장 시세) — 클릭하면 고정가로 변경'}">${fixed ? '🔒 고정가' : '📈 변동가'}</button></div>`;
+    + `<button class="${fixed ? 'fx' : 'vr'}" onclick="togglePriceFixed('${q}')" title="${fixed ? '고정가 — 클릭하면 변동가로 변경' : '변동가 (경매장 시세) — 클릭하면 고정가로 변경'}">${fixed ? '고정가' : '변동가'}</button></div>`;
 }
 function renderResourcePriceList() {
   const data = loadData();
@@ -3422,14 +3426,14 @@ function renderAssetCalendar() {
       grid += `<div class="${cls}" style="--h:${heat.toFixed(3)}" onclick="selectDate('${s}')"><div class="dn"><span>${cur.getDate()}</span>${s === today ? '<span class="today-tag">오늘</span>' : ''}</div>`
         + (m ? `<div class="m num"><span class="full">${sgn(m)}${formatMesoMan(Math.abs(m))}</span><span class="short">${m < 0 ? '-' : ''}${Math.floor(Math.abs(m) / 1e8)}억</span></div>` : '')
         + (d ? `<div class="d num"><img src="dajo.png" alt="">${sgn(d)}${Math.abs(d).toLocaleString()}</div>` : '')
-        + (bb ? `<div class="f num c-boss">🗡️ ${sgn(bb)}${formatMesoMan(Math.abs(bb))}</div>` : '')
-        + (li || lo ? `<div class="f num">💸 ${[li ? '+' + formatMesoMan(li) : '', lo ? '-' + formatMesoMan(lo) : ''].filter(Boolean).join(' / ')}</div>` : '')
-        + (bm || bdj ? `<div class="f num">📊 ${bm ? sgn(bm) + formatMesoMan(Math.abs(bm)) : ''}${bdj ? ' ' + sgn(bdj) + Math.abs(bdj) + '개' : ''}</div>` : '')
+        + (bb ? `<div class="f num c-boss">보스 ${sgn(bb)}${formatMesoMan(Math.abs(bb))}</div>` : '')
+        + (li || lo ? `<div class="f num">기타 ${[li ? '+' + formatMesoMan(li) : '', lo ? '-' + formatMesoMan(lo) : ''].filter(Boolean).join(' / ')}</div>` : '')
+        + (bm || bdj ? `<div class="f num">잔고 ${bm ? sgn(bm) + formatMesoMan(Math.abs(bm)) : ''}${bdj ? ' ' + sgn(bdj) + Math.abs(bdj) + '개' : ''}</div>` : '')
         + '</div>';
       cur.setDate(cur.getDate() + 1);
     }
     const tot = wm + wd * dp, now = wkStart === thisThu;
-    grid += `<div class="cal2-wk${now ? ' now' : ''}" style="--h:${maxWeek ? Math.min(1, Math.max(0, tot) / maxWeek).toFixed(3) : 0}"><span class="t">${wk}주차${now ? ' · 이번 주' : ''}</span><b class="num ${tot < 0 ? 'c-neg' : ''}">${sgn(tot)}${formatMesoMan(Math.abs(tot))}</b><span class="s num">메소 ${formatMesoMan(wm)} + 다조 ${wd.toLocaleString()}개${wb ? ` · 🗡️ ${sgn(wb)}${formatMesoMan(Math.abs(wb))}` : ''}</span></div>`;
+    grid += `<div class="cal2-wk${now ? ' now' : ''}" style="--h:${maxWeek ? Math.min(1, Math.max(0, tot) / maxWeek).toFixed(3) : 0}"><span class="t">${wk}주차${now ? ' · 이번 주' : ''}</span><b class="num ${tot < 0 ? 'c-neg' : ''}">${sgn(tot)}${formatMesoMan(Math.abs(tot))}</b><span class="s num">메소 ${formatMesoMan(wm)} + 다조 ${wd.toLocaleString()}개${wb ? ` · 보스 ${sgn(wb)}${formatMesoMan(Math.abs(wb))}` : ''}</span></div>`;
   }
   const monthTot = monthM + monthD * dp;
   wrap.innerHTML = `<div class="cal2">
@@ -3438,7 +3442,7 @@ function renderAssetCalendar() {
       <button class="navbtn" onclick="acToday()">오늘</button>
       <span class="hint">한 줄 = 한 주 (목~수) · 날짜 누르면 그날 기록</span>
       <div class="right">
-        <div class="cal2-total"><span class="lbl">${month + 1}월 합계</span><b class="num ${monthTot < 0 ? 'c-neg' : ''}">${sgn(monthTot)}${formatMesoMan(Math.abs(monthTot))}</b><span class="sub num">메소 ${formatMesoMan(monthM)} + 다조 ${monthD.toLocaleString()}개${monthB ? ` · 🗡️ 보스 ${sgn(monthB)}${formatMesoMan(Math.abs(monthB))}` : ''}</span></div>
+        <div class="cal2-total"><span class="lbl">${month + 1}월 합계</span><b class="num ${monthTot < 0 ? 'c-neg' : ''}">${sgn(monthTot)}${formatMesoMan(Math.abs(monthTot))}</b><span class="sub num">메소 ${formatMesoMan(monthM)} + 다조 ${monthD.toLocaleString()}개${monthB ? ` · 보스 ${sgn(monthB)}${formatMesoMan(Math.abs(monthB))}` : ''}</span></div>
         <div class="seg"><button class="${weekOnly ? '' : 'on'}" onclick="jrSetPref('cal','full');renderAssetCalendar()">달력</button><button class="${weekOnly ? 'on' : ''}" onclick="jrSetPref('cal','week');renderAssetCalendar()">주간만</button></div>
       </div>
     </div>
@@ -3511,7 +3515,7 @@ function renderInputSheet() {
 
     html += `<tr${isSettled ? ' class="settled-row"' : ''}><td class="row-header" style="position:relative;cursor:pointer" data-charname="${a}" ondblclick="renameCharInline(this)" title="더블클릭 = 이름 바꾸기">
       <div class="tbl-name">${a}${isHiddenChar(data, ch) ? ' <span class="badge-hidden">숨김</span>' : ''}</div>
-      <div class="tbl-ctl"><div class="mode-pill"><button class="b${charMode === 'bal' ? ' on' : ''}" data-act="mode" data-ch="${a}" data-v="bal" title="전부 전날 끝 이어받기">이어서</button><button class="g${charMode === 'gain' ? ' on' : ''}" data-act="mode" data-ch="${a}" data-v="gain" title="전부 매일 0부터">0부터</button></div><button class="jr-hide" data-act="hide" data-ch="${a}" title="${isHiddenChar(data, ch) ? '다시 보이기' : '숨기기 (기록 유지)'}">${isHiddenChar(data, ch) ? '👁' : '🙈'}</button></div>
+      <div class="tbl-ctl"><div class="mode-pill"><button class="b${charMode === 'bal' ? ' on' : ''}" data-act="mode" data-ch="${a}" data-v="bal" title="전부 전날 끝 이어받기">이어서</button><button class="g${charMode === 'gain' ? ' on' : ''}" data-act="mode" data-ch="${a}" data-v="gain" title="전부 매일 0부터">0부터</button></div><button class="jr-hide" data-act="hide" data-ch="${a}" title="${isHiddenChar(data, ch) ? '다시 보이기' : '숨기기 (기록 유지)'}">${isHiddenChar(data, ch) ? '보이기' : '숨기기'}</button></div>
       ${isSettled ? '<div class="settled-overlay"><span>정 산 완 료</span></div>' : ''}</td>`;
     data.resources.forEach(r => {
       let rec = data.records?.[date]?.[ch]?.[r];
@@ -3598,7 +3602,7 @@ function renderInputSheet() {
   html += '</tbody></table>';
   const bossVis = bossCharsOf(data).filter(ch => !isHiddenChar(data, ch) || JR.showHidden);
   if (bossVis.length) html += `<div class="bc-sheet">${bossVis.map(ch => bossCard(data, ch, date)).join('')}</div>`;
-  if (hiddenList.length) html += `<div class="jr-hidden">🙈 숨긴 캐릭터 ${hiddenList.length}명 (${hiddenList.map(jrEsc).join(' · ')}) — 기록·정산은 그대로 <button class="mini-btn" data-act="showhidden">${JR.showHidden ? '다시 접기' : '펼쳐 보기'}</button></div>`;
+  if (hiddenList.length) html += `<div class="jr-hidden">숨긴 캐릭터 ${hiddenList.length}명 (${hiddenList.map(jrEsc).join(' · ')}) — 기록·정산은 그대로 <button class="mini-btn" data-act="showhidden">${JR.showHidden ? '다시 접기' : '펼쳐 보기'}</button></div>`;
   wrap.innerHTML = html;
 
   document.getElementById('inlineAddChar').addEventListener('keydown', function(e) {
@@ -3830,10 +3834,10 @@ function jrCard(data, ch, date, fav, used) {
       <button class="jr-tog" data-act="toggle" data-ch="${a}">${collapsed ? '▸' : '▾'}</button>
       <span class="jr-name" data-act="rename" data-ch="${a}" title="더블클릭 = 이름 바꾸기">${a}</span>
       ${data.mainChar === ch ? '<span class="badge-main">본주</span>' : ''}
-      ${locked ? `<span class="badge-lock">🔒 ${settledDate.slice(5)}까지 정산 완료</span>` : ''}
+      ${locked ? `<span class="badge-lock">${settledDate.slice(5)}까지 정산 완료</span>` : ''}
       ${hidden ? '<span class="badge-hidden">숨김</span>' : ''}
       <div class="mode-pill" title="전부 한 번에 바꾸기 — 재화마다는 이름 옆 이어서/0부터"><button class="b${mode === 'bal' ? ' on' : ''}" data-act="mode" data-ch="${a}" data-v="bal">전부 이어서</button><button class="g${mode === 'gain' ? ' on' : ''}" data-act="mode" data-ch="${a}" data-v="gain">전부 0부터</button></div>${mode === 'mix' ? '<span class="hint">재화마다 다름</span>' : ''}
-      <button class="jr-hide" data-act="hide" data-ch="${a}" title="${hidden ? '다시 보이기' : '숨기기 (기록은 유지)'}">${hidden ? '👁 꺼내기' : '🙈'}</button>
+      <button class="jr-hide" data-act="hide" data-ch="${a}" title="${hidden ? '다시 보이기' : '숨기기 (기록은 유지)'}">${hidden ? '꺼내기' : '숨기기'}</button>
       <span class="jr-csum num" data-jsum="${a}"></span>
     </div>`;
   if (!collapsed) {
@@ -3847,7 +3851,7 @@ function jrCard(data, ch, date, fav, used) {
   return h + `</div>`;
 }
 
-// ===== 🗡️ 보스 분배 카드 =====
+// ===== 보스 분배 카드 =====
 // 보스 분배용 캐릭터(예: "너굴보스 분배")는 일지에서 보스 줄 카드로 보임.
 // 줄 = { id, boss, amount(+받을 돈 / −줄 돈), memo } → records[날짜][캐릭터]['매소'] = { before:0, after: 합계, g:1, items:[…] }
 // 합계가 그 캐릭터 메소로 저장돼서 부주 정산 시트·현금 정산은 지금 그대로.
@@ -3893,8 +3897,8 @@ function bossCard(data, ch, date) {
       <input class="jr-in bc-memo" data-bcf="memo" value="${jrEsc(i.memo || '')}" placeholder="${i.id === 'legacy' ? '예전 기록 — 보스·아이템 적기' : '아이템 · 누가 팜 (선택)'}"${dis}>
       ${locked ? '<span></span>' : '<button class="bc-x" data-bcdel title="지우기">✕</button>'}</div>`;
   return `<div class="jr-card bc-card${locked ? ' locked' : ''}" data-bcch="${a}">
-    <div class="jr-head"><span class="jr-name" data-act="rename" data-ch="${a}" title="더블클릭 = 이름 바꾸기">${a}</span><span class="bc-badge">🗡️ 보스 분배</span>
-      ${locked ? `<span class="badge-lock">🔒 ${settled.slice(5)}까지 정산 완료</span>` : '<span class="hint">아직 안 받은 돈 · 줄 돈 → 부주 정산에 남음</span>'}
+    <div class="jr-head"><span class="jr-name" data-act="rename" data-ch="${a}" title="더블클릭 = 이름 바꾸기">${a}</span><span class="bc-badge">보스 분배</span>
+      ${locked ? `<span class="badge-lock">${settled.slice(5)}까지 정산 완료</span>` : '<span class="hint">아직 안 받은 돈 · 줄 돈 → 부주 정산에 남음</span>'}
       <span class="jr-csum num ${net < 0 ? 'c-neg' : 'c-good'}">${rows.length ? `${net < 0 ? '−' : '+'}${formatMesoMan(Math.abs(net))} · ${rows.length}건` : ''}</span></div>
     <div class="jr-body">
       <div class="bc-row bc-hdr"><span>보스</span><span></span><span style="text-align:right">금액 (5.4 = 5.4억)</span><span class="bc-memo">메모</span><span></span></div>
@@ -4004,7 +4008,7 @@ function renderLedgerArchive() {
   el.innerHTML = `<div class="hint" style="margin-bottom:6px">돈 흐름 칸은 없어졌고, 예전에 적은 ${list.length}건은 여기서 보기만 할 수 있어요 (대시보드 합계엔 그대로 포함)</div>
     <details><summary>펼쳐 보기</summary><div class="la-list">${list.map(e => {
       const inc = e.type === 'income', dajo = e.currency === 'dajo';
-      return `<div class="la-row"><span class="num">${e.date}</span><span>${CAT_EMOJI[e.category] || '📌'} ${jrEsc(e.category || '기타')}</span><span class="m">${jrEsc(e.memo || '')}</span><b class="num ${inc ? 'c-good' : 'c-neg'}">${inc ? '+' : '-'}${dajo ? Number(e.amount).toLocaleString() + '개' : formatMeso(Number(e.amount))}</b></div>`;
+      return `<div class="la-row"><span class="num">${e.date}</span><span>${CAT_EMOJI[e.category] || ''} ${jrEsc(e.category || '기타')}</span><span class="m">${jrEsc(e.memo || '')}</span><b class="num ${inc ? 'c-good' : 'c-neg'}">${inc ? '+' : '-'}${dajo ? Number(e.amount).toLocaleString() + '개' : formatMeso(Number(e.amount))}</b></div>`;
     }).join('')}</div></details>`;
 }
 
@@ -4022,10 +4026,10 @@ function renderInputCards() {
   const visible = data.characters.filter(ch => !isHiddenChar(data, ch) || JR.showHidden);
   const hidden = data.characters.filter(ch => isHiddenChar(data, ch));
   const phase = jrPref('phase', 'both');
-  let h = `<div class="jr-tip">💡 게임 인벤 보면서 <b>캐릭터 하나씩 위→아래로</b> · <b>Enter = 다음 칸</b> · 메소는 숫자 그대로 치면 아래에 <span class="c-meso">억·만</span>으로 보여줌 · 잔고형은 회색 = 어제 끝 값(그대로면 비워둬도 됨)</div>`;
+  let h = `<div class="jr-tip">게임 인벤 보면서 <b>캐릭터 하나씩 위→아래로</b> · <b>Enter = 다음 칸</b> · 메소는 숫자 그대로 치면 아래에 <span class="c-meso">억·만</span>으로 보여줌 · 잔고형은 회색 = 어제 끝 값(그대로면 비워둬도 됨)</div>`;
   h += `<div class="jr-cards phase-${phase}">${visible.map(ch => isBossChar(data, ch) ? bossCard(data, ch, date) : jrCard(data, ch, date, fav, used[ch])).join('')}</div>`;
   h += `<div class="jr-sum" id="jrSum"></div>`;
-  if (hidden.length) h += `<div class="jr-hidden">🙈 숨긴 캐릭터 ${hidden.length}명 (${hidden.map(jrEsc).join(' · ')}) — 기록·정산은 그대로 <button class="mini-btn" data-act="showhidden">${JR.showHidden ? '다시 접기' : '펼쳐 보기'}</button></div>`;
+  if (hidden.length) h += `<div class="jr-hidden">숨긴 캐릭터 ${hidden.length}명 (${hidden.map(jrEsc).join(' · ')}) — 기록·정산은 그대로 <button class="mini-btn" data-act="showhidden">${JR.showHidden ? '다시 접기' : '펼쳐 보기'}</button></div>`;
   h += `<div class="jr-add"><input type="text" id="inlineAddChar" placeholder="+ 캐릭터 추가 (이름 → Enter)"></div>`;
   wrap.innerHTML = h;
   document.getElementById('inlineAddChar').addEventListener('keydown', function (e) {
@@ -4090,7 +4094,7 @@ function jrRecalc() {
       return `<span class="chip"><span class="rk">${r === '매소' ? '메소' : r}</span><span class="num ${r === '매소' ? 'c-meso' : r === '다조' ? 'c-dajo' : ''}">${t}</span></span>`;
     }).join('') : '<span class="hint">아직 입력 없음</span>');
     const bt = bossDayTotal(data, date);
-    if (bt.n) sumEl.innerHTML += `<span class="chip bc-chip-sum"><span class="rk">🗡️ 보스 분배</span><span class="num ${bt.net < 0 ? 'c-neg' : 'c-good'}">${bt.net < 0 ? '-' : '+'}${formatMesoMan(Math.abs(bt.net))}</span></span>`;
+    if (bt.n) sumEl.innerHTML += `<span class="chip bc-chip-sum"><span class="rk">보스 분배</span><span class="num ${bt.net < 0 ? 'c-neg' : 'c-good'}">${bt.net < 0 ? '-' : '+'}${formatMesoMan(Math.abs(bt.net))}</span></span>`;
   }
 }
 
@@ -4571,7 +4575,7 @@ function renderSettleModal() {
   const isNeg = st.remainingMeso < 0;
 
   // 헤더 정보
-  document.getElementById('settleModalTitle').textContent = `💰 ${ch} 정산`;
+  document.getElementById('settleModalTitle').textContent = `${ch} 정산`;
 
   // 시세 확인 박스 (변동가 재화 있으면 강조)
   const priceBox = document.getElementById('settleModalPrices');
@@ -4581,7 +4585,7 @@ function renderSettleModal() {
     const variableRes = pricedRes.filter(r => !isPriceFixed(r));
     let p = `<div style="background:#1a1410;border:1px solid #3a2a10;border-radius:6px;padding:10px 12px;margin-bottom:12px;">`;
     p += `<div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;">`;
-    p += `<span style="color:#ffd76b;font-size:12px;font-weight:600;">📊 현재 시세 확인</span>`;
+    p += `<span style="color:#ffd76b;font-size:12px;font-weight:600;">현재 시세 확인</span>`;
     p += `<span style="color:#8F96A3;font-size:11px;">— 경매장 변동가 재화는 정산 전에 한번 확인</span>`;
     if (variableRes.length) p += `<span style="background:#3a1010;color:#ff8a65;font-size:10px;padding:2px 7px;border-radius:3px;margin-left:auto;font-weight:600;">변동 ${variableRes.length}건 확인 필요</span>`;
     p += `</div>`;
@@ -4595,21 +4599,21 @@ function renderSettleModal() {
       p += `<span style="color:#8F96A3;font-weight:400;display:block;margin-top:3px;">기록된 정산은 박제되어 영향 없음. 미정산 잔여만 새 시세로 재계산됨.</span>`;
       p += `</div>`;
     }
-    p += `<div class="settle-cash-row"><span>💵 메소 1억</span><input type="text" value="${cashRate ? cashRate.toLocaleString() : ''}" placeholder="원" onchange="onModalCashRate(this)"><span>원</span><span class="hint">현금 정산에 쓰는 시세</span></div>`;
+    p += `<div class="settle-cash-row"><span>메소 1억</span><input type="text" value="${cashRate ? cashRate.toLocaleString() : ''}" placeholder="원" onchange="onModalCashRate(this)"><span>원</span><span class="hint">현금 정산에 쓰는 시세</span></div>`;
     p += `<div class="settle-price-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;">`;
     pricedRes.forEach(r => {
       const fixed = isPriceFixed(r);
       const price = getResourcePrice(r);
-      p += `<div style="display:grid;grid-template-columns:62px 1fr 28px 22px;align-items:center;gap:6px;padding:5px 10px;background:${fixed ? '#0a0e15' : '#2a1610'};border:1px solid ${fixed ? '#1f2937' : '#5a2a10'};border-radius:4px;">`;
+      p += `<div style="display:grid;grid-template-columns:62px 1fr 28px auto;align-items:center;gap:6px;padding:5px 10px;background:${fixed ? '#0a0e15' : '#2a1610'};border:1px solid ${fixed ? '#1f2937' : '#5a2a10'};border-radius:4px;">`;
       p += `<span style="color:${fixed ? '#8F96A3' : '#ffd76b'};font-size:12px;font-weight:600;">${r}</span>`;
       p += `<input type="text" value="${formatMeso(price)}" data-modal-price="${r}" oninput="onModalPriceInput(this)" style="width:100%;background:transparent;border:none;color:${fixed ? '#cdd6f4' : '#ffd76b'};font-family:Consolas,monospace;font-size:12px;text-align:right;padding:2px 0;font-weight:600;min-width:0;">`;
       p += `<span style="color:#5c5f66;font-size:10px;text-align:left;">메소</span>`;
-      if (fixed) p += `<span style="background:#1a3a1a;color:#7ec97e;font-size:11px;width:22px;height:18px;display:inline-flex;align-items:center;justify-content:center;border-radius:3px;" title="고정가">🔒</span>`;
-      else p += `<span style="background:#3a1010;color:#ff8a65;font-size:11px;width:22px;height:18px;display:inline-flex;align-items:center;justify-content:center;border-radius:3px;" title="변동가 (경매장 시세)">📈</span>`;
+      if (fixed) p += `<span style="background:#1a3a1a;color:#7ec97e;font-size:10px;padding:0 5px;height:18px;display:inline-flex;align-items:center;justify-content:center;border-radius:3px;white-space:nowrap;" title="고정가">고정</span>`;
+      else p += `<span style="background:#3a1010;color:#ff8a65;font-size:10px;padding:0 5px;height:18px;display:inline-flex;align-items:center;justify-content:center;border-radius:3px;white-space:nowrap;" title="변동가 (경매장 시세)">변동</span>`;
       p += `</div>`;
     });
     p += `</div>`;
-    p += `<div style="font-size:10px;color:#5c5f66;margin-top:6px;">🔒 고정가 / 📈 변동가 — 설정 탭에서 변경 가능. 시세 수정 시 잔여 메소 자동 재계산.</div>`;
+    p += `<div style="font-size:10px;color:#5c5f66;margin-top:6px;">고정가·변동가는 설정 탭에서 변경 가능. 시세 수정 시 잔여 메소 자동 재계산.</div>`;
     p += `</div>`;
     const pxOpenNow = _pxOpen === null ? drift.length > 0 : _pxOpen;
     priceBox.innerHTML = `<details class="px-fold"${pxOpenNow ? ' open' : ''} ontoggle="_pxOpen=this.open"><summary><b>시세 확인</b> 재화 ${pricedRes.length}개 · 1억 = ${cashRate ? cashRate.toLocaleString() : '-'}원`
@@ -4626,13 +4630,13 @@ function renderSettleModal() {
   if (st.entries.length || lockedRecent.length) {
     let h = '<div style="background:#0a0e15;border:1px solid #1f2937;border-radius:5px;padding:10px 12px;margin-bottom:12px;">';
     if (st.entries.length) {
-      h += `<div style="color:#8F96A3;font-size:11px;font-weight:600;margin-bottom:6px;">📋 진행 중 (${st.entries.length}건) — 잘못 기록했으면 ↩되돌리기</div>`;
+      h += `<div style="color:#8F96A3;font-size:11px;font-weight:600;margin-bottom:6px;">진행 중 (${st.entries.length}건) — 잘못 기록했으면 ↩되돌리기</div>`;
       st.entries.slice().reverse().slice(0, 5).forEach(e => { h += renderEntryLine(ch, e, false); });
       if (st.entries.length > 5) h += `<div style="font-size:10px;color:#5c5f66;margin-top:4px;text-align:center;">+ ${st.entries.length - 5}건 더 (표에서 ▶ 펼치기)</div>`;
     }
     if (lockedRecent.length) {
       if (st.entries.length) h += `<div style="border-top:1px dashed #1f2937;margin:6px 0;"></div>`;
-      h += `<div style="color:#7ed4d4;font-size:11px;font-weight:600;margin-bottom:6px;">🔒 직전 잠긴 정산 (${lockedRecent.length}건)</div>`;
+      h += `<div style="color:#7ed4d4;font-size:11px;font-weight:600;margin-bottom:6px;">직전 잠긴 정산 (${lockedRecent.length}건)</div>`;
       lockedRecent.slice().reverse().slice(0, 3).forEach(e => { h += renderEntryLine(ch, e, true); });
     }
     h += '</div>';
@@ -4662,11 +4666,11 @@ function renderSettleModal() {
 
   // 탭
   const tabs = [
-    { id: 'cash', label: '💵 현금으로 받기' },
-    { id: 'meso', label: '💰 메소로 받기' },
-    { id: 'items', label: '🎯 재화 지정' },
-    { id: 'advance', label: '🔵 선금 지급' },
-    { id: 'full', label: '✅ 전체 정산' },
+    { id: 'cash', label: '현금으로 받기' },
+    { id: 'meso', label: '메소로 받기' },
+    { id: 'items', label: '재화 지정' },
+    { id: 'advance', label: '선금 지급' },
+    { id: 'full', label: '전체 정산' },
   ];
   document.getElementById('settleModalTabs').innerHTML = tabs.map(t =>
     `<button class="settle-mode-tab${mode === t.id ? ' active' : ''}" onclick="setSettleMode('${t.id}')">${t.label}</button>`
@@ -4708,7 +4712,7 @@ function renderSettleModal() {
   } else if (mode === 'advance') {
     body.innerHTML = `
       <div style="background:#1a3a3a;border:1px solid #2a5a5a;border-radius:5px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:#7ed4d4;">
-        💡 선금: 누적 메소가 없거나 모자라도 미리 지급. 이후 누적이 쌓이면 자동으로 까먹습니다.
+        선금: 누적 메소가 없거나 모자라도 미리 지급. 이후 누적이 쌓이면 자동으로 까먹습니다.
       </div>
       <div class="settle-row"><label>지급 방식</label>
         <select id="settleAdvanceType" onchange="renderSettleModal()" style="flex:1;background:#1B2030;border:1px solid #373A40;color:#C1C2C5;border-radius:4px;padding:7px 10px;font-size:13px;font-family:inherit;">
@@ -4732,12 +4736,12 @@ function renderSettleModal() {
   } else if (mode === 'full') {
     body.innerHTML = `
       <div style="background:#1a2a1a;border:1px solid #2a5a3a;border-radius:5px;padding:12px 14px;margin-bottom:12px;font-size:13px;color:#7ec97e;">
-        ✅ 잔여 누적 메소 <strong style="font-family:Consolas,monospace;">${formatNum(st.remainingMeso)}</strong> 전체를 정산 완료 처리합니다.
+        잔여 누적 메소 <strong style="font-family:Consolas,monospace;">${formatNum(st.remainingMeso)}</strong> 전체를 정산 완료 처리합니다.
       </div>
       <div class="settle-row"><label>받은 방식</label>
         <select id="settleFullType" onchange="liveSettleInput()" style="flex:1;background:#1B2030;border:1px solid #373A40;color:#C1C2C5;border-radius:4px;padding:7px 10px;font-size:13px;font-family:inherit;">
-          <option value="cash">💵 현금 (${cashRate ? st.remainingCash.toLocaleString() + '원' : '시세 미설정'})</option>
-          <option value="meso">💰 메소 (${formatNum(st.remainingMeso)})</option>
+          <option value="cash">현금 (${cashRate ? st.remainingCash.toLocaleString() + '원' : '시세 미설정'})</option>
+          <option value="meso">메소 (${formatNum(st.remainingMeso)})</option>
         </select>
       </div>
       <div class="settle-row"><label>메모</label><input type="text" id="settleMemo" placeholder="(선택)"></div>
@@ -4748,7 +4752,7 @@ function renderSettleModal() {
   liveSettleInput();
 }
 
-// ===== 🎯 재화 지정 정산 =====
+// ===== 재화 지정 정산 =====
 let _itemsAlloc = {};    // { [재화]: 이번에 정산할 수량 }
 let _allocResList = [];  // 현재 모달에서 지정 가능한 재화 목록
 
@@ -4766,7 +4770,7 @@ function renderItemsBody(data, ch) {
     return `<div style="background:#1a0e0e;border:1px solid #5a2a2a;border-radius:5px;padding:12px 14px;font-size:12px;color:#ef4444;">
       시세가 설정된 재화가 없습니다. 설정 탭에서 재화 시세를 먼저 입력해주세요.</div>`;
   }
-  let h = `<div class="alloc-hint">🎯 <strong>이번에 실제로 넘긴 재화만</strong> 체크하고 수량을 적으세요. 금액은 자동 계산되고, 표에도 지정한 재화만 정산 처리됩니다. <span style="color:#5c5f66">(우선순위 자동 차감 없음)</span></div>`;
+  let h = `<div class="alloc-hint"><strong>이번에 실제로 넘긴 재화만</strong> 체크하고 수량을 적으세요. 금액은 자동 계산되고, 표에도 지정한 재화만 정산 처리됩니다. <span style="color:#5c5f66">(우선순위 자동 차감 없음)</span></div>`;
   h += `<div style="overflow-x:auto"><table class="alloc-table"><thead><tr>
     <th style="width:32px"></th><th class="l">재화</th><th>시세</th><th>잔여 누적</th>
     <th style="text-align:right">이번 정산</th><th>= 메소</th><th>남는 분</th></tr></thead><tbody>`;
@@ -4775,7 +4779,7 @@ function renderItemsBody(data, ch) {
     const on = q > 0;
     h += `<tr id="allocRow${i}" class="${on ? '' : 'off'}">
       <td><input type="checkbox" id="allocCk${i}" ${on ? 'checked' : ''} onchange="allocToggle(${i})"></td>
-      <td class="l"><span class="alloc-name">${r.name}</span><span class="alloc-badge ${r.fixed ? 'fx' : 'vr'}">${r.fixed ? '🔒고정' : '📈변동'}</span></td>
+      <td class="l"><span class="alloc-name">${r.name}</span><span class="alloc-badge ${r.fixed ? 'fx' : 'vr'}">${r.fixed ? '고정' : '변동'}</span></td>
       <td class="alloc-price">${r.name === '매소' ? '1' : formatMeso(r.price)}</td>
       <td class="alloc-accum">${fmtAllocQty(r.name, r.avail)}</td>
       <td style="white-space:nowrap"><input class="alloc-qty${on ? '' : ' zero'}" id="allocQ${i}" value="${allocInputVal(q)}" oninput="onAllocInput(${i})"><button class="alloc-mini" onclick="allocSetFull(${i})">전체</button></td>
@@ -4793,8 +4797,8 @@ function renderItemsBody(data, ch) {
     <div style="text-align:right"><div class="lbl">현금 환산</div><div class="cash" id="allocTotCash">0 원</div></div></div>`;
   h += `<div class="settle-row" style="margin-top:12px"><label>받은 방식</label>
     <div class="alloc-radio">
-      <label><input type="radio" name="settleItemsPay" value="meso" checked onchange="updateAllocTotals()"> 💰 메소·재화 직접 수령</label>
-      <label><input type="radio" name="settleItemsPay" value="cash" onchange="updateAllocTotals()"> 💵 현금으로 환산 수령</label>
+      <label><input type="radio" name="settleItemsPay" value="meso" checked onchange="updateAllocTotals()"> 메소·재화 직접 수령</label>
+      <label><input type="radio" name="settleItemsPay" value="cash" onchange="updateAllocTotals()"> 현금으로 환산 수령</label>
     </div></div>`;
   h += `<div class="settle-row"><label>메모</label><input type="text" id="settleMemo" placeholder="예: 다조 50개 + 매소 3억 직거래"></div>`;
   h += `<div id="settlePreview" class="settle-preview"></div>`;
@@ -4919,15 +4923,15 @@ function renderSettleBreakdown(split, left, footHtml, showTable) {
   if (box) {
     const q = (r, v) => r === '매소' ? formatMeso(Math.round(v)) : (Math.round(v * 100) / 100).toLocaleString() + '개';
     box.innerHTML = showTable && (keys.length || left) ? `
-      <div class="bd-title">📋 이번 정산 내역 <span class="hint">— 이 시세로 박제됨</span></div>
+      <div class="bd-title">이번 정산 내역 <span class="hint">— 이 시세로 박제됨</span></div>
       <div class="bd-row bd-h"><span>재화</span><span>수량</span><span>시세</span><span>= 메소</span></div>
-      ${keys.map(r => `<div class="bd-row"><span>${r === '매소' ? '메소' : jrEsc(r)}${r === '매소' ? '' : isPriceFixed(r) ? ' <span class="pbadge fx">🔒고정</span>' : ' <span class="pbadge vr">📈변동</span>'}</span><span class="num">${q(r, split[r])}</span><span class="num">${r === '매소' ? '—' : formatMeso(getResourcePrice(r))}</span><span class="num c-meso">${formatMeso(Math.round(split[r] * getResourcePrice(r)))}</span></div>`).join('')}
-      ${left ? `<div class="bd-row"><span>💸 남은 메소보다 더 받은 돈</span><span></span><span></span><span class="num" style="color:#7dd3fc">${formatMeso(left)}</span></div><div class="hint" style="padding:2px 0 4px;color:var(--warn)">⚠ 남은 메소보다 많이 받음 — 재화는 안 깎이고 금액으로만 빠집니다. 다조 등을 실제로 넘긴 거면 🎯 재화 지정, 다 끝낸 거면 ✅ 전체 정산으로 (시세 박제)</div>` : ''}
+      ${keys.map(r => `<div class="bd-row"><span>${r === '매소' ? '메소' : jrEsc(r)}${r === '매소' ? '' : isPriceFixed(r) ? ' <span class="pbadge fx">고정</span>' : ' <span class="pbadge vr">변동</span>'}</span><span class="num">${q(r, split[r])}</span><span class="num">${r === '매소' ? '—' : formatMeso(getResourcePrice(r))}</span><span class="num c-meso">${formatMeso(Math.round(split[r] * getResourcePrice(r)))}</span></div>`).join('')}
+      ${left ? `<div class="bd-row"><span>남은 메소보다 더 받은 돈</span><span></span><span></span><span class="num" style="color:#7dd3fc">${formatMeso(left)}</span></div><div class="hint" style="padding:2px 0 4px;color:var(--warn)">⚠ 남은 메소보다 많이 받음 — 재화는 안 깎이고 금액으로만 빠집니다. 다조 등을 실제로 넘긴 거면 재화 지정, 다 끝낸 거면 전체 정산으로 (시세 박제)</div>` : ''}
       ${footHtml ? `<div class="bd-foot">${footHtml}</div>` : ''}` : '';
   }
   if (conf) {
     conf.innerHTML = _settleNeedsConfirm ? `<label class="settle-confirm${_settleConfirmed ? ' ok' : ''}"><input type="checkbox" ${_settleConfirmed ? 'checked' : ''} onchange="_settleConfirmed=this.checked;updateSettleSaveBtn()">
-      <span>📈 변동가 재화를 <b>지금 시세로 박제</b>해서 기록 — ${varKeys.map(r => `<b>${jrEsc(r)} ${formatMeso(getResourcePrice(r))}</b>`).join(' · ')} <span class="hint">맞으면 체크 (틀리면 위 시세 표에서 고치기)</span></span></label>` : '';
+      <span>변동가 재화를 <b>지금 시세로 박제</b>해서 기록 — ${varKeys.map(r => `<b>${jrEsc(r)} ${formatMeso(getResourcePrice(r))}</b>`).join(' · ')} <span class="hint">맞으면 체크 (틀리면 위 시세 표에서 고치기)</span></span></label>` : '';
   }
   updateSettleSaveBtn();
 }
@@ -4948,7 +4952,7 @@ function onModalCashRate(el) {
   renderSettleModal();
   renderHistory();
 }
-const settleOrderSeg = () => `<div class="settle-note">💡 현금·메소로 받으면 <b>메소에서만</b> 빠집니다. 다조 등 재화는 <b>🎯 재화 지정</b>으로 개수만큼 정산하세요 (시세 확인 후 박제).</div>`;
+const settleOrderSeg = () => `<div class="settle-note">현금·메소로 받으면 <b>메소에서만</b> 빠집니다. 다조 등 재화는 <b>재화 지정</b>으로 개수만큼 정산하세요 (시세 확인 후 박제).</div>`;
 
 function liveSettleInput() {
   if (_currentSettleMode === 'items') { updateAllocTotals(); return; }
@@ -4963,7 +4967,7 @@ function liveSettleInput() {
     const split = {};
     (data.resources || []).forEach(r => { if (alloc[r]?.hasPrice && alloc[r].remainingQty > 1e-9) split[r] = alloc[r].remainingQty; });
     const ft = document.getElementById('settleFullType')?.value || 'cash';
-    renderSettleBreakdown(split, 0, ft === 'cash' ? `💵 받을 현금 <b class="num">${st.remainingCash.toLocaleString()}원</b> <span class="hint">(메소 1억 = ${cashRate.toLocaleString()}원으로 거래)</span>` : `💰 메소 <b class="num">${formatMeso(st.remainingMeso)}</b> 받음`, true);
+    renderSettleBreakdown(split, 0, ft === 'cash' ? `받을 현금 <b class="num">${st.remainingCash.toLocaleString()}원</b> <span class="hint">(메소 1억 = ${cashRate.toLocaleString()}원으로 거래)</span>` : `메소 <b class="num">${formatMeso(st.remainingMeso)}</b> 받음`, true);
     return;
   }
 
@@ -4972,7 +4976,7 @@ function liveSettleInput() {
   if (live) live.textContent = !raw ? '' : isCash ? `≈ ${formatMeso(mesoEquiv)} 메소 (1억=${cashRate.toLocaleString()}원)` : `${formatMeso(raw)} 메소`;
 
   const { split, left } = settleSplit(data, st, mesoEquiv, _settleOrder);
-  const foot = isCash ? `💵 받은 현금 <b class="num">${raw.toLocaleString()}원</b> = 메소 <b class="num">${formatMeso(mesoEquiv)}</b> <span class="hint">(메소 1억 = ${cashRate.toLocaleString()}원으로 거래)</span>` : `💰 메소 <b class="num">${formatMeso(raw)}</b> 받음`;
+  const foot = isCash ? `받은 현금 <b class="num">${raw.toLocaleString()}원</b> = 메소 <b class="num">${formatMeso(mesoEquiv)}</b> <span class="hint">(메소 1억 = ${cashRate.toLocaleString()}원으로 거래)</span>` : `메소 <b class="num">${formatMeso(raw)}</b> 받음`;
   renderSettleBreakdown(split, mode === 'advance' ? 0 : left, raw ? foot : '', !!raw);
 
   const preview = document.getElementById('settlePreview');
@@ -5192,11 +5196,11 @@ function renderAllEntries() {
   h += '<th style="padding:6px 8px;text-align:center;width:56px;">수정</th>';
   h += '</tr></thead><tbody>';
   all.forEach(e => {
-    const typeLabel = e.type === 'cash' ? '<span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:600;background:#3a1010;color:#ff8a65;">💵 현금</span>'
-      : e.type === 'meso' ? '<span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:600;background:#3a3010;color:#ffd76b;">💰 메소</span>'
-      : e.type === 'items' ? '<span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:600;background:#0d2a1a;color:#7ec97e;">🎯 재화지정</span>'
-      : e.type === 'advance' ? '<span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:600;background:#1a3a3a;color:#7ed4d4;">🔵 선금</span>'
-      : '<span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:600;background:#1a3a1a;color:#7ec97e;">✅ 전체</span>';
+    const typeLabel = e.type === 'cash' ? '<span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:600;background:#3a1010;color:#ff8a65;">현금</span>'
+      : e.type === 'meso' ? '<span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:600;background:#3a3010;color:#ffd76b;">메소</span>'
+      : e.type === 'items' ? '<span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:600;background:#0d2a1a;color:#7ec97e;">재화지정</span>'
+      : e.type === 'advance' ? '<span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:600;background:#1a3a3a;color:#7ed4d4;">선금</span>'
+      : '<span style="display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:600;background:#1a3a1a;color:#7ec97e;">전체</span>';
     let amtTxt = '';
     if (e.type === 'cash' || (e.type === 'advance' && e.subType === 'cash')) {
       amtTxt = `${Number(e.amount).toLocaleString()} 원`;
@@ -5210,7 +5214,7 @@ function renderAllEntries() {
     const allocTxt = e.allocations
       ? Object.keys(e.allocations).map(r => `${r} ${fmtAllocQty(r, e.allocations[r])}`).join(' · ')
       : '';
-    const lockBadge = e._locked ? `<span title="자동 정리로 잠김 (${e._lockedAt}까지 정산 완료) — 되돌리면 해당 잠금 해제" style="background:#1a2a3a;color:#7ed4d4;font-size:9px;padding:1px 6px;border-radius:3px;margin-left:4px;font-weight:600;">🔒</span>` : '';
+    const lockBadge = e._locked ? `<span title="자동 정리로 잠김 (${e._lockedAt}까지 정산 완료) — 되돌리면 해당 잠금 해제" style="background:#1a2a3a;color:#7ed4d4;font-size:9px;padding:1px 6px;border-radius:3px;margin-left:4px;font-weight:600;">잠금</span>` : '';
     h += `<tr style="border-bottom:1px solid #1f2937;${e._locked ? 'background:#0a0e15;' : ''}">`;
     h += `<td style="padding:7px 8px;text-align:center;"><input type="checkbox" class="entry-check" data-ch="${e.ch}" data-id="${e.id}" data-locked="${e._locked ? 1 : 0}" onchange="updateDeleteSelectedBtn()"></td>`;
     h += `<td style="padding:7px 8px;color:#8F96A3;font-family:Consolas,monospace;font-size:12px;">${e.date}${lockBadge}</td>`;
@@ -5218,7 +5222,7 @@ function renderAllEntries() {
     h += `<td style="padding:7px 8px;text-align:center;">${typeLabel}</td>`;
     h += `<td style="padding:7px 8px;text-align:right;color:${e._locked ? '#8F96A3' : '#cdd6f4'};font-family:Consolas,monospace;">${amtTxt}</td>`;
     h += `<td style="padding:7px 8px;text-align:right;color:${e._locked ? '#8F96A3' : '#ffd76b'};font-family:Consolas,monospace;font-size:12px;">${formatNum(e.mesoEquiv)}</td>`;
-    h += `<td style="padding:7px 8px;color:#8F96A3;font-size:12px;">${allocTxt ? `<span style="color:#7ec97e;font-family:Consolas,monospace;font-size:11px;">🎯 ${allocTxt}</span>${e.memo ? `<br>${e.memo}` : ''}` : (e.memo || '-')}</td>`;
+    h += `<td style="padding:7px 8px;color:#8F96A3;font-size:12px;">${allocTxt ? `<span style="color:#7ec97e;font-family:Consolas,monospace;font-size:11px;">${allocTxt}</span>${e.memo ? `<br>${e.memo}` : ''}` : (e.memo || '-')}</td>`;
     h += `<td style="padding:7px 8px;text-align:center;"><button class="entry-edit-btn" onclick="openSettleEdit('${e.ch.replace(/'/g,"\\'")}',${e.id})">✎</button></td>`;
     h += `</tr>`;
   });
@@ -5422,15 +5426,15 @@ function renderHistory() {
       const eq = priced && r !== '매소' ? `<span class="eq num">≈ ${formatMesoMan(Math.round(v * getResourcePrice(r)))}</span>` : '';
       chips += `<span class="chip${priced ? '' : ' muted'}" title="${priced ? '' : '시세 없음 — 합산 제외'}">${icon}<span class="q num ${cls}">${q(r, v)}</span>${eq}</span>`;
     });
-    if (alloc._excess && scope !== 'all') chips += `<span class="chip excess" title="메소보다 더 받은 돈 — 재화는 깎지 않고 남은 재화 몫에서 빠짐"><span class="rk">💸 메소 넘게 받은 것</span><span class="q num" style="color:#7dd3fc">${scope === 'paid' ? '+' : '-'}${formatMesoMan(alloc._excess)}</span></span>`;
+    if (alloc._excess && scope !== 'all') chips += `<span class="chip excess" title="메소보다 더 받은 돈 — 재화는 깎지 않고 남은 재화 몫에서 빠짐"><span class="rk">메소 넘게 받은 것</span><span class="q num" style="color:#7dd3fc">${scope === 'paid' ? '+' : '-'}${formatMesoMan(alloc._excess)}</span></span>`;
     const pct = state.grossMeso > 0 ? Math.max(0, Math.min(100, Math.round(state.paidValue / state.grossMeso * 100))) : 0;
     sh += `<div class="st-row${drift.length ? ' drift' : ''}">
       <div class="st-main">
         <div class="who">
           <div class="name">${a}${data.mainChar === ch ? ' <span class="badge-main">본주</span>' : ''}${isHiddenChar(data, ch) ? ' <span class="badge-hidden">일지에서 숨김</span>' : ''}</div>
           <div class="meta">${lastDate ? '이전 전체 정산 ' + lastDate : '전체 정산한 적 없음'}</div>
-          ${isBossChar(data, ch) ? (() => { const bs = []; Object.keys(data.records || {}).filter(d => d > lastDate).sort().reverse().forEach(d => bossItemsOf(data.records[d]?.[ch]?.['매소']).forEach(i => { if (i.boss && !bs.includes(i.boss)) bs.push(i.boss); })); return `<div class="meta c-boss">🗡️ 보스 분배${bs.length ? ' · ' + bs.slice(0, 4).map(jrEsc).join(' · ') : ''}</div>`; })() : ''}
-          ${hasHist ? `<button class="mini-btn" data-settle-arrow="${a}" onclick="toggleSettleHistory(this.dataset.settleArrow)">▶ 이력 ${state.entries.length}건${lockedEntries.length ? ` · 🔒${lockedEntries.length}` : ''}</button>` : ''}
+          ${isBossChar(data, ch) ? (() => { const bs = []; Object.keys(data.records || {}).filter(d => d > lastDate).sort().reverse().forEach(d => bossItemsOf(data.records[d]?.[ch]?.['매소']).forEach(i => { if (i.boss && !bs.includes(i.boss)) bs.push(i.boss); })); return `<div class="meta c-boss">보스 분배${bs.length ? ' · ' + bs.slice(0, 4).map(jrEsc).join(' · ') : ''}</div>`; })() : ''}
+          ${hasHist ? `<button class="mini-btn" data-settle-arrow="${a}" onclick="toggleSettleHistory(this.dataset.settleArrow)">▶ 이력 ${state.entries.length}건${lockedEntries.length ? ` · 잠금 ${lockedEntries.length}` : ''}</button>` : ''}
         </div>
         <div class="chips-wrap"><div class="chips">${chips || '<span class="hint">없음</span>'}</div>
           ${drift.length ? `<div class="drift-note">⚠ 직전 정산 이후 시세 바뀜: ${drift.map(d => `${jrEsc(d.res)} <s>${formatMeso(d.from)}</s> → ${formatMeso(d.to)}`).join(' · ')} — 박제된 정산은 그대로, 남은 것만 새 시세로</div>` : ''}</div>
@@ -5443,22 +5447,22 @@ function renderHistory() {
     if (hasHist) {
       sh += `<div class="st-hist" data-settle-hist="${a}" style="display:none">`;
       if (state.entries.length) {
-        sh += `<div class="st-hist-h">📋 진행 중 (${state.entries.length}건)</div>`;
+        sh += `<div class="st-hist-h">진행 중 (${state.entries.length}건)</div>`;
         state.entries.slice().reverse().forEach(e => { sh += renderEntryLine(ch, e, false); });
       }
       if (lockedEntries.length) {
-        sh += `<div class="st-hist-h locked">🔒 잠긴 이력 (${lockedEntries.length}건) — ${data.settlements[ch].lastDate}까지 정산 완료</div>`;
+        sh += `<div class="st-hist-h locked">잠긴 이력 (${lockedEntries.length}건) — ${data.settlements[ch].lastDate}까지 정산 완료</div>`;
         lockedEntries.slice().reverse().forEach(e => { sh += renderEntryLine(ch, e, true); });
       }
       sh += `</div>`;
     }
     sh += `</div>`;
   });
-  if (!unsettled.length) sh += `<div class="no-data">미정산 없음 🎉</div>`;
+  if (!unsettled.length) sh += `<div class="no-data">미정산 없음 </div>`;
   sh += `</div>`;
 
   if (settled.length) {
-    sh += `<div class="st-done">✅ 정산 끝 (${settled.length}) — ${settled.map(({ ch, lastDate }) => `<span class="st-done-i">${jrEsc(ch)} <span class="hint">${lastDate.slice(5)}</span> <button class="mini-btn" data-ch="${jrEsc(ch)}" onclick="rollbackSettle(this.dataset.ch)">되돌리기</button></span>`).join('')}</div>`;
+    sh += `<div class="st-done">정산 끝 (${settled.length}) — ${settled.map(({ ch, lastDate }) => `<span class="st-done-i">${jrEsc(ch)} <span class="hint">${lastDate.slice(5)}</span> <button class="mini-btn" data-ch="${jrEsc(ch)}" onclick="rollbackSettle(this.dataset.ch)">되돌리기</button></span>`).join('')}</div>`;
   }
   if (noRecord.length) sh += `<div class="st-done hint">기록 없음: ${noRecord.map(({ ch }) => jrEsc(ch)).join(' · ')}</div>`;
   settleWrap.innerHTML = sh;
@@ -5694,7 +5698,7 @@ function renderList(containerId, items, type) {
     const row = document.createElement('div');
     row.className = 'item-row';
     row.innerHTML = `
-      ${type === 'char' ? `<button class="btn-move bc-toggle${isBossChar(loadData(), item) ? ' on' : ''}" onclick="toggleBossChar(${i})" title="켜면 일지에서 보스 분배 카드(보스 · 받을 돈/줄 돈 · 금액 · 메모)로 보임">🗡️</button>` : ''}
+      ${type === 'char' ? `<button class="btn-move bc-toggle${isBossChar(loadData(), item) ? ' on' : ''}" onclick="toggleBossChar(${i})" title="켜면 일지에서 보스 분배 카드(보스 · 받을 돈/줄 돈 · 금액 · 메모)로 보임">보스</button>` : ''}
       ${type === 'res' ? `<button class="btn-move fav-star${getFavRes(loadData()).includes(item) ? ' on' : ''}" onclick="toggleFavRes(${i})" title="★ = 일지 '자주 쓰는 재화'에 기본으로 보임">★</button>` : ''}
       <span class="item-name" data-type="${type}" data-index="${i}" title="클릭하여 수정">${item}</span>
       ${type === 'res' ? resPriceBox(item) : ''}
@@ -5935,14 +5939,14 @@ function mesoAmountHint(str) {
 }
 const MF = { type: 'income', cur: 'meso', cat: '보스', scope: 'month' };
 const MF_QUICK = [
-  ['🗡️', '보스 결정석', '보스', 'income'],
-  ['⚔️', '장비 판매', '장비', 'income'],
-  ['💎', '스타포스', '강화', 'expense'],
-  ['🎲', '큐브', '강화', 'expense'],
-  ['🔄', '거래', '거래', 'income'],
-  ['📌', '기타', '기타', 'expense'],
+  ['', '보스 결정석', '보스', 'income'],
+  ['', '장비 판매', '장비', 'income'],
+  ['', '스타포스', '강화', 'expense'],
+  ['', '큐브', '강화', 'expense'],
+  ['', '거래', '거래', 'income'],
+  ['', '기타', '기타', 'expense'],
 ];
-const CAT_EMOJI = { '보스': '🗡️', '장비': '⚔️', '강화': '💎', '거래': '🔄', '기타': '📌' };
+const CAT_EMOJI = { '보스': '', '장비': '', '강화': '', '거래': '', '기타': '' };
 
 function renderMoneyForm() {
   const el = document.getElementById('mfForm');
@@ -6019,7 +6023,7 @@ function renderLedger() {
     const amt = dajo ? `${inc ? '+' : '-'}${Number(e.amount).toLocaleString()}개` : `${inc ? '+' : '-'}${formatMeso(Number(e.amount))}`;
     h += `<div class="mf-item${e.date === sel ? ' sel' : ''}">
       <span class="d num" onclick="editLedgerDate(${e.id},this)" title="${e.date}">${e.date.slice(5)}</span>
-      <span class="c" onclick="editLedgerCategory(${e.id})" title="눌러서 분류 바꾸기">${CAT_EMOJI[cat] || '📌'} ${jrEsc(cat)}</span>
+      <span class="c" onclick="editLedgerCategory(${e.id})" title="눌러서 분류 바꾸기">${CAT_EMOJI[cat] || ''} ${jrEsc(cat)}</span>
       <span class="cur" onclick="editLedgerCurrency(${e.id})" title="메소/다조 바꾸기"><img src="${dajo ? 'dajo.png' : 'meso.png'}" alt=""></span>
       <button class="ty ${inc ? 'in' : 'out'}" onclick="editLedgerType(${e.id})">${inc ? '들어옴' : '나감'}</button>
       <span class="m" onclick="editLedgerMemo(${e.id},this)">${e.memo ? jrEsc(e.memo) : '<span class="hint">메모 추가</span>'}</span>
@@ -6056,7 +6060,7 @@ function renderTodayCards() {
   el.innerHTML = `
     <div class="tcard"><div class="lbl">${label} 사냥 메소</div><div class="val num c-meso" title="${formatMeso(farmM)}">${sg(farmM)}${formatMesoMan(Math.abs(farmM))}</div><div class="sub">재획 기록 합계 (보스 분배 빼고)</div></div>
     <div class="tcard"><div class="lbl">다조</div><div class="val num c-dajo">${sg(farmD)}${Math.abs(farmD).toLocaleString()}개</div><div class="sub">≈ ${formatMesoMan(Math.abs(farmD * dp))} (${formatMeso(dp)}/개)</div></div>
-    <div class="tcard"><div class="lbl">🗡️ 보스 분배</div><div class="val num ${bt.net < 0 ? 'c-neg' : 'c-good'}" title="${formatMeso(bt.net)}">${sg(bt.net)}${formatMesoMan(Math.abs(bt.net))}</div><div class="sub">${bt.n ? `받을 돈 +${formatMesoMan(bt.inc)}${bt.out ? ` · 줄 돈 -${formatMesoMan(bt.out)}` : ''} · ${bt.n}건` : '보스 분배 카드 합계'}${cnt ? ` · 예전 돈 흐름 ${sg(inc - out)}${formatMesoMan(Math.abs(inc - out))}` : ''}</div></div>
+    <div class="tcard"><div class="lbl">보스 분배</div><div class="val num ${bt.net < 0 ? 'c-neg' : 'c-good'}" title="${formatMeso(bt.net)}">${sg(bt.net)}${formatMesoMan(Math.abs(bt.net))}</div><div class="sub">${bt.n ? `받을 돈 +${formatMesoMan(bt.inc)}${bt.out ? ` · 줄 돈 -${formatMesoMan(bt.out)}` : ''} · ${bt.n}건` : '보스 분배 카드 합계'}${cnt ? ` · 예전 돈 흐름 ${sg(inc - out)}${formatMesoMan(Math.abs(inc - out))}` : ''}</div></div>
     <div class="tcard net"><div class="lbl">${label} 순증</div><div class="val num ${net < 0 ? 'c-neg' : 'c-good'}" title="${formatMeso(net)}">${sg(net)}${formatMesoMan(Math.abs(net))}</div><div class="sub">사냥 + 다조 환산 + 보스 분배</div></div>`;
 }
 
@@ -6070,7 +6074,7 @@ function renderBalanceSection() {
   const prevDates = Object.keys(log).filter(d => d < date).sort().reverse();
   const prev = prevDates.length ? { date: prevDates[0], ...log[prevDates[0]] } : null;
   let h = `<div class="bal-row">
-    <span class="bal-title">🧾 잔고 기록 <span class="hint">(선택 · 끄기 전 총 보유량)</span></span>
+    <span class="bal-title">잔고 기록 <span class="hint">(선택 · 끄기 전 총 보유량)</span></span>
     <div class="mzw bal-in"><input type="text" id="balanceMesoInput" class="jr-in" inputmode="decimal" autocomplete="off" placeholder="총 메소 (숫자 그대로)" value="${current ? current.meso || 0 : ''}"><div class="live" id="balMesoLive">${current ? formatMeso(current.meso || 0) + ' 메소' : ''}</div></div>
     <div class="mzw bal-in small"><input type="text" id="balanceDajoInput" class="jr-in" inputmode="decimal" autocomplete="off" placeholder="총 다조" value="${current ? current.dajo || 0 : ''}"><div class="live"></div></div>
     <button class="btn-add" onclick="saveBalance()">기록</button>
@@ -6204,7 +6208,7 @@ function renderDashboard() {
     breakTxt(allMeso, mesoIncome, mesoExpense, allBalMeso, false, allBoss), breakTxt(allDajoEarned, dajoIncome, dajoExpense, allBalDajo, true));
   if (bossCharsOf(data).length) {
     const bv = v => `${v < 0 ? '-' : v > 0 ? '+' : ''}${formatMesoMan(Math.abs(v))}`;
-    html += `<div class="dash-card"><h4>🗡️ 보스 분배 <span class="sub">받을 돈 − 줄 돈</span></h4><div class="dash-pair">
+    html += `<div class="dash-card"><h4>보스 분배 <span class="sub">받을 돈 − 줄 돈</span></h4><div class="dash-pair">
       <div><div class="dash-value ${weekBoss < 0 ? 'c-neg' : 'c-good'}" title="${formatMeso(weekBoss)}">${bv(weekBoss)}</div><div class="dash-k">이번 주</div></div>
       <div><div class="dash-value ${allBoss < 0 ? 'c-neg' : 'c-good'}" title="${formatMeso(allBoss)}">${bv(allBoss)}</div><div class="dash-k">전체 누적</div></div>
     </div></div>`;
@@ -6609,11 +6613,11 @@ function cancelDropEdit() {
 
 function getDropStatusLabel(status) {
   const labels = {
-    dropped: '🎁 드랍됨',
-    listing: '📋 판매중',
-    sold: '💰 판매완료',
-    distributing: '⚙️ 분배중',
-    completed: '✅ 완료'
+    dropped: '드랍됨',
+    listing: '판매중',
+    sold: '판매완료',
+    distributing: '분배중',
+    completed: '완료'
   };
   return labels[status] || status;
 }
@@ -6655,13 +6659,13 @@ function renderDropCard(drop, data) {
 function renderDropActions(drop) {
   let html = `<div class="drop-card-actions">`;
   if (drop.status === 'dropped') {
-    html += `<button onclick="listDrop(${drop.id})">📋 판매 등록</button>`;
-    html += `<button class="secondary" onclick="openSellForm(${drop.id})">💰 바로 판매완료</button>`;
+    html += `<button onclick="listDrop(${drop.id})">판매 등록</button>`;
+    html += `<button class="secondary" onclick="openSellForm(${drop.id})">바로 판매완료</button>`;
   } else if (drop.status === 'listing') {
-    html += `<button onclick="openSellForm(${drop.id})">💰 판매 완료</button>`;
+    html += `<button onclick="openSellForm(${drop.id})">판매 완료</button>`;
     html += `<button class="secondary" onclick="revertDropStatus(${drop.id})">↩ 대기로</button>`;
   } else if (drop.status === 'sold') {
-    html += `<button onclick="openDistributeForm(${drop.id})">🧮 분배 계산</button>`;
+    html += `<button onclick="openDistributeForm(${drop.id})">분배 계산</button>`;
     html += `<button class="secondary" onclick="revertDropStatus(${drop.id})">↩ 판매중으로</button>`;
   } else if (drop.status === 'distributing') {
     html += `<button class="secondary" onclick="revertDropStatus(${drop.id})">↩ 되돌리기</button>`;
@@ -7061,7 +7065,7 @@ window.addEventListener('beforeunload', function(e) {
   }
 });
 
-// ===== 🔗 묶어서 정산: 여러 캐릭터(예: 방송차 새벽·오후)를 정산 시트에서 한 줄로 =====
+// ===== 묶어서 정산: 여러 캐릭터(예: 방송차 새벽·오후)를 정산 시트에서 한 줄로 =====
 // data.settleGroups = [{ name, members: [캐릭터…] }] · 기록·정산 이력은 캐릭터별 그대로, 받은 금액은 위 캐릭터부터 채움
 (() => {
   const G = { open: {} };
@@ -7097,7 +7101,7 @@ window.addEventListener('beforeunload', function(e) {
       const open = !!G.open[g.name];
       const html = `<div class="st-row gp-row" data-gp="${gi}">
         <div class="st-main">
-          <div class="who"><div class="name">${esc(g.name)}<span class="gp-badge">🔗 묶음 ${g.members.length}</span></div>
+          <div class="who"><div class="name">${esc(g.name)}<span class="gp-badge">묶음 ${g.members.length}</span></div>
             <div class="meta">${g.members.map(esc).join(' + ')}</div>
             <button class="mini-btn" data-gptog="${esc(g.name)}">${open ? '▼ 따로 접기' : '▶ 따로 보기'}</button> <button class="mini-btn" data-gpun="${gi}">묶음 풀기</button></div>
           <div class="chips-wrap"><div class="chips">${chips || '<span class="hint">없음</span>'}</div></div>
@@ -7112,7 +7116,7 @@ window.addEventListener('beforeunload', function(e) {
     });
     const bar = document.querySelector('.settle-scope-bar');
     if (bar && !document.getElementById('gpMake')) {
-      bar.insertAdjacentHTML('beforeend', `<button class="gp-btn" id="gpMake">🔗 캐릭터 묶기</button>`);
+      bar.insertAdjacentHTML('beforeend', `<button class="gp-btn" id="gpMake">캐릭터 묶기</button>`);
     }
   };
 
@@ -7149,8 +7153,8 @@ window.addEventListener('beforeunload', function(e) {
     _renderSettleModal();
     if (!isVirt(_currentSettleChar)) return;
     const data = loadData();
-    document.getElementById('settleModalTitle').textContent = `💰 ${GV.name} 묶어서 정산`;
-    document.getElementById('settleModalBalance').insertAdjacentHTML('beforeend', `<div class="gp-mem">🔗 ${GV.members.map(m => `${esc(m)} <b>${formatMesoMan(Math.round(getSettlementState(data, m).remainingMeso))}</b>`).join(' + ')} <span class="hint">· 받은 것은 위 캐릭터부터 채워서 캐릭터별로 기록</span></div>`);
+    document.getElementById('settleModalTitle').textContent = `${GV.name} 묶어서 정산`;
+    document.getElementById('settleModalBalance').insertAdjacentHTML('beforeend', `<div class="gp-mem">${GV.members.map(m => `${esc(m)} <b>${formatMesoMan(Math.round(getSettlementState(data, m).remainingMeso))}</b>`).join(' + ')} <span class="hint">· 받은 것은 위 캐릭터부터 채워서 캐릭터별로 기록</span></div>`);
   };
   // 금액(현금·메소) → 위 캐릭터부터. 현금은 원 단위로 나눠서 캐릭터 하나만 정산할 때와 같은 반올림
   function splitMoney(data, raw, isCash) {
@@ -7180,7 +7184,7 @@ window.addEventListener('beforeunload', function(e) {
     const { raw, isCash } = readSettleAmount();
     if (!raw) return;
     const parts = splitMoney(loadData(), raw, isCash);
-    pv.insertAdjacentHTML('beforeend', `<div class="settle-prev-div"></div>` + parts.map(p => `<div class="settle-prev-line"><span>🔗 ${esc(p.m)}</span><span class="val">- ${isCash ? p.amount.toLocaleString() + '원 (' + formatMeso(p.mesoEquiv) + ')' : formatMeso(p.mesoEquiv)}${p.over ? ` · 이 중 ${isCash ? p.over.toLocaleString() + '원' : formatMeso(p.over)}은 선금` : ''}</span></div>`).join(''));
+    pv.insertAdjacentHTML('beforeend', `<div class="settle-prev-div"></div>` + parts.map(p => `<div class="settle-prev-line"><span>${esc(p.m)}</span><span class="val">- ${isCash ? p.amount.toLocaleString() + '원 (' + formatMeso(p.mesoEquiv) + ')' : formatMeso(p.mesoEquiv)}${p.over ? ` · 이 중 ${isCash ? p.over.toLocaleString() + '원' : formatMeso(p.over)}은 선금` : ''}</span></div>`).join(''));
   };
   const _updateAllocTotals = updateAllocTotals;
   window.updateAllocTotals = function () {
@@ -7190,14 +7194,14 @@ window.addEventListener('beforeunload', function(e) {
     const allocations = {};
     _allocResList.forEach(r => { const q = Math.min(Number(_itemsAlloc[r.name]) || 0, r.avail); if (q > 0) allocations[r.name] = q; });
     const parts = splitAlloc(loadData(), allocations);
-    if (parts.length) pv.insertAdjacentHTML('beforeend', `<div class="settle-prev-div"></div>` + parts.map(p => `<div class="settle-prev-line"><span>🔗 ${esc(p.m)}</span><span class="val">${Object.entries(p.allocations).map(([r, q]) => `${r === '매소' ? '메소' : esc(r)} ${fmtAllocQty(r, q)}`).join(' · ')}</span></div>`).join(''));
+    if (parts.length) pv.insertAdjacentHTML('beforeend', `<div class="settle-prev-div"></div>` + parts.map(p => `<div class="settle-prev-line"><span>${esc(p.m)}</span><span class="val">${Object.entries(p.allocations).map(([r, q]) => `${r === '매소' ? '메소' : esc(r)} ${fmtAllocQty(r, q)}`).join(' · ')}</span></div>`).join(''));
   };
   const _recordSettlement = recordSettlement;
   window.recordSettlement = function () {
     if (!isVirt(_currentSettleChar)) return _recordSettlement();
     const g = GV, mode = _currentSettleMode, data = loadData();
     if (_settleNeedsConfirm && !_settleConfirmed) { toast('변동가 재화 시세 확인에 체크해 주세요', 'error'); return; }
-    const memo0 = document.getElementById('settleMemo')?.value || '', memo = (memo0 ? memo0 + ' · ' : '') + `🔗 ${g.name} 묶음`;
+    const memo0 = document.getElementById('settleMemo')?.value || '', memo = (memo0 ? memo0 + ' · ' : '') + `${g.name} 묶음`;
     const date = todayStr(), cashRate = getCashRate(), id0 = Date.now();
     const ens = m => { if (!data.settlements[m]) data.settlements[m] = { lastDate: '', history: [], entries: [] }; if (!data.settlements[m].entries) data.settlements[m].entries = []; return data.settlements[m]; };
     const done = msg => { saveData(data); closeSettleModal(); renderHistory(); toast(msg); };
@@ -7258,7 +7262,7 @@ window.addEventListener('beforeunload', function(e) {
     if (t.id === 'gpDim' || t.closest('[data-gpclose]')) return document.getElementById('gpDim').classList.remove('on');
     if (t.id === 'gpMake') {
       const d = loadData(), used = new Set((d.settleGroups || []).flatMap(g => g.members));
-      document.getElementById('gpModal').innerHTML = `<h3>🔗 캐릭터 묶기</h3><div class="hint">같은 사람(같은 캐릭)인데 시간대별로 나눠 적는 캐릭터들을 정산할 때만 한 줄로</div>
+      document.getElementById('gpModal').innerHTML = `<h3>캐릭터 묶기</h3><div class="hint">같은 사람(같은 캐릭)인데 시간대별로 나눠 적는 캐릭터들을 정산할 때만 한 줄로</div>
         <div class="row"><label>묶음 이름</label><input type="text" id="gpName" style="text-align:left" placeholder="예: 방송차"></div>
         <div class="gp-chk">${d.characters.filter(c => !used.has(c)).map(c => `<label><input type="checkbox" value="${esc(c)}"> ${esc(c)}</label>`).join('')}</div>
         <div class="row" style="justify-content:flex-end;margin-bottom:0"><button class="gp-btn" data-gpclose>취소</button><button class="gp-btn pri" id="gpMakeOk">묶기</button></div>`;

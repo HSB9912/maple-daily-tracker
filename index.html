@@ -819,6 +819,8 @@ body { font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-seri
 .gp-members .st-row { opacity: .92; }
 .gp-members .act { visibility: hidden; }
 .gp-row .act .btn-add { white-space: nowrap; }
+.gp-mem { margin-top: 8px; padding-top: 8px; border-top: 1px solid #1f2937; font-size: 12px; color: #93c5fd; }
+.gp-mem b { color: #ffd76b; }
 .gp-note { font-size: 11.5px; color: #8F96A3; padding: 4px 2px 8px; }
 .gp-btn { padding: 5px 12px; border-radius: 6px; border: 1px solid #2c3442; background: #111827; color: #d1d5db; font-family: inherit; font-size: 12px; cursor: pointer; }
 .gp-btn:hover { color: #fff; border-color: #4b5563; }
@@ -1214,7 +1216,7 @@ const CHANGELOG = [
     title: '🔗 묶어서 정산',
     items: [
       '같은 캐릭터를 새벽·오후처럼 나눠 적는 경우, 부주 정산에서 <strong>🔗 캐릭터 묶기</strong>로 한 줄로 합쳐 볼 수 있어요',
-      '<strong>묶어서 정산</strong> — 받은 현금·메소를 한 번만 적으면 위 캐릭터부터 채워서 캐릭터별로 나눠 기록 (이력은 캐릭터별로 남음)',
+      '<strong>묶어서 정산</strong> — 정산 창은 캐릭터 하나일 때와 똑같아요 (현금·메소·재화 지정·선금·전체 정산, 재화별 내역, 이력 되돌리기). 받은 것은 위 캐릭터부터 채워서 캐릭터별로 나눠 기록',
       '일지 기록은 지금처럼 따로 · "따로 보기"로 각각 남은 것 확인 · "묶음 풀기"로 언제든 원래대로',
     ],
   },
@@ -6863,7 +6865,7 @@ window.addEventListener('beforeunload', function(e) {
 // ===== 🔗 묶어서 정산: 여러 캐릭터(예: 방송차 새벽·오후)를 정산 시트에서 한 줄로 =====
 // data.settleGroups = [{ name, members: [캐릭터…] }] · 기록·정산 이력은 캐릭터별 그대로, 받은 금액은 위 캐릭터부터 채움
 (() => {
-  const G = { open: {}, mode: 'meso', split: 'seq', cur: null };
+  const G = { open: {} };
   const esc = jrEsc;
   function groups(data) { return (data.settleGroups || []).map(g => ({ ...g, members: g.members.filter(m => data.characters.includes(m)) })).filter(g => g.members.length > 1); }
   function memberInfo(data, ch) {
@@ -6877,7 +6879,7 @@ window.addEventListener('beforeunload', function(e) {
     const data = loadData(), cashRate = getCashRate();
     groups(data).forEach((g, gi) => {
       const rows = g.members.map(rowOf).filter(Boolean);
-      if (rows.length < 2) return;
+      if (!rows.length) return; // 일부가 먼저 다 정산돼도 남은 캐릭터로 묶음 줄 유지
       const infos = g.members.map(m => memberInfo(data, m));
       const rem = {}; let remMeso = 0, gross = 0, paid = 0;
       infos.forEach(({ st, alloc }) => {
@@ -6915,65 +6917,146 @@ window.addEventListener('beforeunload', function(e) {
     }
   };
 
-  function splitAmt(infos, amt) {
-    const rems = infos.map(i => Math.max(0, Math.round(i.st.remainingMeso)));
-    const tot = rems.reduce((a, b) => a + b, 0);
-    let out = rems.map(() => 0), left = amt;
-    if (G.split === 'seq') { rems.forEach((r, i) => { const t = Math.min(r, left); out[i] = t; left -= t; }); }
-    else if (tot > 0) { const use = Math.min(amt, tot); rems.forEach((r, i) => { out[i] = i === rems.length - 1 ? use - out.reduce((a, b) => a + b, 0) : Math.round(use * r / tot); }); left = amt - use; }
+  // --- 묶음 정산 = 원래 정산 창 그대로 ---
+  // 묶음을 "가상 캐릭터"로 합쳐서 정산 창에 보여주고(누적·이력·시세·재화별 내역 전부 동일), 기록할 때만 위 캐릭터부터 나눠서 캐릭터별 entry로 저장.
+  let GV = null; // { virt, name, members }
+  const isVirt = ch => !!GV && ch === GV.virt;
+  function buildVirt(data) {
+    if (!data.settlements) data.settlements = {};
+    const entries = [];
+    GV.members.forEach(m => { const s = data.settlements[m], last = s?.lastDate || ''; (s?.entries || []).forEach(e => { if (!last || e.date > last) entries.push(e); }); });
+    entries.sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+    // 열거 안 되는 속성 → 저장·변경 기록에는 안 들어감
+    Object.defineProperty(data.settlements, GV.virt, { value: { lastDate: '', history: [], entries }, enumerable: false, configurable: true, writable: true });
+  }
+  const _getAccumulated = getAccumulated;
+  window.getAccumulated = function (data, ch) {
+    if (!isVirt(ch)) return _getAccumulated(data, ch);
+    buildVirt(data);
+    const tot = {};
+    data.resources.forEach(r => { tot[r] = 0; });
+    GV.members.forEach(m => { const t = _getAccumulated(data, m); data.resources.forEach(r => { tot[r] += t[r] || 0; }); });
+    return tot;
+  };
+  const ownerOf = (data, id) => GV.members.find(m => { const s = data.settlements?.[m]; return (s?.entries || []).some(e => e.id === id) || (s?.history || []).some(h => (h.entries || []).some(e => e.id === id)); });
+  ['deleteSettlementEntry', 'openSettleEdit'].forEach(fn => {
+    const orig = window[fn];
+    window[fn] = function (ch, id, ...rest) { if (isVirt(ch)) { const m = ownerOf(loadData(), id); if (!m) return; return orig(m, id, ...rest); } return orig(ch, id, ...rest); };
+  });
+  const _closeSettleModal = closeSettleModal;
+  window.closeSettleModal = function () { _closeSettleModal(); GV = null; };
+  const _renderSettleModal = renderSettleModal;
+  window.renderSettleModal = function () {
+    _renderSettleModal();
+    if (!isVirt(_currentSettleChar)) return;
+    const data = loadData();
+    document.getElementById('settleModalTitle').textContent = `💰 ${GV.name} 묶어서 정산`;
+    document.getElementById('settleModalBalance').insertAdjacentHTML('beforeend', `<div class="gp-mem">🔗 ${GV.members.map(m => `${esc(m)} <b>${formatMesoMan(Math.round(getSettlementState(data, m).remainingMeso))}</b>`).join(' + ')} <span class="hint">· 받은 것은 위 캐릭터부터 채워서 캐릭터별로 기록</span></div>`);
+  };
+  // 금액(현금·메소) → 위 캐릭터부터. 현금은 원 단위로 나눠서 캐릭터 하나만 정산할 때와 같은 반올림
+  function splitMoney(data, raw, isCash) {
+    const rate = getCashRate();
+    const rems = GV.members.map(m => Math.max(0, Math.round(getSettlementState(data, m).remainingMeso)));
+    const out = GV.members.map(() => 0);
+    let left = raw;
+    rems.forEach((r, k) => { const want = isCash ? calcSettlementCash(r) : r; const t = Math.min(want, left); out[k] = t; left -= t; });
     if (left > 0) out[0] += left; // 남은 것보다 더 받음 → 첫 캐릭터 선금
-    return { out, over: Math.max(0, amt - tot) };
+    return GV.members.map((m, k) => ({ m, amount: out[k], mesoEquiv: isCash ? (rate ? Math.round(out[k] / rate * 1e8) : 0) : out[k], over: k === 0 ? Math.max(0, left) : 0 }));
   }
-  function readAmt() {
-    const v = document.getElementById('gpAmt')?.value || '';
-    if (G.mode === 'cash') { const won = Number(v.replace(/[^0-9.]/g, '')) || 0, rate = getCashRate(); return { raw: won, meso: rate ? Math.round(won / rate * 1e8) : 0 }; }
-    const m = parseMesoText(v); return { raw: m, meso: m };
+  function splitAlloc(data, allocations) {
+    const per = GV.members.map(m => ({ m, alloc: {}, list: getAllocResList(data, m) }));
+    Object.entries(allocations).forEach(([r, q]) => {
+      let left = q;
+      per.forEach(p => { const a = p.list.find(x => x.name === r)?.avail || 0, t = Math.min(a, left); if (t > 1e-9) { p.alloc[r] = t; left -= t; } });
+      if (left > 1e-6) per[0].alloc[r] = (per[0].alloc[r] || 0) + left;
+    });
+    return per.filter(p => Object.keys(p.alloc).length).map(p => ({ m: p.m, allocations: p.alloc, mesoSum: Math.round(Object.entries(p.alloc).reduce((t, [r, q]) => t + q * getResourcePrice(r), 0)) }));
   }
-  function renderModal() {
-    const data = loadData(), g = groups(data)[G.cur]; if (!g) return;
-    const infos = g.members.map(m => memberInfo(data, m));
-    const tot = infos.reduce((a, i) => a + i.st.remainingMeso, 0), rate = getCashRate();
-    const keep = document.getElementById('gpAmt')?.value || '';
-    const seg = (key, cur, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-gpseg="${key}:${v}">${l}</button>`).join('')}</div>`;
-    document.getElementById('gpModal').innerHTML = `<h3>💰 ${esc(g.name)} 묶어서 정산</h3>
-      <div class="hint">${g.members.map(esc).join(' + ')} · 남은 합계 <b style="color:#ffd76b">${formatMeso(Math.round(tot))}</b>${rate ? ` (${calcSettlementCash(tot).toLocaleString()}원)` : ''}</div>
-      <div class="row"><label>받은 것</label>${seg('mode', G.mode, [['cash', '현금'], ['meso', '메소']])}
-        <input type="text" id="gpAmt" value="${esc(keep)}" placeholder="${G.mode === 'cash' ? '원' : '숫자 그대로 또는 30억 5000만'}"><button class="gp-btn" id="gpAll">전액</button></div>
-      <div class="gp-split" id="gpSplit"></div>
-      <div class="hint" style="margin-top:8px">받은 금액은 <b>위 캐릭터부터</b> 채웁니다. 현금·메소로 받으면 지금처럼 각 캐릭터의 <b>메소에서만</b> 빠집니다. 재화(다조 등)를 직접 받았으면 "따로 보기"에서 그 캐릭터의 재화 지정 정산을 쓰면 됩니다.</div>
-      <div class="row" style="justify-content:flex-end;margin-bottom:0"><button class="gp-btn" data-gpclose>취소</button><button class="gp-btn pri" id="gpRec">정산 기록</button></div>`;
-    const a = document.getElementById('gpAmt'); a.addEventListener('input', renderSplit); renderSplit();
-  }
-  function renderSplit() {
-    const data = loadData(), g = groups(data)[G.cur], infos = g.members.map(m => memberInfo(data, m));
-    const { meso } = readAmt(), el = document.getElementById('gpSplit');
-    if (!meso) { el.innerHTML = '<span class="hint">금액을 적으면 캐릭터별로 얼마씩 빠지는지 보여줘요</span>'; return; }
-    const { out, over } = splitAmt(infos, meso);
-    el.innerHTML = `<div class="ln"><span>받은 금액</span><b>${formatMeso(meso)}</b></div>` + infos.map((i, k) => `<div class="ln"><span>${esc(i.ch)}</span><span class="s">남은 ${formatMesoMan(Math.round(i.st.remainingMeso))} → ${formatMesoMan(Math.round(i.st.remainingMeso - out[k]))}</span><b>−${formatMeso(out[k])}</b></div>`).join('')
-      + (over ? `<div class="ln" style="color:#7dd3fc"><span>남은 것보다 ${formatMesoMan(over)} 더 받음 → ${esc(infos[0].ch)} 선금으로</span></div>` : '');
+  const _liveSettleInput = liveSettleInput;
+  window.liveSettleInput = function () {
+    _liveSettleInput();
+    if (!isVirt(_currentSettleChar)) return;
+    const mode = _currentSettleMode, pv = document.getElementById('settlePreview');
+    if (!pv || mode === 'full' || mode === 'items') return;
+    const { raw, isCash } = readSettleAmount();
+    if (!raw) return;
+    const parts = splitMoney(loadData(), raw, isCash);
+    pv.insertAdjacentHTML('beforeend', `<div class="settle-prev-div"></div>` + parts.map(p => `<div class="settle-prev-line"><span>🔗 ${esc(p.m)}</span><span class="val">- ${isCash ? p.amount.toLocaleString() + '원 (' + formatMeso(p.mesoEquiv) + ')' : formatMeso(p.mesoEquiv)}${p.over ? ` · 이 중 ${isCash ? p.over.toLocaleString() + '원' : formatMeso(p.over)}은 선금` : ''}</span></div>`).join(''));
+  };
+  const _updateAllocTotals = updateAllocTotals;
+  window.updateAllocTotals = function () {
+    _updateAllocTotals();
+    if (!isVirt(_currentSettleChar)) return;
+    const pv = document.getElementById('settlePreview'); if (!pv) return;
+    const allocations = {};
+    _allocResList.forEach(r => { const q = Math.min(Number(_itemsAlloc[r.name]) || 0, r.avail); if (q > 0) allocations[r.name] = q; });
+    const parts = splitAlloc(loadData(), allocations);
+    if (parts.length) pv.insertAdjacentHTML('beforeend', `<div class="settle-prev-div"></div>` + parts.map(p => `<div class="settle-prev-line"><span>🔗 ${esc(p.m)}</span><span class="val">${Object.entries(p.allocations).map(([r, q]) => `${r === '매소' ? '메소' : esc(r)} ${fmtAllocQty(r, q)}`).join(' · ')}</span></div>`).join(''));
+  };
+  const _recordSettlement = recordSettlement;
+  window.recordSettlement = function () {
+    if (!isVirt(_currentSettleChar)) return _recordSettlement();
+    const g = GV, mode = _currentSettleMode, data = loadData();
+    if (_settleNeedsConfirm && !_settleConfirmed) { toast('변동가 재화 시세 확인에 체크해 주세요', 'error'); return; }
+    const memo0 = document.getElementById('settleMemo')?.value || '', memo = (memo0 ? memo0 + ' · ' : '') + `🔗 ${g.name} 묶음`;
+    const date = todayStr(), cashRate = getCashRate(), id0 = Date.now();
+    const ens = m => { if (!data.settlements[m]) data.settlements[m] = { lastDate: '', history: [], entries: [] }; if (!data.settlements[m].entries) data.settlements[m].entries = []; return data.settlements[m]; };
+    const done = msg => { saveData(data); closeSettleModal(); renderHistory(); toast(msg); };
+
+    if (mode === 'full') {
+      const fullType = document.getElementById('settleFullType')?.value || 'cash';
+      if (fullType === 'cash' && !cashRate) { toast('메소→현금 시세를 먼저 설정하세요.', 'error'); return; }
+      // 이미 다 정산된 캐릭터(남은 것·진행 중 이력 없음)는 건너뜀
+      const sts = g.members.map(m => ({ m, st: getSettlementState(data, m) })).filter(({ st }) => Math.round(st.remainingMeso) !== 0 || st.entries.length || data.resources.some(r => st.totals[r]));
+      sts.forEach(({ m, st }, k) => {
+        const settle = ens(m);
+        settle.entries.push({ id: id0 + k, date, type: 'full', subType: fullType, amount: fullType === 'cash' ? st.remainingCash : st.remainingMeso, mesoEquiv: st.remainingMeso, memo, cashRateAtTime: cashRate, priceSnapshot: capturePriceSnapshot(data) });
+        const allBefore = settle.entries.filter(e => e.date <= date);
+        settle.history = [...(settle.history || []), { date, amounts: st.totals, entries: allBefore }];
+        settle.lastDate = date;
+        settle.entries = settle.entries.filter(e => e.date > date);
+      });
+      return done(`"${g.name}" 묶음 전체 정산 완료 (${g.members.length}캐릭터)`);
+    }
+    if (mode === 'items') {
+      const allocations = {};
+      _allocResList.forEach(r => { const q = Math.min(Number(_itemsAlloc[r.name]) || 0, r.avail); if (q > 0) allocations[r.name] = q; });
+      if (!Object.keys(allocations).length) { toast('정산할 재화와 수량을 지정하세요.', 'error'); return; }
+      const payType = document.querySelector('input[name="settleItemsPay"]:checked')?.value || 'meso';
+      if (payType === 'cash' && !cashRate) { toast('메소→현금 시세를 먼저 설정하세요.', 'error'); return; }
+      const parts = splitAlloc(data, allocations);
+      parts.forEach((p, k) => {
+        ens(p.m).entries.push({ id: id0 + k, date, type: 'items', subType: payType, allocations: p.allocations, amount: payType === 'cash' ? calcSettlementCash(p.mesoSum) : p.mesoSum, mesoEquiv: p.mesoSum, memo, cashRateAtTime: cashRate, priceSnapshot: capturePriceSnapshot(data) });
+        delete data.settlements[p.m]._unlockedDate;
+      });
+      parts.forEach(p => autoPromoteLastDate(data, p.m));
+      return done(`"${g.name}" 묶음 재화 지정 정산 — ${Object.keys(allocations).map(r => `${r === '매소' ? '메소' : r} ${fmtAllocQty(r, allocations[r])}`).join(', ')}`);
+    }
+    const { raw, isCash } = readSettleAmount();
+    if (raw <= 0) { toast('금액을 입력하세요.', 'error'); return; }
+    if (isCash && !cashRate) { toast('메소→현금 시세를 먼저 설정하세요.', 'error'); return; }
+    const type = mode === 'advance' ? 'advance' : mode, subType = mode === 'advance' ? (document.getElementById('settleAdvanceType')?.value || 'cash') : '';
+    const parts = splitMoney(data, raw, isCash).filter(p => p.amount > 0);
+    parts.forEach((p, k) => {
+      ens(p.m).entries.push({ id: id0 + k, date, type, subType, amount: p.amount, mesoEquiv: p.mesoEquiv, order: _settleOrder, memo, cashRateAtTime: cashRate, priceSnapshot: capturePriceSnapshot(data) });
+      delete data.settlements[p.m]._unlockedDate;
+    });
+    parts.forEach(p => autoPromoteLastDate(data, p.m));
+    done(`"${g.name}" 묶음 ${type === 'cash' ? '현금' : type === 'meso' ? '메소' : '선금'} 정산 — ${parts.map(p => `${p.m} ${formatMesoMan(p.mesoEquiv)}`).join(' · ')}`);
+  };
+  function openGroupSettle(gi) {
+    const g = groups(loadData())[gi]; if (!g) return;
+    let virt = g.name + ' (묶음)';
+    while (loadData().characters.includes(virt)) virt += ' ';
+    GV = { virt, name: g.name, members: g.members };
+    openSettleModal(virt);
   }
   document.addEventListener('click', e => {
     const t = e.target; let b;
     if ((b = t.closest('[data-gptog]'))) { G.open[b.dataset.gptog] = !G.open[b.dataset.gptog]; return renderHistory(); }
     if ((b = t.closest('[data-gpun]'))) { const d = loadData(); d.settleGroups.splice(+b.dataset.gpun, 1); saveData(d); toast('묶음 풀림 — 캐릭터별로 따로 정산'); return renderHistory(); }
-    if ((b = t.closest('[data-gpsettle]'))) { G.cur = +b.dataset.gpsettle; document.getElementById('gpDim').classList.add('on'); return renderModal(); }
+    if ((b = t.closest('[data-gpsettle]'))) return openGroupSettle(+b.dataset.gpsettle);
     if (t.id === 'gpDim' || t.closest('[data-gpclose]')) return document.getElementById('gpDim').classList.remove('on');
-    if ((b = t.closest('[data-gpseg]'))) { const [k, v] = b.dataset.gpseg.split(':'); G[k] = v; if (k === 'mode') document.getElementById('gpAmt').value = ''; return renderModal(); }
-    if (t.id === 'gpAll') { const d = loadData(), g = groups(d)[G.cur], tot = g.members.reduce((a, m) => a + getSettlementState(d, m).remainingMeso, 0); document.getElementById('gpAmt').value = G.mode === 'cash' ? calcSettlementCash(tot) : formatMeso(Math.round(tot)); return renderSplit(); }
-    if (t.id === 'gpRec') {
-      const d = loadData(), g = groups(d)[G.cur], infos = g.members.map(m => memberInfo(d, m)), { raw, meso } = readAmt();
-      if (!meso) return toast(G.mode === 'cash' && !getCashRate() ? '설정에서 메소→현금 시세를 먼저 넣어주세요' : '금액을 입력하세요', 'error');
-      const { out } = splitAmt(infos, meso), rate = getCashRate(), date = todayStr();
-      infos.forEach((i, k) => {
-        if (!out[k]) return;
-        if (!d.settlements) d.settlements = {};
-        if (!d.settlements[i.ch]) d.settlements[i.ch] = { lastDate: '', history: [], entries: [] };
-        if (!d.settlements[i.ch].entries) d.settlements[i.ch].entries = [];
-        d.settlements[i.ch].entries.push({ id: Date.now() + k, date, type: G.mode, subType: '', amount: G.mode === 'cash' ? Math.round(raw * out[k] / meso) : out[k], mesoEquiv: out[k], order: 'meso', memo: `🔗 ${g.name} 묶음 정산`, cashRateAtTime: rate, priceSnapshot: capturePriceSnapshot(d) });
-      });
-      saveData(d); document.getElementById('gpDim').classList.remove('on'); renderHistory(); renderAllEntries?.();
-      return toast(`${g.name} 묶음 정산 기록됨 — 이력은 캐릭터별로 남아요`);
-    }
     if (t.id === 'gpMake') {
       const d = loadData(), used = new Set((d.settleGroups || []).flatMap(g => g.members));
       document.getElementById('gpModal').innerHTML = `<h3>🔗 캐릭터 묶기</h3><div class="hint">같은 사람(같은 캐릭)인데 시간대별로 나눠 적는 캐릭터들을 정산할 때만 한 줄로</div>
